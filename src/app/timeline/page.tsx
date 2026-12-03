@@ -9,6 +9,8 @@ interface Ev {
   summary: string;
   linked: { id: string; name: string; type: string }[];
   source: string | null;
+  sourceRef?: string | null;
+  sourceUrl?: string | null;
 }
 
 export const metadata = { title: "Timeline" };
@@ -32,7 +34,17 @@ export default function Timeline() {
           >
             <div className="font-serif text-sm font-semibold tracking-wide text-accent">{ev.date}</div>
             <div className="my-1 text-[15px] leading-relaxed">{ev.summary}</div>
-            {ev.source && <div className="text-xs italic text-muted">{ev.source}</div>}
+            {ev.source && (
+              <div className="text-xs italic text-muted">
+                {ev.sourceUrl ? (
+                  <a href={ev.sourceUrl} target="_blank" rel="noopener noreferrer" className="hover:text-place hover:underline">
+                    {ev.source}, {ev.sourceRef} →
+                  </a>
+                ) : (
+                  ev.source
+                )}
+              </div>
+            )}
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {ev.linked.map((l) => (
                 <Link

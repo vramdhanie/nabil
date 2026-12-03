@@ -47,6 +47,31 @@ def main() -> int:
 
     ents = {e["id"]: e for e in registry}
 
+    # Mention-level corrections from the reviewed AI disambiguation pass.
+    ov_file = ROOT / "registry" / "overrides.yaml"
+    if ov_file.exists():
+        ov = yaml.safe_load(ov_file.read_text()) or {}
+        remap = {(r["work"], r["n"], r["from"]): r["to"] for r in ov.get("reassign", [])}
+        kept, reassigned, dropped = [], 0, 0
+        for m in mentions:
+            to = remap.get((m["work"], m["n"], m["entity"]))
+            if to is None:
+                kept.append(m)
+            elif to in ents:
+                kept.append({**m, "entity": to})
+                reassigned += 1
+            else:  # 'other' / 'unclear' — the match is not any registry entity
+                dropped += 1
+        mentions = kept
+        print(f"  overrides: {reassigned} reassigned, {dropped} dropped")
+
+    # Paragraph-level event citations from the reviewed AI pass.
+    cites_file = ROOT / "registry" / "event-cites.yaml"
+    cites = {}
+    if cites_file.exists():
+        for c in (yaml.safe_load(cites_file.read_text()) or {}).get("cites", []):
+            cites[c["key"]] = c
+
     # ---- validation ----
     for eid, img in images.items():
         if eid not in ents:
@@ -129,6 +154,7 @@ def main() -> int:
             linked = [*ev.get("people", []), *ev.get("places", []), *ev.get("institutions", [])]
             if eid not in linked:
                 continue
+            cite = cites.get(f"{ev['sort']}|{ev['summary'][:40]}")
             timeline.append({
                 "date": ev["display"],
                 "sort": ev["sort"],
@@ -138,6 +164,8 @@ def main() -> int:
                     for x in linked if x != eid
                 ],
                 "source": works[ev["source"]]["title"] if ev.get("source") else None,
+                "sourceRef": cite["ref"] if cite else None,
+                "sourceUrl": cite["url"] if cite else None,
             })
 
         orbit_ids = [n for n, _ in neighbors[eid].most_common(ORBIT_SIZE)]
@@ -180,11 +208,16 @@ def main() -> int:
     # ---- index / events / meta ----
     index = sorted((card(eid) for eid in ents), key=lambda c: -c["mentions"])
     (DATA / "index.json").write_text(json.dumps(index, ensure_ascii=False))
+    def ev_cite(ev, field):
+        c = cites.get(f"{ev['sort']}|{ev['summary'][:40]}")
+        return c[field] if c else None
+
     (DATA / "events.json").write_text(json.dumps([
         {"date": ev["display"], "sort": ev["sort"], "summary": ev["summary"],
          "linked": [{"id": x, "name": ents[x]["name"], "type": ents[x]["type"]}
                     for x in [*ev.get("people", []), *ev.get("places", []), *ev.get("institutions", [])]],
-         "source": works[ev["source"]]["title"] if ev.get("source") else None}
+         "source": works[ev["source"]]["title"] if ev.get("source") else None,
+         "sourceRef": ev_cite(ev, "ref"), "sourceUrl": ev_cite(ev, "url")}
         for ev in ev_sorted], ensure_ascii=False))
     (DATA / "meta.json").write_text(json.dumps({
         "built": date.today().isoformat(),

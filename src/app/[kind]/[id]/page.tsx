@@ -74,7 +74,17 @@ export default async function EntityPage({ params }: { params: Promise<{ kind: s
               <div key={ev.sort + ev.summary.slice(0, 20)} className="mb-5">
                 <div className="font-serif text-sm font-semibold text-accent">{ev.date}</div>
                 <div className="my-0.5 text-[15px]">{ev.summary}</div>
-                {ev.source && <div className="text-xs italic text-muted">{ev.source}</div>}
+                {ev.source && (
+                  <div className="text-xs italic text-muted">
+                    {ev.sourceUrl ? (
+                      <a href={ev.sourceUrl} target="_blank" rel="noopener noreferrer" className="hover:text-place hover:underline">
+                        {ev.source}, {ev.sourceRef} →
+                      </a>
+                    ) : (
+                      ev.source
+                    )}
+                  </div>
+                )}
               </div>
             ))}
           </>

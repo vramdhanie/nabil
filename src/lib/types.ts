@@ -26,6 +26,9 @@ export interface TimelineEvent {
   summary: string;
   linked: { id: string; name: string; type: EntityType }[];
   source: string | null;
+  /** Paragraph-level citation from the reviewed AI pass, when found. */
+  sourceRef?: string | null;
+  sourceUrl?: string | null;
 }
 
 export interface OrbitEdge {

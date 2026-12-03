@@ -614,3 +614,148 @@ entities:
     gloss: "Ádhirbáyján town where crowds thronged the bath the Báb had visited, eager for its blessed water."
     era: [1848, 2100]
     coords: [37.5527, 45.076]
+
+  # ---------------- AI-pass proposals, reviewed (chunk 4) ----------------
+  - id: persia
+    type: place
+    subtype: country
+    name: "Persia"
+    aliases: ["Persia", "Írán"]
+    gloss: "The land of the Revelation's birth — native country of the Báb and Bahá’u’lláh, and of nearly all the heroes and martyrs of this history."
+    era: [1793, 2100]
+    coords: [32.5, 53.5]
+
+  - id: iraq
+    type: place
+    subtype: country
+    name: "‘Iráq"
+    aliases: ["‘Iráq"]
+    gloss: "Ottoman province of the shrine cities and of Bahá’u’lláh's decade of exile in Baghdád."
+    era: [1793, 2100]
+    coords: [33.2, 43.7]
+
+  - id: holy-land
+    type: place
+    subtype: region
+    name: "The Holy Land"
+    aliases: ["Holy Land"]
+    gloss: "The land to which Bahá’u’lláh was banished and where the world centre of His Faith now stands."
+    era: [1868, 2100]
+    coords: [32.0, 35.0]
+
+  - id: adhirbayjan
+    type: place
+    subtype: province
+    name: "Ádhirbáyján"
+    aliases: ["Ádhirbáyján"]
+    gloss: "North-western province of Persia, holding Tabríz, Máh-Kú, Chihríq and Urúmíyyih — the stage of the Báb's final years."
+    era: [1846, 2100]
+    coords: [38.0, 46.5]
+
+  - id: fars
+    type: place
+    subtype: province
+    name: "Fárs"
+    aliases: ["Fárs"]
+    gloss: "Southern province of Persia whose capital is Shíráz."
+    era: [1819, 2100]
+    coords: [29.5, 52.5]
+
+  - id: kurdistan
+    type: place
+    subtype: region
+    name: "Kurdistán"
+    aliases: ["Kurdistán"]
+    gloss: "Mountainous region to which Bahá’u’lláh withdrew alone in 1854, living two years as a dervish."
+    era: [1854, 2100]
+    coords: [35.8, 45.5]
+
+  - id: sulaymaniyyih
+    type: place
+    subtype: city
+    name: "Sulaymáníyyih"
+    aliases: ["Sulaymáníyyih"]
+    gloss: "Kurdish town in whose mountains Bahá’u’lláh lived in retirement, His fame as a saint spreading before His identity was known."
+    era: [1854, 2100]
+    coords: [35.5556, 45.4329]
+
+  - id: najaf
+    type: place
+    subtype: city
+    name: "Najaf"
+    aliases: ["Najaf"]
+    gloss: "Shí‘ih shrine city of ‘Iráq, seat of the divines to whom the Báb's challenge was addressed."
+    era: [1793, 2100]
+    coords: [32.0003, 44.3354]
+
+  - id: mosul
+    type: place
+    subtype: city
+    name: "Mosul"
+    aliases: ["Mosul"]
+    gloss: "Northern ‘Iráq city on the exile routes, where Bábí prisoners were later confined."
+    era: [1853, 2100]
+    coords: [36.34, 43.13]
+
+  - id: mecca
+    type: place
+    subtype: city
+    name: "Mecca"
+    aliases: ["Mecca"]
+    gloss: "Holy city of Islám, where the Báb, on pilgrimage in 1844, openly declared His mission to its Sherif."
+    era: [1844, 2100]
+    coords: [21.3891, 39.8579]
+
+  - id: medina
+    type: place
+    subtype: city
+    name: "Medina"
+    aliases: ["Medina"]
+    gloss: "City of the Prophet, visited by the Báb on His pilgrimage journey."
+    era: [1844, 2100]
+    coords: [24.5247, 39.5692]
+
+  - id: zarand
+    type: place
+    subtype: village
+    name: "Zarand"
+    aliases: ["Zarand"]
+    gloss: "Persian village — birthplace of Nabíl-i-A‘ẓam, this project's namesake."
+    era: [1831, 2100]
+    coords: [35.31, 50.03]
+
+  - id: mirza-musa
+    type: person
+    name: "Mírzá Músá"
+    aliases: ["Mírzá Músá", "Áqáy-i-Kalím"]
+    gloss: "Áqáy-i-Kalím, faithful brother of Bahá’u’lláh and His companion through every stage of exile."
+    era: [1819, 1887]
+
+  - id: siyyid-muhammad-isfahani
+    type: person
+    name: "Siyyid Muḥammad-i-Iṣfahání"
+    aliases: ["Siyyid Muḥammad-i-Iṣfahání"]
+    gloss: "The “Antichrist of the Bahá’í Revelation,” who goaded Mírzá Yaḥyá to rebellion and was slain in ‘Akká in 1872."
+    era: [1853, 1872]
+
+  - id: zaynul-abidin-khan
+    type: person
+    name: "Zaynu’l-Ábidín Khán"
+    aliases: ["Zaynu’l-Ábidín Khán"]
+    gloss: "Governor of Nayríz whose persecutions provoked the upheavals of 1850 and 1853."
+    era: [1850, 1853]
+
+
+  - id: mulla-abdul-karim
+    type: person
+    name: "Mullá ‘Abdu’l-Karím"
+    aliases: ["Mullá ‘Abdu’l-Karím-i-Qazvíní", "Mullá ‘Abdu’l-Karím"]
+    gloss: "Mírzá Aḥmad the scribe — transcriber of the Báb's writings, martyred in the holocaust of 1852."
+    era: [1844, 1852]
+
+  - id: imam-husayn
+    type: person
+    name: "Imám Ḥusayn"
+    aliases: ["Imám Ḥusayn"]
+    gloss: "Third Imám of Shí‘ih Islám (626–680), martyred at Karbilá — the figure whose return the Bábí Revelation proclaimed fulfilled."
+    era: [1793, 2100]

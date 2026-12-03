@@ -150,7 +150,17 @@ function PanelContent({
                 <div key={ev.sort + ev.summary.slice(0, 20)} className="relative pb-4 pl-5 [&:not(:last-child)]:before:absolute [&:not(:last-child)]:before:bottom-[-2px] [&:not(:last-child)]:before:left-[5px] [&:not(:last-child)]:before:top-[7px] [&:not(:last-child)]:before:w-px [&:not(:last-child)]:before:bg-white/10 after:absolute after:left-[1.5px] after:top-[6px] after:h-2 after:w-2 after:rounded-full after:bg-accent after:shadow-[0_0_8px_rgba(224,179,92,.6)]">
                   <div className="font-serif text-xs font-semibold tracking-wide text-accent">{ev.date}</div>
                   <div className="my-0.5 text-sm">{ev.summary}</div>
-                  {ev.source && <div className="text-xs italic text-muted">{ev.source}</div>}
+                  {ev.source && (
+                    <div className="text-xs italic text-muted">
+                      {ev.sourceUrl ? (
+                        <a href={ev.sourceUrl} target="_blank" rel="noopener noreferrer" className="hover:text-place hover:underline">
+                          {ev.source}, {ev.sourceRef} →
+                        </a>
+                      ) : (
+                        ev.source
+                      )}
+                    </div>
+                  )}
                   <div className="mt-1 flex flex-wrap gap-1.5">
                     {ev.linked.map((l) => (
                       <button
