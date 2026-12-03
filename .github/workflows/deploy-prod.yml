@@ -28,7 +28,8 @@ jobs:
 
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
-          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_NABIL }}'
+          # Name matches what `firebase init hosting:github` generates for nabil-1844.
+          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_NABIL_1844 }}'
           projectId: nabil-1844
           channelId: live
           firebaseToolsVersion: 15.31.0 # 15.34 adds a serviceusage check deploy SAs lack
