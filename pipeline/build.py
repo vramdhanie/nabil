@@ -27,7 +27,10 @@ ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
 DATA = ROOT / "public" / "data"
 
-ORBIT_SIZE = 16
+# The entity file ships a deep orbit; the explorer renders the first ~14
+# and expands on demand ("show more"), so the graph can grow without
+# another fetch while first paint stays uncluttered.
+ORBIT_SIZE = 40
 PAGE_SIZE = 20
 
 
@@ -142,6 +145,7 @@ def main() -> int:
             "gloss": e["gloss"],
             "era": e["era"],
             "mentions": count.get(eid, 0),
+            "degree": len(neighbors[eid]),
             "thumb": img["file"] if img else None,
         }
 

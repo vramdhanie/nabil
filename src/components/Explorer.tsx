@@ -20,7 +20,12 @@ interface SimNode {
   card: EntityCard;
   x: number; y: number; vx: number; vy: number; r: number;
   el: SVGGElement; shape: SVGElement; label: SVGTextElement; halo: SVGCircleElement;
+  /** Dashed ring hinting the node has its own orbit beyond this view. */
+  ring: SVGCircleElement;
 }
+
+const VISIBLE_START = 14;
+const VISIBLE_STEP = 10;
 
 export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
   const index = useIndex();
@@ -30,6 +35,8 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
   // Mobile: the panel is a bottom sheet, collapsed by default so the graph
   // owns the screen; the user opens it deliberately per entity.
   const [sheetOpen, setSheetOpen] = useState(false);
+  // How many orbit nodes are shown; the entity file carries up to 40.
+  const [visible, setVisible] = useState(VISIBLE_START);
   const svgRef = useRef<SVGSVGElement>(null);
   const sim = useRef<{ nodes: Map<string, SimNode>; edges: { a: string; b: string; w: number; el: SVGLineElement }[]; center: string }>({ nodes: new Map(), edges: [], center: initial });
   const eraRef = useRef(era);
@@ -41,6 +48,7 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
     sim.current.center = id;
     loadEntity(id).then((e) => {
       if (!e) return;
+      setVisible(VISIBLE_START);
       setEntity(e);
       prefetchOrbit(e);
       window.history.replaceState(null, "", `/?focus=${id}`);
@@ -73,7 +81,7 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
 
     const wanted = new Map<string, EntityCard>();
     wanted.set(entity.id, entity);
-    for (const n of entity.orbit.nodes) wanted.set(n.id, n);
+    for (const n of entity.orbit.nodes.slice(0, visible)) wanted.set(n.id, n);
 
     // drop nodes that left the orbit
     for (const [id, n] of S.nodes) {
@@ -99,6 +107,12 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
       g.style.cursor = "pointer";
       const halo = document.createElementNS(NS, "circle") as SVGCircleElement;
       halo.setAttribute("fill", "none");
+      const ring = document.createElementNS(NS, "circle") as SVGCircleElement;
+      ring.setAttribute("fill", "none");
+      ring.setAttribute("stroke-dasharray", "2.5 5");
+      const tip = document.createElementNS(NS, "title");
+      tip.textContent = `${card.name} — ${card.degree} connection${card.degree === 1 ? "" : "s"}; click to travel`;
+      g.append(tip);
       const holySite = card.type === "place" && card.subtype === "holy site";
       const shape = holySite
         ? document.createElementNS(NS, "rect")
@@ -111,7 +125,7 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
       label.style.paintOrder = "stroke";
       label.style.stroke = "rgba(13,16,23,.85)";
       label.style.strokeWidth = "3px";
-      g.append(halo, shape, label);
+      g.append(ring, halo, shape, label);
       g.addEventListener("click", () => focusOn(id));
       gn.append(g);
       const angle = (i / wanted.size) * Math.PI * 2;
@@ -120,7 +134,7 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
         x: W / 2 + Math.cos(angle) * 230, y: H / 2 + Math.sin(angle) * 180,
         vx: 0, vy: 0,
         r: 10 + Math.sqrt(card.mentions + 2) * 0.9,
-        el: g, shape, label, halo,
+        el: g, shape, label, halo, ring,
       });
     }
     // center node gets a nudge toward the middle
@@ -137,7 +151,7 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
       gl.append(el);
       S.edges.push({ ...e, el });
     }
-  }, [entity, focusOn]);
+  }, [entity, focusOn, visible]);
 
   // ---- physics loop (imperative; never re-renders React) ----
   useEffect(() => {
@@ -216,6 +230,12 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
         n.halo.setAttribute("r", String(isC ? r + 7 : 0));
         n.halo.setAttribute("stroke", "rgba(224,179,92,.5)");
         n.halo.setAttribute("stroke-width", isC ? "1.5" : "0");
+        // Dashed hint: this node has an orbit of its own beyond this view.
+        const hint = !isC && n.card.degree > 1;
+        n.ring.setAttribute("r", String(hint ? r + 5 : 0));
+        n.ring.setAttribute("stroke", hint ? tone : "none");
+        n.ring.setAttribute("stroke-width", hint ? "1" : "0");
+        n.ring.setAttribute("stroke-opacity", ".3");
         n.label.setAttribute("y", String(r + 15));
         n.label.style.font = isC ? "600 14px Georgia, serif" : "12.5px Georgia, serif";
         n.el.style.opacity = alive(n.card) ? "1" : "0.15";
@@ -275,6 +295,16 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
         </div>
 
         <svg ref={svgRef} className="block h-full w-full" />
+
+        {entity && entity.orbit.nodes.length > visible && (
+          <button
+            onClick={() => setVisible((v) => v + VISIBLE_STEP)}
+            className="absolute bottom-32 left-1/2 -translate-x-1/2 rounded-full border border-dashed border-accent/50 bg-[#0d1017]/80 px-4 py-1.5 text-xs text-accent backdrop-blur transition-colors hover:bg-accent/10 md:bottom-20"
+          >
+            + {Math.min(VISIBLE_STEP, entity.orbit.nodes.length - visible)} more · showing{" "}
+            {visible} of {entity.orbit.nodes.length} connections
+          </button>
+        )}
 
         <div className="absolute inset-x-4 bottom-16 flex items-center gap-4 rounded-xl border border-white/10 bg-[#0d1017]/75 px-4 py-2.5 backdrop-blur md:inset-x-6 md:bottom-4">
           <span className="w-8 text-xs text-muted">Era</span>

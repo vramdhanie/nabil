@@ -8,6 +8,8 @@ export interface EntityCard {
   gloss: string;
   era: [number, number];
   mentions: number;
+  /** Total distinct graph neighbors — how big this entity's own orbit is. */
+  degree: number;
   thumb: string | null;
 }
 
