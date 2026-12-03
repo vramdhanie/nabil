@@ -25,7 +25,7 @@ events:
     display: "May 22–23, 1844"
     summary: "In the upper chamber of His house in Shíráz, the Báb declares His mission to Mullá Ḥusayn — the birth of the Bábí Dispensation."
     people: [bab, mulla-husayn]
-    places: [shiraz, house-bab]
+    places: [shiraz, house-bab, fars]
     books: [qayyumul-asma]
     source: gpb
 
@@ -48,7 +48,7 @@ events:
     display: "Summer 1847"
     summary: "The Báb is confined in the mountain fortress of Máh-Kú, where He reveals the Persian Bayán."
     people: [bab]
-    places: [mahku]
+    places: [mahku, adhirbayjan]
     books: [persian-bayan]
     source: gpb
 
@@ -56,7 +56,7 @@ events:
     display: "April 1848"
     summary: "The Báb is transferred to the fortress of Chihríq, the “grievous mountain.”"
     people: [bab]
-    places: [chihriq]
+    places: [chihriq, adhirbayjan]
     source: gpb
 
   - sort: "1848-06-26"
@@ -111,7 +111,7 @@ events:
   - sort: "1853-01-12"
     display: "January 1853"
     summary: "Bahá’u’lláh, released but banished, sets out with His family across the winter mountains for Baghdád."
-    people: [bahaullah, abdul-baha, bahiyyih-khanum]
+    people: [bahaullah, abdul-baha, bahiyyih-khanum, mirza-musa]
     places: [tihran, baghdad]
     source: gpb
 
@@ -119,7 +119,7 @@ events:
     display: "April 21 – May 2, 1863"
     summary: "In the Garden of Riḍván outside Baghdád, on the eve of His further exile, Bahá’u’lláh declares His mission to His companions."
     people: [bahaullah]
-    places: [baghdad]
+    places: [baghdad, iraq]
     source: gpb
 
   - sort: "1863-08-16"
@@ -132,7 +132,7 @@ events:
   - sort: "1868-08-31"
     display: "August 31, 1868"
     summary: "Bahá’u’lláh, His family and companions enter the prison-city of ‘Akká — the Most Great Prison."
-    people: [bahaullah, abdul-baha, bahiyyih-khanum, mirza-mihdi]
+    people: [bahaullah, abdul-baha, bahiyyih-khanum, mirza-mihdi, mirza-musa]
     places: [akka]
     source: gpb
 
@@ -250,7 +250,7 @@ events:
     display: "July 1848"
     summary: "Examined before the heir to the throne and the divines of Tabríz, the Báb openly proclaims Himself the promised Qá’im."
     people: [bab]
-    places: [tabriz]
+    places: [tabriz, adhirbayjan]
     source: db
 
   - sort: "1848-07-21"
@@ -263,7 +263,7 @@ events:
   - sort: "1848-09-04"
     display: "September 1848"
     summary: "Death of Muḥammad Sháh; the young Náṣiri’d-Dín ascends the throne with Mírzá Taqí Khán, the Amír-Niẓám, as his grand vizier."
-    people: [muhammad-shah, nasirid-din-shah, amir-nizam]
+    people: [muhammad-shah, nasirid-din-shah, amir-nizam, haji-mirza-aqasi]
     places: [tihran]
     source: db
 
@@ -305,7 +305,7 @@ events:
   - sort: "1852-08-22"
     display: "August 1852"
     summary: "In the terror that follows the attempt on the Sháh, Sulaymán Khán goes singing to his death, lighted candles set in his flesh; the Báb’s amanuensis Siyyid Ḥusayn is among the slain."
-    people: [sulayman-khan, siyyid-husayn-yazdi, nasirid-din-shah]
+    people: [sulayman-khan, siyyid-husayn-yazdi, nasirid-din-shah, mulla-abdul-karim]
     places: [tihran]
     source: db
 
@@ -386,3 +386,186 @@ events:
     places: [bahji]
     books: [kitab-i-ahd]
     source: gpb
+
+  # ------- Reviewed AI event proposals (propose-events pass, chunk: stories) -------
+  - sort: "0680-10-10"
+    display: "October 680"
+    summary: "The Imám Ḥusayn, grandson of the Prophet Muḥammad, is martyred with some seventy-two companions on the plain of Karbilá — the sacrifice whose memory shaped the world into which the Báb was born."
+    people: [imam-husayn]
+    places: [karbila]
+    source: db
+
+  - sort: "1815-01-01"
+    display: "c. 1815"
+    summary: "Siyyid Káẓim journeys from his native Rasht to Yazd, meets Shaykh Aḥmad, and becomes his most favoured disciple."
+    people: [siyyid-kazim, shaykh-ahmad]
+    places: [yazd]
+    source: db
+
+  - sort: "1826-06-01"
+    display: "1826"
+    summary: "Shaykh Aḥmad dies on the road to Medina and is laid to rest in the Baqí‘ cemetery, leaving Siyyid Káẓim to carry on his mission."
+    people: [shaykh-ahmad, siyyid-kazim]
+    places: [medina]
+    source: db
+
+  - sort: "1844-12-12"
+    display: "December 1844"
+    summary: "The Báb, with Quddús, reaches Mecca on pilgrimage, performs its rites, and sends an Epistle proclaiming His mission to the Sherif of the holy city."
+    people: [bab, quddus]
+    places: [mecca]
+    source: db
+
+  - sort: "1844-12-20"
+    display: "December 1844"
+    summary: "Bahá’u’lláh makes His first journey for the Báb’s Cause, carrying the new Revelation to His ancestral district of Núr in Mázindarán."
+    people: [bahaullah]
+    places: [nur, mazindaran]
+    source: db
+
+  - sort: "1845-01-10"
+    display: "January 1845"
+    summary: "The Báb visits Medina, the city of the Prophet, revealing on the pilgrim road between the two holy cities the Ṣaḥífiy-i-Baynu’l-Ḥaramayn."
+    people: [bab]
+    places: [medina, mecca]
+    source: db
+
+  - sort: "1845-03-01"
+    display: "c. 1845"
+    summary: "Mullá Ḥusayn makes Mashhad his base, and from the Bábíyyih the new Faith spreads through Khurásán."
+    people: [mulla-husayn]
+    places: [mashhad, khurasan]
+    source: db
+
+  - sort: "1845-07-01"
+    display: "Summer 1845"
+    summary: "On the Báb’s return from pilgrimage, Ḥusayn Khán has Him arrested at sea’s edge and brought under escort to Shíráz."
+    people: [bab, husayn-khan]
+    places: [bushihr, shiraz, fars]
+    source: db
+
+  - sort: "1846-03-01"
+    display: "c. 1846"
+    summary: "Expelled from Shíráz, Mullá Ṣádiq carries the Báb’s Cause to Yazd and onward to Kirmán."
+    people: [mulla-sadiq]
+    places: [yazd, kirman]
+    source: db
+
+  - sort: "1847-08-15"
+    display: "1847"
+    summary: "Ṭáhirih, returned from Karbilá and Baghdád to her native Qazvín, refuses reconciliation with the house of her uncle, the mujtahid Mullá Taqí."
+    people: [tahirih]
+    places: [qazvin, karbila, baghdad]
+    source: db
+
+  - sort: "1847-10-01"
+    display: "Autumn 1847"
+    summary: "Mullá Taqí is slain in the mosque of Qazvín; in the reprisals Bábís are massacred, and Ṭáhirih, blamed for the deed, is confined until her rescue by Bahá’u’lláh’s messengers."
+    people: [tahirih, bahaullah]
+    places: [qazvin, tihran]
+    source: db
+
+  - sort: "1848-09-21"
+    display: "September 1848"
+    summary: "At Bárfurúsh the Sa‘ídu’l-‘Ulamá’ rouses the townsfolk against Mullá Ḥusayn’s advancing company — the first armed clash of the Mázindarán upheaval."
+    people: [mulla-husayn, saidul-ulama]
+    places: [barfurush, mazindaran]
+    source: db
+
+  - sort: "1848-10-05"
+    display: "October 1848"
+    summary: "Mullá Ṣádiq joins the companions gathering at the shrine of Shaykh Ṭabarsí, and survives its siege to bear witness."
+    people: [mulla-sadiq, mulla-husayn, quddus]
+    places: [tabarsi, mazindaran]
+    source: db
+
+  - sort: "1849-05-16"
+    display: "May 1849"
+    summary: "Quddús, surrendered under a broken oath, is delivered to the mob of his native Bárfurúsh and, at the Sa‘ídu’l-‘Ulamá’s instigation, is tortured and martyred in its public square."
+    people: [quddus, saidul-ulama, mihdi-quli-mirza]
+    places: [barfurush]
+    source: db
+
+  - sort: "1850-06-20"
+    display: "June 1850"
+    summary: "By the treachery of Zaynu’l-Ábidín Khán’s officers, Vaḥíd’s companions are lured from their fort at Nayríz; Vaḥíd is slain and the Bábís of the town massacred."
+    people: [vahid, zaynul-abidin-khan]
+    places: [nayriz, fars]
+    source: db
+
+  - sort: "1850-06-25"
+    display: "June 1850"
+    summary: "In His last days at Chihríq the Báb places His writings, His seals and His rings in the hands of Mullá ‘Abdu’l-Karím, for delivery to Bahá’u’lláh in Ṭihrán."
+    people: [bab, mulla-abdul-karim, bahaullah]
+    places: [chihriq, tihran]
+    source: db
+
+  - sort: "1851-08-01"
+    display: "1851"
+    summary: "At the Amír-Niẓám’s instance Bahá’u’lláh withdraws from Ṭihrán to Karbilá, where for months He quietly revives the scattered company of the Báb’s followers."
+    people: [bahaullah, amir-nizam]
+    places: [karbila, iraq]
+    source: db
+
+  - sort: "1854-04-10"
+    display: "April 1854"
+    summary: "Wounded by the dissensions Mírzá Yaḥyá bred in Baghdád, Bahá’u’lláh departs alone and unannounced for the mountains of Kurdistán, living as a dervish at Sar-Galú near Sulaymáníyyih."
+    people: [bahaullah, mirza-yahya]
+    places: [baghdad, kurdistan, sulaymaniyyih]
+    source: gpb
+
+  - sort: "1856-03-19"
+    display: "March 19, 1856"
+    summary: "His fame among the Sufi shaykhs of Sulaymáníyyih having betrayed His identity, Bahá’u’lláh returns to Baghdád at His family’s entreaty, two lunar years to the day after His departure."
+    people: [bahaullah, abdul-baha]
+    places: [sulaymaniyyih, kurdistan, baghdad]
+    source: gpb
+
+  - sort: "1863-04-26"
+    display: "April 1863"
+    summary: "On the road from Baghdád to Constantinople the exiles rest three days at Mosul, where believers gather to glimpse Bahá’u’lláh’s passing."
+    people: [bahaullah]
+    places: [mosul]
+    source: gpb
+
+  - sort: "1866-03-01"
+    display: "1866"
+    summary: "In Adrianople, goaded by Siyyid Muḥammad-i-Iṣfahání, Mírzá Yaḥyá rises openly against Bahá’u’lláh — the rebellion that cleaves the Bábí community and inaugurates the Most Great Separation."
+    people: [mirza-yahya, siyyid-muhammad-isfahani, bahaullah]
+    places: [adrianople]
+    source: gpb
+
+  - sort: "1868-08-12"
+    display: "August 1868"
+    summary: "The Ottoman decree parts the exiles of Adrianople: Bahá’u’lláh and His companions to the prison-city of ‘Akká, Mírzá Yaḥyá to Famagusta in Cyprus."
+    people: [bahaullah, mirza-yahya]
+    places: [adrianople, akka]
+    source: gpb
+
+  - sort: "1888-06-01"
+    display: "1888–1890"
+    summary: "Near ‘Akká, Nabíl writes his narrative of the Faith’s first decades, parts of it reviewed by Bahá’u’lláh Himself — the chronicle known to the West as The Dawn-Breakers."
+    people: [nabil, bahaullah]
+    places: [akka]
+    books: [dawn-breakers]
+    source: gpb
+
+  - sort: "1892-09-01"
+    display: "1892"
+    summary: "Inconsolable at the ascension of Bahá’u’lláh, Nabíl — chronicler of the Faith and namesake of this project — drowns himself in the sea by ‘Akká."
+    people: [nabil]
+    places: [akka]
+    source: gpb
+
+  - sort: "1903-06-15"
+    display: "June 1903"
+    summary: "A ferocious wave of persecution breaks over Yazd and its villages, adding scores of martyrs to the roll of the Faith’s sufferings in Persia."
+    places: [yazd, persia]
+    source: gpb
+
+  - sort: "1850-06-28"
+    display: "June 1850"
+    summary: "Summoned from Chihríq to Tabríz for the last time, the Báb disperses His disciples, bidding each carry His writings and teachings abroad."
+    people: [bab, siyyid-husayn-yazdi]
+    places: [chihriq, tabriz]
+    source: db

@@ -248,11 +248,92 @@ def cmd_cite_events(client: Anthropic):
     print(f"  {len(results)} citations -> build/ai/event-cites.yaml")
 
 
+def cmd_propose_events(client: Anthropic):
+    """For entities rich in mentions but poor in Story events, mine their
+    snippets for datable events. Proposals -> build/ai/event-proposals.yaml
+    for human review and merge into registry/events.yaml."""
+    registry = load_registry()
+    ents = {e["id"]: e for e in registry}
+    events = yaml.safe_load((ROOT / "registry" / "events.yaml").read_text())["events"]
+    ev_count: Counter = Counter()
+    for ev in events:
+        for x in (*ev.get("people", []), *ev.get("places", []),
+                  *ev.get("institutions", []), *ev.get("books", [])):
+            ev_count[x] += 1
+    mentions = json.loads((BUILD / "mentions.json").read_text())
+    m_count = Counter(m["entity"] for m in mentions)
+    by_ent = defaultdict(list)
+    for m in mentions:
+        by_ent[m["entity"]].append(m)
+
+    targets = [
+        eid for eid in ents
+        if m_count[eid] >= 25 and ev_count[eid] <= 1 and ents[eid]["type"] != "book"
+    ]
+    print(f"  {len(targets)} entities with ≥25 mentions but ≤1 events: {', '.join(targets)}")
+
+    id_list = ", ".join(ents)
+    system = (
+        "You curate the event registry of a Bahá'í-history knowledge graph. "
+        "Given an entity and snippets from the texts in which it is mentioned "
+        "(mostly The Dawn-Breakers and God Passes By), propose up to 4 concrete, "
+        "DATABLE events for its timeline. Only propose events you can identify "
+        "confidently from Bahá'í history; prefer the pivotal over the incidental. "
+        "Dates may be approximate (display 'c. 1848' etc.) but sort must be an "
+        "ISO-ish date for ordering. Reference ONLY these registry entity ids in "
+        "people/places lists: " + id_list + "\n\n"
+        "Return YAML only: list under key `events`, items:\n"
+        "  sort: YYYY-MM-DD\n  display: human date\n"
+        "  summary: one vivid, factual sentence (the entity itself must be involved)\n"
+        "  people: [ids]\n  places: [ids]\n  source: db|gpb\n"
+        "  confidence: high|medium|low\n"
+        "Omit events already implied by these existing summaries (they are "
+        "listed with the request). If nothing confident, return events: []."
+    )
+    out_all = []
+    for eid in targets:
+        ms = by_ent[eid]
+        db_first = sorted(ms, key=lambda m: (m["work"] != "db", m["n"]))
+        picked, seen_para = [], set()
+        for m in db_first:
+            key = (m["work"], m["n"])
+            if key in seen_para:
+                continue
+            seen_para.add(key)
+            picked.append(m)
+            if len(picked) >= 22:
+                break
+        existing = [ev["summary"] for ev in events
+                    if eid in (*ev.get("people", []), *ev.get("places", []),
+                               *ev.get("institutions", []), *ev.get("books", []))]
+        user = (
+            f"ENTITY: {eid} — {ents[eid]['name']} ({ents[eid]['gloss']})\n"
+            f"EXISTING EVENTS for it: {existing or 'none'}\n\nSNIPPETS:\n"
+            + "\n".join(f"- [{m['work']} {m['ref']}] {m['snippet']}" for m in picked)
+        )
+        out = ask(client, system, user, max_tokens=2000)
+        try:
+            evs = (yaml.safe_load(out) or {}).get("events", [])
+        except yaml.YAMLError:
+            print(f"  !! {eid}: unparseable response")
+            continue
+        for ev in evs:
+            ev["for"] = eid
+        out_all.extend(evs)
+        print(f"  {eid:22s} -> {len(evs)} proposals")
+    AI.mkdir(parents=True, exist_ok=True)
+    (AI / "event-proposals.yaml").write_text(
+        yaml.safe_dump({"events": out_all}, allow_unicode=True, sort_keys=False))
+    print(f"  {len(out_all)} proposals -> build/ai/event-proposals.yaml")
+
+
 def main() -> int:
     client = Anthropic(api_key=env_key())
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "propose":
         cmd_propose(client)
+    elif cmd == "propose-events":
+        cmd_propose_events(client)
     elif cmd == "disambiguate":
         cmd_disambiguate(client, sys.argv[2], sys.argv[3].split(","))
     elif cmd == "cite-events":

@@ -985,3 +985,10 @@ entities:
       written: "‘Akká, 1888–1890"
       place: akka
       library: https://reference.bahai.org/en/t/nz/DB/
+
+  - id: saidul-ulama
+    type: person
+    name: "The Sa‘ídu’l-‘Ulamá’"
+    aliases: ["Sa‘ídu’l-‘Ulamá’"]
+    gloss: "The leading mujtahid of Bárfurúsh, chief instigator of the Mázindarán persecutions and of the martyrdom of Quddús."
+    era: [1844, 1850]
