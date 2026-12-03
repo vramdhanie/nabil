@@ -169,6 +169,7 @@ events:
     summary: "The passing of ‘Abdu’l-Bahá in Haifa; His Will and Testament names Shoghi Effendi Guardian of the Cause."
     people: [abdul-baha, shoghi-effendi]
     places: [haifa]
+    institutions: [guardianship]
     books: [will-testament]
 
   - sort: "1953-10-01"
@@ -179,9 +180,9 @@ events:
 
   - sort: "1963-04-21"
     display: "April 21, 1963"
-    summary: "The first Universal House of Justice is elected in Haifa, a century after Bahá’u’lláh’s declaration in the Garden of Riḍván."
+    summary: "The Hands of the Cause, having carried the Crusade to victory, call the election of the first Universal House of Justice in Haifa — a century after Bahá’u’lláh’s declaration in the Garden of Riḍván."
     places: [haifa]
-    institutions: [uhj]
+    institutions: [uhj, hands-of-the-cause, international-bahai-council]
 
   - sort: "1983-01-01"
     display: "1983"
@@ -658,3 +659,73 @@ events:
     people: [abdul-baha]
     places: [haifa]
     source: gpb
+
+  # ---------------- The ministry of Shoghi Effendi (1921–1957) ----------------
+  - sort: "1922-01-16"
+    display: "January 1922"
+    summary: "The Will and Testament of ‘Abdu’l-Bahá is read at Haifa: Shoghi Effendi, twenty-four years old, takes up the Guardianship, and his first letters begin raising the Administrative Order."
+    people: [shoghi-effendi]
+    places: [haifa]
+    institutions: [guardianship]
+    books: [will-testament, bahai-administration]
+    source: uhj23
+
+  - sort: "1929-02-27"
+    display: "1929–1936"
+    summary: "In the World Order letters Shoghi Effendi unveils the station of the Faith’s Central Figures and the design of the world commonwealth their Revelation ordains."
+    people: [shoghi-effendi]
+    places: [haifa]
+    books: [world-order-bahaullah]
+
+  - sort: "1937-03-24"
+    display: "March 24, 1937"
+    summary: "Shoghi Effendi marries Mary Maxwell of Montreal — Amatu’l-Bahá Rúḥíyyih Khánum — who becomes his helpmate and secretary through the last twenty years of his ministry."
+    people: [shoghi-effendi, ruhiyyih-khanum]
+    places: [haifa, montreal]
+
+  - sort: "1937-04-21"
+    display: "1937"
+    summary: "The first Seven Year Plan is launched in North America — the opening campaign of ‘Abdu’l-Bahá’s Divine Plan, pressed forward in The Advent of Divine Justice."
+    people: [shoghi-effendi]
+    places: [united-states]
+    institutions: [guardianship]
+    books: [tablets-divine-plan, advent-divine-justice]
+    source: cf
+
+  - sort: "1941-03-28"
+    display: "1941"
+    summary: "As war engulfs the nations, Shoghi Effendi writes The Promised Day Is Come, reading the world’s ordeal as the judgment foretold by Bahá’u’lláh."
+    people: [shoghi-effendi]
+    places: [haifa]
+    books: [promised-day-come]
+
+  - sort: "1944-05-23"
+    display: "May 1944"
+    summary: "At the Faith’s first centenary Shoghi Effendi completes God Passes By, his sweeping history of its first hundred years."
+    people: [shoghi-effendi]
+    places: [haifa]
+    books: [god-passes-by]
+
+  - sort: "1951-01-09"
+    display: "1951"
+    summary: "Shoghi Effendi constitutes the International Bahá’í Council, forerunner of the Universal House of Justice, and in December names the first contingent of the Hands of the Cause."
+    people: [shoghi-effendi, ruhiyyih-khanum]
+    places: [haifa]
+    institutions: [international-bahai-council, hands-of-the-cause, guardianship]
+    source: cf
+
+  - sort: "1953-05-02"
+    display: "1953"
+    summary: "The Mother Temple of the West is dedicated at Wilmette, and at Riḍván Shoghi Effendi launches the Ten Year World Crusade — carrying the Faith to the remaining territories of the earth."
+    people: [shoghi-effendi]
+    places: [chicago, united-states]
+    institutions: [guardianship]
+    source: cf
+
+  - sort: "1957-11-04"
+    display: "November 4, 1957"
+    summary: "Shoghi Effendi dies suddenly in London, midway through the Crusade, and is laid to rest in the New Southgate cemetery; Rúḥíyyih Khánum and the Hands of the Cause, as Custodians, carry his Plan to its end."
+    people: [shoghi-effendi, ruhiyyih-khanum]
+    places: [london, resting-place-guardian]
+    institutions: [hands-of-the-cause, guardianship]
+    source: uhj23

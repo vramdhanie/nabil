@@ -32,6 +32,30 @@ works:
     url: https://reference.bahai.org/en/t/ab/ABL/
     kind: refbahai
     files: 74
+  - id: ba
+    title: "Bahá’í Administration"
+    author: "Shoghi Effendi"
+    url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/bahai-administration/bahai-administration.xhtml
+  - id: wob
+    title: "The World Order of Bahá’u’lláh"
+    author: "Shoghi Effendi"
+    url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/world-order-bahaullah/world-order-bahaullah.xhtml
+  - id: adj
+    title: "The Advent of Divine Justice"
+    author: "Shoghi Effendi"
+    url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/advent-divine-justice/advent-divine-justice.xhtml
+  - id: pdc
+    title: "The Promised Day Is Come"
+    author: "Shoghi Effendi"
+    url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/promised-day-come/promised-day-come.xhtml
+  - id: tdh
+    title: "This Decisive Hour"
+    author: "Shoghi Effendi"
+    url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/decisive-hour/decisive-hour.xhtml
+  - id: cf
+    title: "Citadel of Faith"
+    author: "Shoghi Effendi"
+    url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/citadel-faith/citadel-faith.xhtml
   - id: db
     title: The Dawn-Breakers
     author: "Nabíl-i-A‘ẓam"

@@ -2,9 +2,15 @@ cites:
 - key: 1848-04-10|The Báb is transferred to the fortress o
   ref: para 35
   url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/god-passes-by/god-passes-by.xhtml#292226719
+- key: 1848-10-10|Mullá Ḥusayn raises the Black Standard a
+  ref: para 75
+  url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/god-passes-by/god-passes-by.xhtml#906435629
 - key: '1850-05-01|The upheavals of Nayríz and Zanján: Vaḥí'
   ref: para 78
   url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/god-passes-by/god-passes-by.xhtml#289899638
+- key: 1850-07-09|By order of the Amír-Niẓám, the Báb — wi
+  ref: para 87
+  url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/god-passes-by/god-passes-by.xhtml#195004304
 - key: 1852-08-15|After a deranged attempt on the Sháh’s l
   ref: para 165
   url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/god-passes-by/god-passes-by.xhtml#230135457
@@ -14,9 +20,6 @@ cites:
 - key: 1863-04-22|In the Garden of Riḍván outside Baghdád,
   ref: para 261
   url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/god-passes-by/god-passes-by.xhtml#268475030
-- key: 1863-08-16|Bahá’u’lláh and His family arrive in Con
-  ref: para 282
-  url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/god-passes-by/god-passes-by.xhtml#633876148
 - key: 1868-08-31|Bahá’u’lláh, His family and companions e
   ref: para 340
   url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/god-passes-by/god-passes-by.xhtml#143871183
@@ -50,9 +53,6 @@ cites:
 - key: 1867-09-01|From Adrianople Bahá’u’lláh addresses th
   ref: para 304
   url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/god-passes-by/god-passes-by.xhtml#735709517
-- key: 1873-01-01|In the house of ‘Abbúd in ‘Akká, Bahá’u’
-  ref: para 407
-  url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/god-passes-by/god-passes-by.xhtml#372382082
 - key: 1815-01-01|Siyyid Káẓim journeys from his native Ra
   ref: p. 10
   url: https://reference.bahai.org/en/t/nz/DB/db-20.html#gr8
@@ -62,6 +62,9 @@ cites:
 - key: 1844-12-12|The Báb, with Quddús, reaches Mecca on p
   ref: p. 139
   url: https://reference.bahai.org/en/t/nz/DB/db-26.html#gr15
+- key: 1845-01-10|The Báb visits Medina, the city of the P
+  ref: p. 138
+  url: https://reference.bahai.org/en/t/nz/DB/db-26.html#gr14
 - key: 1845-07-01|On the Báb’s return from pilgrimage, Ḥus
   ref: p. 149
   url: https://reference.bahai.org/en/t/nz/DB/db-27.html#gr8
@@ -71,9 +74,6 @@ cites:
 - key: 1848-09-21|At Bárfurúsh the Sa‘ídu’l-‘Ulamá’ rouses
   ref: p. 328
   url: https://reference.bahai.org/en/t/nz/DB/db-38.html#gr7
-- key: 1849-05-16|Quddús, surrendered under a broken oath,
-  ref: p. 409
-  url: https://reference.bahai.org/en/t/nz/DB/db-39.html#gr49
 - key: 1851-08-01|At the Amír-Niẓám’s instance Bahá’u’lláh
   ref: p. 587
   url: https://reference.bahai.org/en/t/nz/DB/db-44.html#gr12
@@ -86,3 +86,27 @@ cites:
 - key: 1892-09-01|Inconsolable at the ascension of Bahá’u’
   ref: para 429
   url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/god-passes-by/god-passes-by.xhtml#634783890
+- key: 1912-05-01|On the shore of Lake Michigan ‘Abdu’l-Ba
+  ref: para 560
+  url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/god-passes-by/god-passes-by.xhtml#215529763
+- key: 1912-10-08|At the western rim of the continent ‘Abd
+  ref: para 562
+  url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/god-passes-by/god-passes-by.xhtml#418925440
+- key: 1912-12-05|His American mission complete, ‘Abdu’l-B
+  ref: para 559
+  url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/god-passes-by/god-passes-by.xhtml#359540231
+- key: 1913-12-05|‘Abdu’l-Bahá lands at Haifa, His three y
+  ref: para 497
+  url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/god-passes-by/god-passes-by.xhtml#803129652
+- key: 1922-01-16|The Will and Testament of ‘Abdu’l-Bahá i
+  ref: para 6
+  url: https://www.bahai.org/library/authoritative-texts/the-universal-house-of-justice/messages/20231128_001/20231128_001.xhtml#881855200
+- key: 1937-04-21|The first Seven Year Plan is launched in
+  ref: para 44
+  url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/citadel-faith/citadel-faith.xhtml#830955517
+- key: 1953-05-02|The Mother Temple of the West is dedicat
+  ref: para 376
+  url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/citadel-faith/citadel-faith.xhtml#934766268
+- key: '1957-11-04|Shoghi Effendi dies suddenly in London, '
+  ref: para 38
+  url: https://www.bahai.org/library/authoritative-texts/the-universal-house-of-justice/messages/20231128_001/20231128_001.xhtml#699351849

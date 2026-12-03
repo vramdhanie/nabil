@@ -24,3 +24,5 @@ collections:
   - { theme: history, slug: abdul-baha, entity: abdul-baha, limit: 8 }
   - { theme: history, slug: the-guardian, entity: shoghi-effendi, limit: 4 }
   - { theme: administration-agencies, slug: universal-house-justice, entity: uhj, limit: 6 }
+  - { theme: buildings-places, slug: resting-place-guardian, entity: resting-place-guardian, limit: 4 }
+  - { theme: history, slug: hands-cause-god, entity: hands-of-the-cause, limit: 6 }

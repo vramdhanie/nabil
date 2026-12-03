@@ -1114,3 +1114,121 @@ entities:
       written: "North America, 1912"
       place: united-states
       library: https://www.bahai.org/library/authoritative-texts/abdul-baha/promulgation-universal-peace/
+
+  # ---------------- The ministry of Shoghi Effendi ----------------
+  - id: ruhiyyih-khanum
+    type: person
+    name: "Rúḥíyyih Khánum"
+    aliases: ["Rúḥíyyih Khánum", "Amatu’l-Bahá", "Mary Maxwell"]
+    gloss: "Amatu’l-Bahá Rúḥíyyih Khánum, born Mary Maxwell (1910–2000) — wife of Shoghi Effendi, Hand of the Cause, and author of The Priceless Pearl."
+    era: [1910, 2000]
+
+  - id: guardianship
+    type: institution
+    name: "The Guardianship"
+    aliases: ["Guardianship"]
+    gloss: "The institution ordained in ‘Abdu’l-Bahá’s Will and Testament and held for thirty-six years by Shoghi Effendi, sole Guardian of the Bahá’í Faith."
+    era: [1921, 1957]
+
+  - id: hands-of-the-cause
+    type: institution
+    name: "Hands of the Cause of God"
+    aliases: ["Hands of the Cause"]
+    gloss: "Stewards appointed first by Bahá’u’lláh and later by Shoghi Effendi for the protection and propagation of the Faith — after 1957, the Custodians who carried the Crusade to its end."
+    era: [1887, 2007]
+
+  - id: international-bahai-council
+    type: institution
+    name: "The International Bahá’í Council"
+    aliases: ["International Bahá’í Council"]
+    gloss: "Constituted by Shoghi Effendi in 1951 as forerunner of the Universal House of Justice."
+    era: [1951, 1963]
+
+  - id: resting-place-guardian
+    type: place
+    subtype: holy site
+    name: "Resting Place of Shoghi Effendi"
+    aliases: ["Resting Place of Shoghi Effendi"]
+    gloss: "In the New Southgate cemetery of London, beneath a column crowned by an eagle — the grave of the Guardian of the Bahá’í Faith."
+    era: [1957, 2100]
+    coords: [51.6162, -0.1266]
+
+  # ---------------- Books of the Guardianship (titles not scanned — they
+  # double as names of concepts in the texts; they connect via events) ----
+  - id: bahai-administration
+    type: book
+    subtype: "Shoghi Effendi"
+    name: "Bahá’í Administration"
+    aliases: []
+    gloss: "Shoghi Effendi’s letters of 1922–1932 to the believers of North America — the building, stone by stone, of the Administrative Order."
+    era: [1922, 2100]
+    book:
+      author: shoghi-effendi
+      written: "Haifa, 1922–1932"
+      place: haifa
+      library: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/bahai-administration/
+
+  - id: world-order-bahaullah
+    type: book
+    subtype: "Shoghi Effendi"
+    name: "The World Order of Bahá’u’lláh"
+    aliases: []
+    gloss: "The great doctrinal letters of 1929–1936, unveiling the station of the Faith’s Central Figures and the design of its World Order."
+    era: [1929, 2100]
+    book:
+      author: shoghi-effendi
+      written: "Haifa, 1929–1936"
+      place: haifa
+      library: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/world-order-bahaullah/
+
+  - id: advent-divine-justice
+    type: book
+    subtype: "Shoghi Effendi"
+    name: "The Advent of Divine Justice"
+    aliases: []
+    gloss: "The letter of 1939 summoning North America to its spiritual destiny as the first Seven Year Plan unfolded."
+    era: [1939, 2100]
+    book:
+      author: shoghi-effendi
+      written: "Haifa, 1939"
+      place: haifa
+      library: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/advent-divine-justice/
+
+  - id: promised-day-come
+    type: book
+    subtype: "Shoghi Effendi"
+    name: "The Promised Day Is Come"
+    aliases: []
+    gloss: "Written as the Second World War engulfed the nations (1941) — Shoghi Effendi’s commentary on the world’s travail as the judgment foretold by Bahá’u’lláh."
+    era: [1941, 2100]
+    book:
+      author: shoghi-effendi
+      written: "Haifa, 1941"
+      place: haifa
+      library: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/promised-day-come/
+
+  - id: this-decisive-hour
+    type: book
+    subtype: "Shoghi Effendi"
+    name: "This Decisive Hour"
+    aliases: []
+    gloss: "Messages to the North American believers, 1932–1946, through depression, war and the first Seven Year Plan."
+    era: [1932, 2100]
+    book:
+      author: shoghi-effendi
+      written: "Haifa, 1932–1946"
+      place: haifa
+      library: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/decisive-hour/
+
+  - id: citadel-faith
+    type: book
+    subtype: "Shoghi Effendi"
+    name: "Citadel of Faith"
+    aliases: []
+    gloss: "Messages to America 1947–1957 — the decade of the Ten Year World Crusade, in the Guardian’s final years."
+    era: [1947, 2100]
+    book:
+      author: shoghi-effendi
+      written: "Haifa, 1947–1957"
+      place: haifa
+      library: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/citadel-faith/
