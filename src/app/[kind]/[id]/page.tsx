@@ -4,6 +4,7 @@ import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import MapView from "@/components/MapView";
 import type { EntityCard, EntityFile } from "@/lib/types";
 
 const KIND_FOR_TYPE: Record<string, string> = {
@@ -113,6 +114,38 @@ export default async function EntityPage({ params }: { params: Promise<{ kind: s
                 ))}
               </div>
             ))}
+          </>
+        )}
+
+        {e.gallery.length > 0 && (
+          <>
+            <h2 className="mb-4 mt-10 font-serif text-xl font-semibold">Photographs</h2>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {e.gallery.map((g) => (
+                <a key={g.file} href={g.source} target="_blank" rel="noopener noreferrer" className="group block" title={`${g.caption} — view at media.bahai.org`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={g.file} alt={g.caption} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover transition-opacity group-hover:opacity-85" />
+                  <span className="mt-1 block text-[11px] leading-snug text-muted">{g.caption}</span>
+                </a>
+              ))}
+            </div>
+            <p className="mt-2 text-[11px] text-muted/70">
+              Photographs © Bahá’í International Community ·{" "}
+              <a href="https://media.bahai.org/" className="hover:underline">Bahá’í Media Bank</a>
+            </p>
+          </>
+        )}
+
+        {e.coords && (
+          <>
+            <h2 className="mb-4 mt-10 font-serif text-xl font-semibold">Location</h2>
+            <div className="h-72 overflow-hidden rounded-xl border border-white/10">
+              <MapView
+                coords={e.coords}
+                name={e.name}
+                zoom={e.subtype && ["holy site", "building", "prison"].includes(e.subtype) ? 14 : e.subtype === "fortress" ? 10 : 6}
+              />
+            </div>
           </>
         )}
 

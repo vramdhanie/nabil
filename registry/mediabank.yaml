@@ -1,0 +1,26 @@
+# Bahá'í Media Bank harvest map: which media.bahai.org collections feed
+# which entity's photo gallery, and how many photos to take.
+#
+# The Media Bank is Vincent's preferred photo source. It is a Gatsby site:
+# themes at /page-data/{theme}/page-data.json, assets hosted on DatoCMS
+# (resizable via ?w=). Credit: © Bahá'í International Community, with each
+# photo's detail page linked. The Media Bank itself publishes no portraits
+# of the Báb or Bahá'u'lláh, so their "images related to" collections are
+# shrines, relics and calligraphy — consistent with imagePolicy.
+#
+# Review note: run `mediabank.py` and read the printed captions before
+# committing newly harvested photos.
+
+collections:
+  - { theme: buildings-places, slug: shrine-bab-terraces, entity: shrine-bab, limit: 8 }
+  - { theme: buildings-places, slug: shrine-bahaullah, entity: shrine-bahaullah, limit: 8 }
+  - { theme: buildings-places, slug: mansion-bahji-gardens, entity: bahji, limit: 6 }
+  - { theme: buildings-places, slug: city-akka, entity: akka, limit: 6 }
+  - { theme: buildings-places, slug: prison, entity: akka, limit: 4 }
+  - { theme: buildings-places, slug: monument-gardens, entity: bahiyyih-khanum, limit: 4 }
+  - { theme: buildings-places, slug: administrative-buildings, entity: seat-uhj, limit: 6 }
+  - { theme: history, slug: bahaullah, entity: bahaullah, limit: 6 }
+  - { theme: history, slug: the-bab, entity: bab, limit: 6 }
+  - { theme: history, slug: abdul-baha, entity: abdul-baha, limit: 8 }
+  - { theme: history, slug: the-guardian, entity: shoghi-effendi, limit: 4 }
+  - { theme: administration-agencies, slug: universal-house-justice, entity: uhj, limit: 6 }

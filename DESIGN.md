@@ -78,10 +78,33 @@ build.py     →  public/data/…           validated, denormalized app data
 
 ## Photos
 
-media.bahai.org (Bahá’í Media Bank) is the preferred source — JS app, needs
-browser-driven harvesting; credit “© Bahá’í International Community”.
-Wikimedia Commons as fallback. Always downloaded into `public/images/`,
-never hotlinked.
+media.bahai.org (Bahá’í Media Bank) is the preferred source — it's a Gatsby
+site: themes at `/page-data/{theme}/page-data.json`, assets on DatoCMS
+(resizable via `?w=`), so the harvest is plain HTTP (`pipeline/mediabank.py`,
+driven by `registry/mediabank.yaml` mapping collection → entity → limit).
+Credit “© Bahá’í International Community”, each photo linking its
+media.bahai.org detail page. Review harvested captions before committing.
+Wikimedia Commons as fallback (`registry/images.yaml` primaries). Always
+downloaded into `public/images/`, never hotlinked.
+
+Galleries render in a Photos tab (panel + prerendered pages). The Media
+Bank publishes no portraits of the Báb or Bahá’u’lláh, so even their
+gallery collections are practice-consistent; the primary-image
+`portrait-never` build rule still stands.
+
+## Maps
+
+Places carry `coords: [lat, lon]` in the registry. A Map tab (panel) and a
+Location section (prerendered pages) render Leaflet with CARTO dark-matter
+tiles (OSM + CARTO attribution), zoom by subtype (building/holy site 14,
+fortress 10, city 6). Historic-site coordinates (Ṭabarsí, Badasht, Chihríq,
+Síyáh-Chál) are best-known approximations.
+
+## Mobile
+
+The side panel is a bottom sheet on small screens: collapsed to a name bar
+by default (the graph owns the screen), expanded deliberately per entity.
+The era bar sits above the collapsed sheet.
 
 ## Corpus phases
 

@@ -158,6 +158,7 @@ entities:
     aliases: ["Shíráz"]
     gloss: "City of the province of Fárs, Persia — birthplace of the Báb and cradle of His Revelation."
     era: [1819, 2100]
+    coords: [29.5918, 52.5837]
 
   - id: tihran
     type: place
@@ -166,6 +167,7 @@ entities:
     aliases: ["Ṭihrán", "Tehran"]
     gloss: "Capital of Persia, birthplace of Bahá’u’lláh — extolled by Him as the “mother of the world.”"
     era: [1817, 2100]
+    coords: [35.6892, 51.389]
 
   - id: baghdad
     type: place
@@ -174,6 +176,7 @@ entities:
     aliases: ["Baghdád"]
     gloss: "City of Bahá’u’lláh’s first exile (1853–1863), and of the garden where He declared His mission."
     era: [1853, 2100]
+    coords: [33.3152, 44.3661]
 
   - id: constantinople
     type: place
@@ -182,6 +185,7 @@ entities:
     aliases: ["Constantinople", "Istanbul"]
     gloss: "Capital of the Ottoman Empire, second station of Bahá’u’lláh’s exile (1863)."
     era: [1863, 2100]
+    coords: [41.0082, 28.9784]
 
   - id: adrianople
     type: place
@@ -190,6 +194,7 @@ entities:
     aliases: ["Adrianople", "Edirne"]
     gloss: "The “remote prison” of Bahá’u’lláh’s exile (1863–1868), whence His proclamation to the kings went forth."
     era: [1863, 2100]
+    coords: [41.6771, 26.5557]
 
   - id: akka
     type: place
@@ -198,6 +203,7 @@ entities:
     aliases: ["‘Akká", "Acre"]
     gloss: "The prison-city of the Ottoman Empire to which Bahá’u’lláh was banished in 1868 — the Most Great Prison."
     era: [1868, 2100]
+    coords: [32.9281, 35.082]
 
   - id: haifa
     type: place
@@ -206,6 +212,7 @@ entities:
     aliases: ["Haifa"]
     gloss: "City at the foot of Mount Carmel, across the bay from ‘Akká; world administrative centre of the Bahá’í Faith."
     era: [1868, 2100]
+    coords: [32.8191, 34.9983]
 
   - id: isfahan
     type: place
@@ -214,6 +221,7 @@ entities:
     aliases: ["Iṣfahán"]
     gloss: "Former capital of Persia where the Báb found brief refuge under its governor, Manúchihr Khán."
     era: [1846, 2100]
+    coords: [32.6546, 51.668]
 
   - id: tabriz
     type: place
@@ -222,6 +230,7 @@ entities:
     aliases: ["Tabríz"]
     gloss: "Capital of Ádhirbáyján — scene of the Báb’s examination, imprisonment and martyrdom."
     era: [1846, 2100]
+    coords: [38.08, 46.2919]
 
   - id: mahku
     type: place
@@ -230,6 +239,7 @@ entities:
     aliases: ["Máh-Kú"]
     gloss: "Mountain fortress on the Ottoman frontier, first prison of the Báb (1847–48), where much of the Persian Bayán was revealed."
     era: [1847, 2100]
+    coords: [39.2952, 44.5167]
 
   - id: chihriq
     type: place
@@ -238,6 +248,7 @@ entities:
     aliases: ["Chihríq"]
     gloss: "The “grievous mountain” — second fortress-prison of the Báb (1848–1850)."
     era: [1848, 2100]
+    coords: [38.2333, 44.7667]
 
   - id: bushihr
     type: place
@@ -246,6 +257,7 @@ entities:
     aliases: ["Búshihr"]
     gloss: "Persian Gulf port where the Báb spent His years as a merchant."
     era: [1835, 2100]
+    coords: [28.9684, 50.8385]
 
   - id: karbila
     type: place
@@ -254,6 +266,7 @@ entities:
     aliases: ["Karbilá"]
     gloss: "Shrine city of ‘Iráq where Siyyid Káẓim taught and the companions awaited the Promised One."
     era: [1793, 2100]
+    coords: [32.616, 44.0249]
 
   - id: qazvin
     type: place
@@ -262,6 +275,7 @@ entities:
     aliases: ["Qazvín"]
     gloss: "Native city of Ṭáhirih."
     era: [1817, 2100]
+    coords: [36.2797, 50.0049]
 
   - id: badasht
     type: place
@@ -270,6 +284,7 @@ entities:
     aliases: ["Badasht"]
     gloss: "Hamlet where the conference of 1848 proclaimed the Bábí Dispensation’s break with the past."
     era: [1848, 1852]
+    coords: [36.4486, 55.0797]
 
   - id: tabarsi
     type: place
@@ -278,6 +293,7 @@ entities:
     aliases: ["Shaykh Ṭabarsí", "Ṭabarsí"]
     gloss: "Shrine and fort in Mázindarán where Mullá Ḥusayn, Quddús and three hundred companions withstood siege (1848–49)."
     era: [1848, 1852]
+    coords: [36.5903, 52.8126]
 
   - id: nayriz
     type: place
@@ -286,6 +302,7 @@ entities:
     aliases: ["Nayríz"]
     gloss: "Town in Fárs, scene of the upheavals led by Vaḥíd (1850) and of a second persecution (1853)."
     era: [1850, 2100]
+    coords: [29.1988, 54.3278]
 
   - id: zanjan
     type: place
@@ -294,6 +311,7 @@ entities:
     aliases: ["Zanján"]
     gloss: "City of Ḥujjat, which endured the longest and bloodiest of the Bábí sieges (1850–51)."
     era: [1850, 2100]
+    coords: [36.6736, 48.4787]
 
   - id: mount-carmel
     type: place
@@ -302,6 +320,7 @@ entities:
     aliases: ["Mount Carmel", "Carmel"]
     gloss: "The “mountain of God” above Haifa, designated by Bahá’u’lláh as the seat of the Faith’s spiritual and administrative centre."
     era: [1868, 2100]
+    coords: [32.814, 34.987]
 
   - id: bahji
     type: place
@@ -310,6 +329,7 @@ entities:
     aliases: ["Bahjí"]
     gloss: "The mansion and gardens outside ‘Akká where Bahá’u’lláh spent His final years."
     era: [1879, 2100]
+    coords: [32.9431, 35.0922]
 
   - id: siyah-chal
     type: place
@@ -318,6 +338,7 @@ entities:
     aliases: ["Síyáh-Chál"]
     gloss: "The “Black Pit” of Ṭihrán — the dungeon where, in 1852, the first stirrings of Bahá’u’lláh’s Revelation came to Him."
     era: [1852, 1853]
+    coords: [35.6804, 51.4204]
 
   # ---------------- Holy sites ----------------
   - id: house-bab
@@ -327,6 +348,7 @@ entities:
     aliases: ["House of the Báb"]
     gloss: "The modest house in Shíráz where the Báb declared His mission on the evening of May 22, 1844 — ordained by Bahá’u’lláh as a place of pilgrimage."
     era: [1819, 1979]
+    coords: [29.6127, 52.5439]
 
   - id: shrine-bab
     type: place
@@ -335,6 +357,7 @@ entities:
     aliases: ["Shrine of the Báb"]
     gloss: "On the slope of Mount Carmel, the resting place of the Báb’s remains, in the spot chosen by Bahá’u’lláh and built by ‘Abdu’l-Bahá."
     era: [1899, 2100]
+    coords: [32.8136, 34.9858]
 
   - id: shrine-bahaullah
     type: place
@@ -343,6 +366,7 @@ entities:
     aliases: ["Shrine of Bahá’u’lláh"]
     gloss: "At Bahjí, the resting place of Bahá’u’lláh and the Qiblih of the Bahá’í world."
     era: [1892, 2100]
+    coords: [32.9435, 35.0922]
 
   # ---------------- Institutions ----------------
   - id: letters-of-the-living
@@ -366,3 +390,4 @@ entities:
     aliases: ["Seat of the Universal House of Justice"]
     gloss: "The marble-columned building on the Arc of Mount Carmel, occupied by the House of Justice since 1983."
     era: [1983, 2100]
+    coords: [32.8115, 34.9839]

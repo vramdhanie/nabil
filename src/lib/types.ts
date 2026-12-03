@@ -50,7 +50,18 @@ export interface WorkMentions {
   items: MentionItem[];
 }
 
+export interface GalleryItem {
+  file: string;
+  caption: string;
+  credit: string;
+  /** media.bahai.org detail page for the photo. */
+  source: string;
+}
+
 export interface EntityFile extends EntityCard {
+  /** [lat, lon] — places only. */
+  coords: [number, number] | null;
+  gallery: GalleryItem[];
   image: EntityImage | null;
   timeline: TimelineEvent[];
   orbit: { nodes: EntityCard[]; edges: OrbitEdge[] };

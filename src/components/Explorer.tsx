@@ -27,6 +27,9 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
   const [entity, setEntity] = useState<EntityFile | null>(null);
   const [era, setEra] = useState<number>(ERA_MAX);
   const [query, setQuery] = useState("");
+  // Mobile: the panel is a bottom sheet, collapsed by default so the graph
+  // owns the screen; the user opens it deliberately per entity.
+  const [sheetOpen, setSheetOpen] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
   const sim = useRef<{ nodes: Map<string, SimNode>; edges: { a: string; b: string; w: number; el: SVGLineElement }[]; center: string }>({ nodes: new Map(), edges: [], center: initial });
   const eraRef = useRef(era);
@@ -273,7 +276,7 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
 
         <svg ref={svgRef} className="block h-full w-full" />
 
-        <div className="absolute inset-x-6 bottom-4 flex items-center gap-4 rounded-xl border border-white/10 bg-[#0d1017]/75 px-4 py-2.5 backdrop-blur">
+        <div className="absolute inset-x-4 bottom-16 flex items-center gap-4 rounded-xl border border-white/10 bg-[#0d1017]/75 px-4 py-2.5 backdrop-blur md:inset-x-6 md:bottom-4">
           <span className="w-8 text-xs text-muted">Era</span>
           <div className="min-w-0 flex-1">
             <input
@@ -302,7 +305,12 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
         </div>
       </div>
 
-      <Panel entity={entity} onTravel={focusOn} />
+      <Panel
+        entity={entity}
+        onTravel={focusOn}
+        mobileOpen={sheetOpen}
+        onMobileToggle={() => setSheetOpen((o) => !o)}
+      />
     </div>
   );
 }

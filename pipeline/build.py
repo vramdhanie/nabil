@@ -41,6 +41,8 @@ def main() -> int:
     events = yaml.safe_load((ROOT / "registry" / "events.yaml").read_text())["events"]
     images = yaml.safe_load((ROOT / "registry" / "images.yaml").read_text())["images"] or {}
     mentions = json.loads((BUILD / "mentions.json").read_text())
+    gallery_file = BUILD / "gallery.json"
+    gallery = json.loads(gallery_file.read_text()) if gallery_file.exists() else {}
     works = {w["id"]: w for w in yaml.safe_load((ROOT / "pipeline" / "works.yaml").read_text())["works"]}
 
     ents = {e["id"]: e for e in registry}
@@ -155,7 +157,9 @@ def main() -> int:
 
         out = {
             **card(eid),
+            "coords": e.get("coords"),
             "image": resolve_image(eid),
+            "gallery": gallery.get(eid, []),
             "timeline": timeline,
             "orbit": {
                 "nodes": [card(x) for x in orbit_ids],
