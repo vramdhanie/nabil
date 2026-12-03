@@ -1,0 +1,39 @@
+# Entity images — downloaded into public/images/ by hand or by the (future)
+# media.bahai.org harvest, never hotlinked. One entry per entity.
+#
+# RULE (enforced by build.py): an entity whose registry entry carries
+# imagePolicy: portrait-never may NOT appear here. Its pages display the
+# image of its `standin` place instead.
+#
+# Vincent prefers media.bahai.org (Bahá'í Media Bank) as the source; credit
+# "© Bahá'í International Community". Wikimedia Commons is the fallback.
+
+images:
+  shiraz:
+    file: /images/shiraz.jpg
+    caption: "The Nasir-al-Mulk mosque, Shíráz"
+    credit: "Wikimedia Commons"
+  tihran:
+    file: /images/tihran.jpg
+    caption: "Golestan Palace, Ṭihrán"
+    credit: "Wikimedia Commons"
+  mahku:
+    file: /images/mahku.jpg
+    caption: "The fortress of Máh-Kú"
+    credit: "Wikimedia Commons"
+  shrine-bab:
+    file: /images/shrine-bab.jpg
+    caption: "The Shrine of the Báb, Mount Carmel"
+    credit: "Wikimedia Commons"
+  shrine-bahaullah:
+    file: /images/shrine-bahaullah.jpg
+    caption: "The Shrine of Bahá’u’lláh at Bahjí"
+    credit: "Wikimedia Commons"
+  abdul-baha:
+    file: /images/abdul-baha.jpg
+    caption: "‘Abdu’l-Bahá in Paris, 1911"
+    credit: "© Bahá’í International Community"
+  house-bab:
+    file: /images/house-bab.jpg
+    caption: "The House of the Báb, Shíráz"
+    credit: "Wikimedia Commons"

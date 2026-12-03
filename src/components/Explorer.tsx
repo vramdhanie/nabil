@@ -1,0 +1,308 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import { entityColor, fold, loadEntity, prefetchOrbit, useIndex } from "@/lib/data";
+import type { EntityCard, EntityFile } from "@/lib/types";
+import Panel from "./Panel";
+
+const NS = "http://www.w3.org/2000/svg";
+const ERA_MIN = 1817;
+const ERA_MAX = new Date().getFullYear();
+const MILESTONES: Record<number, string> = {
+  1817: "1817", 1844: "1844", 1892: "1892", 1921: "1921", 1963: "1963",
+  [ERA_MAX]: "Today",
+};
+const THUMB = 16; // matches the native range thumb width
+
+interface SimNode {
+  id: string;
+  card: EntityCard;
+  x: number; y: number; vx: number; vy: number; r: number;
+  el: SVGGElement; shape: SVGElement; label: SVGTextElement; halo: SVGCircleElement;
+}
+
+export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
+  const index = useIndex();
+  const [entity, setEntity] = useState<EntityFile | null>(null);
+  const [era, setEra] = useState<number>(ERA_MAX);
+  const [query, setQuery] = useState("");
+  const svgRef = useRef<SVGSVGElement>(null);
+  const sim = useRef<{ nodes: Map<string, SimNode>; edges: { a: string; b: string; w: number; el: SVGLineElement }[]; center: string }>({ nodes: new Map(), edges: [], center: initial });
+  const eraRef = useRef(era);
+  useEffect(() => {
+    eraRef.current = era;
+  }, [era]);
+
+  const focusOn = useCallback((id: string) => {
+    sim.current.center = id;
+    loadEntity(id).then((e) => {
+      if (!e) return;
+      setEntity(e);
+      prefetchOrbit(e);
+      window.history.replaceState(null, "", `/?focus=${id}`);
+    });
+  }, []);
+
+  // initial load (allow ?focus= deep links)
+  useEffect(() => {
+    const focus = new URLSearchParams(window.location.search).get("focus");
+    focusOn(focus || initial);
+  }, [focusOn, initial]);
+
+  // ---- rebuild graph DOM when the centered entity changes ----
+  useEffect(() => {
+    if (!entity || !svgRef.current) return;
+    const svg = svgRef.current;
+    const S = sim.current;
+    const W = svg.clientWidth, H = svg.clientHeight;
+
+    let defs = svg.querySelector("defs");
+    let gl = svg.querySelector<SVGGElement>("g.links");
+    let gn = svg.querySelector<SVGGElement>("g.nodes");
+    if (!defs || !gl || !gn) {
+      svg.innerHTML = "";
+      defs = document.createElementNS(NS, "defs");
+      gl = document.createElementNS(NS, "g"); gl.classList.add("links");
+      gn = document.createElementNS(NS, "g"); gn.classList.add("nodes");
+      svg.append(defs, gl, gn);
+    }
+
+    const wanted = new Map<string, EntityCard>();
+    wanted.set(entity.id, entity);
+    for (const n of entity.orbit.nodes) wanted.set(n.id, n);
+
+    // drop nodes that left the orbit
+    for (const [id, n] of S.nodes) {
+      if (!wanted.has(id)) { n.el.remove(); S.nodes.delete(id); }
+    }
+    // add new nodes (keep positions of persisting ones — that's the glide)
+    let i = 0;
+    for (const [id, card] of wanted) {
+      i++;
+      if (S.nodes.has(id)) { S.nodes.get(id)!.card = card; continue; }
+      if (card.thumb && !svg.querySelector(`#ph-${CSS.escape(id)}`)) {
+        const pat = document.createElementNS(NS, "pattern");
+        pat.setAttribute("id", `ph-${id}`);
+        pat.setAttribute("patternContentUnits", "objectBoundingBox");
+        pat.setAttribute("width", "1"); pat.setAttribute("height", "1");
+        const im = document.createElementNS(NS, "image");
+        im.setAttribute("href", card.thumb);
+        im.setAttribute("width", "1"); im.setAttribute("height", "1");
+        im.setAttribute("preserveAspectRatio", "xMidYMid slice");
+        pat.append(im); defs.append(pat);
+      }
+      const g = document.createElementNS(NS, "g") as SVGGElement;
+      g.style.cursor = "pointer";
+      const halo = document.createElementNS(NS, "circle") as SVGCircleElement;
+      halo.setAttribute("fill", "none");
+      const holySite = card.type === "place" && card.subtype === "holy site";
+      const shape = holySite
+        ? document.createElementNS(NS, "rect")
+        : document.createElementNS(NS, "circle");
+      if (holySite) shape.setAttribute("rx", "3");
+      const label = document.createElementNS(NS, "text") as SVGTextElement;
+      label.textContent = card.name;
+      label.setAttribute("text-anchor", "middle");
+      label.setAttribute("fill", "#e8e6e1");
+      label.style.paintOrder = "stroke";
+      label.style.stroke = "rgba(13,16,23,.85)";
+      label.style.strokeWidth = "3px";
+      g.append(halo, shape, label);
+      g.addEventListener("click", () => focusOn(id));
+      gn.append(g);
+      const angle = (i / wanted.size) * Math.PI * 2;
+      S.nodes.set(id, {
+        id, card,
+        x: W / 2 + Math.cos(angle) * 230, y: H / 2 + Math.sin(angle) * 180,
+        vx: 0, vy: 0,
+        r: 10 + Math.sqrt(card.mentions + 2) * 0.9,
+        el: g, shape, label, halo,
+      });
+    }
+    // center node gets a nudge toward the middle
+    const c = S.nodes.get(entity.id);
+    if (c) { c.vx += (W / 2 - c.x) * 0.1; c.vy += (H / 2 - c.y) * 0.1; }
+
+    // rebuild edges
+    for (const e of S.edges) e.el.remove();
+    S.edges = [];
+    for (const e of entity.orbit.edges) {
+      if (!S.nodes.has(e.a) || !S.nodes.has(e.b)) continue;
+      const el = document.createElementNS(NS, "line") as SVGLineElement;
+      el.setAttribute("stroke-width", String(Math.min(1 + e.w / 14, 4)));
+      gl.append(el);
+      S.edges.push({ ...e, el });
+    }
+  }, [entity, focusOn]);
+
+  // ---- physics loop (imperative; never re-renders React) ----
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    let raf = 0;
+    const tick = () => {
+      const S = sim.current;
+      const W = svg.clientWidth, H = svg.clientHeight;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      const ns = [...S.nodes.values()];
+      for (const e of S.edges) {
+        const A = S.nodes.get(e.a), B = S.nodes.get(e.b);
+        if (!A || !B) continue;
+        const centered = e.a === S.center || e.b === S.center;
+        const rest = centered ? 150 + 900 / (e.w + 8) : 235;
+        let dx = B.x - A.x, dy = B.y - A.y;
+        const d = Math.hypot(dx, dy) || 1;
+        const f = (d - rest) * 0.004 * (centered ? 2.2 : 0.35);
+        dx /= d; dy /= d;
+        A.vx += dx * f; A.vy += dy * f; B.vx -= dx * f; B.vy -= dy * f;
+      }
+      for (let i = 0; i < ns.length; i++) {
+        for (let j = i + 1; j < ns.length; j++) {
+          const A = ns[i], B = ns[j];
+          let dx = B.x - A.x, dy = B.y - A.y;
+          const d2 = dx * dx + dy * dy || 1, d = Math.sqrt(d2);
+          const f = Math.min(3000 / d2, 1.4);
+          dx /= d; dy /= d;
+          A.vx -= dx * f; A.vy -= dy * f; B.vx += dx * f; B.vy += dy * f;
+        }
+      }
+      const C = S.nodes.get(S.center);
+      if (C) { C.vx += (W / 2 - C.x) * 0.06; C.vy += (H / 2 - C.y) * 0.06; }
+      for (const n of ns) {
+        n.vx += (W / 2 - n.x) * 0.0012; n.vy += (H / 2 - n.y) * 0.0012;
+        n.vx *= 0.86; n.vy *= 0.86;
+        n.x += n.vx; n.y += n.vy;
+        n.x = Math.max(45, Math.min(W - 45, n.x));
+        n.y = Math.max(45, Math.min(H - 80, n.y));
+      }
+      // paint
+      const year = eraRef.current;
+      const alive = (card: EntityCard) =>
+        year >= ERA_MAX || (card.era[0] <= year && year <= card.era[1] + 2);
+      for (const e of S.edges) {
+        const A = S.nodes.get(e.a), B = S.nodes.get(e.b);
+        if (!A || !B) continue;
+        e.el.setAttribute("x1", String(A.x)); e.el.setAttribute("y1", String(A.y));
+        e.el.setAttribute("x2", String(B.x)); e.el.setAttribute("y2", String(B.y));
+        const hot = e.a === S.center || e.b === S.center;
+        e.el.setAttribute("stroke", hot ? "rgba(224,179,92,.35)" : "rgba(255,255,255,.08)");
+        e.el.style.opacity = alive(A.card) && alive(B.card) ? "1" : "0.12";
+      }
+      for (const n of ns) {
+        const isC = n.id === S.center;
+        const r = isC ? n.r * 1.25 : n.r;
+        n.el.setAttribute("transform", `translate(${n.x},${n.y})`);
+        const tone = entityColor(n.card);
+        const holySite = n.card.type === "place" && n.card.subtype === "holy site";
+        const photo = !!n.card.thumb && !holySite;
+        n.shape.setAttribute("fill", photo ? `url(#ph-${n.id})` : tone);
+        n.shape.setAttribute("fill-opacity", photo || isC ? "1" : ".82");
+        if (photo || holySite) {
+          n.shape.setAttribute("stroke", holySite ? "rgba(224,179,92,.8)" : tone);
+          n.shape.setAttribute("stroke-width", holySite ? "1.5" : "2");
+        }
+        if (holySite) {
+          const s = r * 1.6;
+          n.shape.setAttribute("width", String(s)); n.shape.setAttribute("height", String(s));
+          n.shape.setAttribute("x", String(-s / 2)); n.shape.setAttribute("y", String(-s / 2));
+          n.shape.setAttribute("transform", "rotate(45)");
+        } else {
+          n.shape.setAttribute("r", String(r));
+        }
+        n.halo.setAttribute("r", String(isC ? r + 7 : 0));
+        n.halo.setAttribute("stroke", "rgba(224,179,92,.5)");
+        n.halo.setAttribute("stroke-width", isC ? "1.5" : "0");
+        n.label.setAttribute("y", String(r + 15));
+        n.label.style.font = isC ? "600 14px Georgia, serif" : "12.5px Georgia, serif";
+        n.el.style.opacity = alive(n.card) ? "1" : "0.15";
+        n.el.style.transition = "opacity .4s";
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  // ---- search ----
+  const hits = query && index
+    ? index.filter((e) => fold(e.name).includes(fold(query.trim()))).slice(0, 7)
+    : [];
+
+  // ---- era ticks ----
+  const ticks: { y: number; label?: string }[] = [];
+  for (let y = 1820; y < ERA_MAX; y += 10) ticks.push({ y });
+  for (const [y, label] of Object.entries(MILESTONES)) {
+    const yr = Number(y);
+    const existing = ticks.find((t) => t.y === yr);
+    if (existing) existing.label = label;
+    else ticks.push({ y: yr, label });
+  }
+  ticks.sort((a, b) => a.y - b.y);
+  const tickLeft = (y: number) =>
+    `calc(${THUMB / 2}px + (100% - ${THUMB}px) * ${(y - ERA_MIN) / (ERA_MAX - ERA_MIN)})`;
+
+  return (
+    <div className="flex h-full min-h-0">
+      <div className="relative min-w-0 flex-1">
+        <div className="absolute left-4 top-4 z-10 w-72">
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search people, places… (try “Tahirih”)"
+            className="w-full rounded-lg border border-white/10 bg-[#0a0d13]/90 px-3 py-2 text-sm outline-none backdrop-blur focus:border-accent/50"
+          />
+          {hits.length > 0 && (
+            <div className="mt-1 overflow-hidden rounded-lg border border-white/10 bg-[#171c29]">
+              {hits.map((h) => (
+                <button
+                  key={h.id}
+                  onClick={() => { focusOn(h.id); setQuery(""); }}
+                  className="flex w-full items-baseline gap-2 px-3 py-2 text-left text-sm hover:bg-white/5"
+                >
+                  <span className="rounded-full border px-1.5 text-[10px] uppercase tracking-wide"
+                    style={{ color: entityColor(h), borderColor: entityColor(h) }}>
+                    {h.type === "place" ? h.subtype ?? "place" : h.type}
+                  </span>
+                  {h.name}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <svg ref={svgRef} className="block h-full w-full" />
+
+        <div className="absolute inset-x-6 bottom-4 flex items-center gap-4 rounded-xl border border-white/10 bg-[#0d1017]/75 px-4 py-2.5 backdrop-blur">
+          <span className="w-8 text-xs text-muted">Era</span>
+          <div className="min-w-0 flex-1">
+            <input
+              type="range"
+              min={ERA_MIN}
+              max={ERA_MAX}
+              value={era}
+              onChange={(e) => setEra(Number(e.target.value))}
+              aria-label="Era"
+              className="w-full accent-accent"
+            />
+            <div className="relative mt-0.5 h-4">
+              {ticks.map((t) => (
+                <span key={t.y} className="absolute top-0 flex -translate-x-1/2 flex-col items-center" style={{ left: tickLeft(t.y) }}>
+                  <i className={`block w-px ${t.label ? "h-[7px] bg-accent/60" : "h-[5px] bg-white/25"}`} />
+                  {t.label && (
+                    <b className="mt-px font-serif text-[9.5px] font-normal text-accent">{t.label}</b>
+                  )}
+                </span>
+              ))}
+            </div>
+          </div>
+          <span className="w-14 text-right font-serif text-[13px] font-semibold text-accent">
+            {era >= ERA_MAX ? "Today" : era}
+          </span>
+        </div>
+      </div>
+
+      <Panel entity={entity} onTravel={focusOn} />
+    </div>
+  );
+}

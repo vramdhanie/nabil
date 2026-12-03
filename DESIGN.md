@@ -1,0 +1,91 @@
+# Nabíl — design
+
+A knowledge graph of the people, places and events of Bahá’í history, built
+from the authoritative texts at bahai.org/library. Named for Nabíl-i-A‘ẓam,
+chronicler of *The Dawn-Breakers* (the About page tells this story).
+
+Live at **nabil.vincentramdhanie.com** · Firebase project **nabil-1844** ·
+Next.js static export + TypeScript + Tailwind.
+
+## Principles
+
+- **Every claim is cited.** Mentions carry snippets that deep-link to the
+  exact paragraph at bahai.org (`{work-url}#{anchor}` — the library's stable
+  `brl-location` ids survive in the downloadable single-page HTML). The site
+  is a doorway into the library, not a replacement.
+- **No portraits of the Báb or Bahá’u’lláh — enforced, not remembered.**
+  Registry `imagePolicy: portrait-never`; the build FAILS if an image is ever
+  attached to a flagged entity. Their pages show their Shrines (`standin`),
+  with no explanatory caption.
+- **The graph loads partially by design.** Each entity file carries its own
+  ego network; the explorer renders only the current orbit and fetches
+  neighbors on demand (prefetching the top of the orbit after each travel).
+  Hub entities paginate mentions into `{id}-more.json`. There is no cliff.
+
+## Entity model
+
+`type`: person | place | institution | concept (phase 3+).
+Places carry a `subtype`: city, holy site, fortress, prison, building…
+The Seat of the Universal House of Justice is a place/building linked to the
+institution by a strong edge — same pattern as Shrine ↔ the Báb.
+
+Graph legend: amber circles = people, teal = places, gold-ringed teal
+diamonds = holy sites, lapis = institutions. Node size = mention count;
+photographed entities render the photo clipped in the node.
+
+## Pipeline (`pipeline/`, Python + uv)
+
+```
+works.yaml      corpus manifest (adding a work = one entry)
+download.py  →  corpus/{id}.xhtml       committed, fetched once
+parse.py     →  build/works/{id}.json   paragraphs {n, anchor, section, text}
+scan.py      →  build/mentions.json     deterministic alias scan
+build.py     →  public/data/…           validated, denormalized app data
+```
+
+- **Parsing gotcha:** transliteration digraphs are marked up as
+  `<u>Sh</u>ay<u>kh</u>` — text must be joined with NO separator or words
+  split apart ("sh ay kh").
+- **Matching:** both sides diacritic-/case-/apostrophe-folded
+  (Shíráz == Shiraz, ‘Akká == Akka); word-boundary checked (Báb never matches
+  inside Bábí); longest alias first with consumed spans (Shrine of the Báb ≻
+  the Báb; Bábu’l-Báb credits Mullá Ḥusayn).
+- **Registries are curated, AI-assisted** (`registry/`): `entities.yaml`
+  (aliases are the hard problem), `events.yaml` (the timeline spine — one
+  event joins people+places+date and appears on every linked page),
+  `images.yaml` (downloaded files only, credit+license per image).
+- Phase-2 AI pass (Anthropic API, prompt-cached): propose new entities,
+  disambiguate shared names (e.g. bare "Nabíl" is also Nabíl-i-Akbar),
+  paragraph-level event citations, History-tab prose for places.
+
+## Data layout (`public/data/`)
+
+- `index.json` — one card per entity (search/browse; AI-search grounding later)
+- `entities/{id}.json` — profile, image, timeline, orbit (nodes+edges),
+  mentions grouped by work (first 20/work), `hasMore`
+- `entities/{id}-more.json` — overflow mentions, fetched on demand
+- `events.json`, `meta.json`
+
+## App
+
+- `/` — the explorer: force-directed ego graph (imperative SVG, React never
+  re-renders per frame), search (diacritic-folded), era slider 1817→today
+  with decade ticks and gold milestone gradations (1844, 1892, 1921, 1963);
+  out-of-era nodes dim. Side panel: Story / Mentions tabs.
+- `/people/{id}/`, `/places/{id}/`, `/institutions/{id}/` — prerendered
+  pages for every entity (SEO + no-JS), linking into the explorer.
+- `/timeline/`, `/library/`, `/about/`.
+
+## Photos
+
+media.bahai.org (Bahá’í Media Bank) is the preferred source — JS app, needs
+browser-driven harvesting; credit “© Bahá’í International Community”.
+Wikimedia Commons as fallback. Always downloaded into `public/images/`,
+never hotlinked.
+
+## Corpus phases
+
+1. God Passes By, Memorials of the Faithful, A Traveler’s Narrative ✅
+2. The Dawn-Breakers (reference.bahai.org — different markup, own parser),
+   Epistle to the Son of the Wolf, Kitáb-i-Íqán…
+3. Concepts as a fourth entity type; AI-driven search over the same JSON.

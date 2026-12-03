@@ -1,0 +1,368 @@
+# The entity registry — the curated heart of Nabíl.
+#
+# Matching is diacritic-folded and case-folded (Shíráz == Shiraz), so aliases
+# only need *distinct word forms*, not spelling variants. Longest alias wins
+# and consumes its span, so "Shrine of the Báb" is never double-counted as
+# "the Báb", and "Bábu'l-Báb" credits Mullá Ḥusayn, not the Báb.
+#
+# imagePolicy: portrait-never — the build fails if a portrait image is ever
+# attached; `standin` names the place entity whose image stands in.
+#
+# era: [from, to] years the entity is active in the narrative (drives the
+# era slider's dimming). Open-ended "today" = 2100.
+
+entities:
+  # ---------------- People ----------------
+  - id: bab
+    type: person
+    name: "The Báb"
+    aliases: ["the Báb", "Báb"]
+    gloss: "Siyyid ‘Alí-Muḥammad (1819–1850), the Gate — Prophet-Herald of the Bahá’í Faith, Who announced His mission in Shíráz in 1844."
+    era: [1819, 1850]
+    imagePolicy: portrait-never
+    standin: shrine-bab
+
+  - id: bahaullah
+    type: person
+    name: "Bahá’u’lláh"
+    aliases: ["Bahá’u’lláh", "Blessed Beauty", "Mírzá Ḥusayn-‘Alí"]
+    gloss: "The Glory of God (1817–1892), Founder of the Bahá’í Faith, exiled from Persia to Baghdád, Constantinople, Adrianople and finally ‘Akká."
+    era: [1817, 1892]
+    imagePolicy: portrait-never
+    standin: shrine-bahaullah
+
+  - id: abdul-baha
+    type: person
+    name: "‘Abdu’l-Bahá"
+    aliases: ["‘Abdu’l-Bahá", "‘Abbás Effendi"]
+    gloss: "Eldest son of Bahá’u’lláh (1844–1921), Centre of His Covenant and perfect Exemplar of His teachings."
+    era: [1844, 1921]
+
+  - id: shoghi-effendi
+    type: person
+    name: "Shoghi Effendi"
+    aliases: ["Shoghi Effendi"]
+    gloss: "Great-grandson of Bahá’u’lláh (1897–1957), Guardian of the Bahá’í Faith from 1921, historian and translator of its texts."
+    era: [1897, 1957]
+
+  - id: mulla-husayn
+    type: person
+    name: "Mullá Ḥusayn"
+    aliases: ["Mullá Ḥusayn", "Bábu’l-Báb"]
+    gloss: "First to believe in the Báb, surnamed Bábu’l-Báb — “the Gate of the Gate”; fell at Fort Ṭabarsí in 1849."
+    era: [1813, 1849]
+
+  - id: quddus
+    type: person
+    name: "Quddús"
+    aliases: ["Quddús"]
+    gloss: "The last and foremost of the Letters of the Living; led the defenders of Fort Ṭabarsí and was martyred at Bárfurúsh in 1849."
+    era: [1820, 1849]
+
+  - id: tahirih
+    type: person
+    name: "Ṭáhirih"
+    aliases: ["Ṭáhirih", "Qurratu’l-‘Ayn"]
+    gloss: "The poetess of Qazvín, only woman among the Letters of the Living — “the first woman suffrage martyr,” executed in Ṭihrán in 1852."
+    era: [1817, 1852]
+
+  - id: vahid
+    type: person
+    name: "Vaḥíd"
+    aliases: ["Vaḥíd", "Siyyid Yaḥyáy-i-Dárábí"]
+    gloss: "Siyyid Yaḥyáy-i-Dárábí, the Sháh’s learned emissary who embraced the Báb’s Cause and died in the Nayríz upheaval of 1850."
+    era: [1811, 1850]
+
+  - id: hujjat
+    type: person
+    name: "Ḥujjat"
+    aliases: ["Ḥujjat"]
+    gloss: "Mullá Muḥammad-‘Alíy-i-Zanjání, who led the Bábís of Zanján through its long siege (1850–51)."
+    era: [1812, 1851]
+
+  - id: nabil
+    type: person
+    name: "Nabíl"
+    aliases: ["Nabíl", "Nabíl-i-A‘ẓam"]
+    gloss: "Nabíl-i-A‘ẓam (1831–1892), poet and chronicler of the Faith, author of The Dawn-Breakers — this project’s namesake."
+    era: [1831, 1892]
+
+  - id: siyyid-kazim
+    type: person
+    name: "Siyyid Káẓim"
+    aliases: ["Siyyid Káẓim"]
+    gloss: "Siyyid Káẓim-i-Rashtí (1793–1843), successor of Shaykh Aḥmad, who prepared his students in Karbilá to seek the promised Qá’im."
+    era: [1793, 1843]
+
+  - id: shaykh-ahmad
+    type: person
+    name: "Shaykh Aḥmad"
+    aliases: ["Shaykh Aḥmad", "Shaykh Aḥmad-i-Aḥsá’í"]
+    gloss: "Founder of the Shaykhí school (1753–1831), herald of the approaching Revelation."
+    era: [1753, 1831]
+
+  - id: mirza-yahya
+    type: person
+    name: "Mírzá Yaḥyá"
+    aliases: ["Mírzá Yaḥyá", "Ṣubḥ-i-Azal"]
+    gloss: "Half-brother of Bahá’u’lláh who rose against Him in Adrianople; the arch-breaker of the Báb’s Covenant."
+    era: [1831, 1912]
+
+  - id: muhammad-shah
+    type: person
+    name: "Muḥammad Sháh"
+    aliases: ["Muḥammad Sháh"]
+    gloss: "Qájár sovereign of Persia (r. 1834–1848) during the Báb’s declaration and imprisonments."
+    era: [1808, 1848]
+
+  - id: nasirid-din-shah
+    type: person
+    name: "Náṣiri’d-Dín Sháh"
+    aliases: ["Náṣiri’d-Dín Sháh", "Náṣiri’d-Dín"]
+    gloss: "Qájár sovereign (r. 1848–1896) under whom the Báb was executed and Bahá’u’lláh exiled."
+    era: [1831, 1896]
+
+  - id: bahiyyih-khanum
+    type: person
+    name: "Bahíyyih Khánum"
+    aliases: ["Bahíyyih Khánum", "Greatest Holy Leaf"]
+    gloss: "Daughter of Bahá’u’lláh (1846–1932), the Greatest Holy Leaf, outstanding heroine of the Bahá’í Dispensation."
+    era: [1846, 1932]
+
+  - id: mirza-mihdi
+    type: person
+    name: "Mírzá Mihdí"
+    aliases: ["Mírzá Mihdí", "Purest Branch"]
+    gloss: "The Purest Branch (1848–1870), youngest son of Bahá’u’lláh, who fell to his death in the ‘Akká barracks."
+    era: [1848, 1870]
+
+  - id: munirih-khanum
+    type: person
+    name: "Munírih Khánum"
+    aliases: ["Munírih Khánum"]
+    gloss: "Wife of ‘Abdu’l-Bahá (1847–1938), the Holy Mother."
+    era: [1847, 1938]
+
+  - id: badi
+    type: person
+    name: "Badí‘"
+    aliases: ["Badí‘"]
+    gloss: "The seventeen-year-old bearer of Bahá’u’lláh’s Tablet to Náṣiri’d-Dín Sháh, tortured and slain in 1869 — “the Pride of Martyrs.”"
+    era: [1852, 1869]
+
+  # ---------------- Places ----------------
+  - id: shiraz
+    type: place
+    subtype: city
+    name: "Shíráz"
+    aliases: ["Shíráz"]
+    gloss: "City of the province of Fárs, Persia — birthplace of the Báb and cradle of His Revelation."
+    era: [1819, 2100]
+
+  - id: tihran
+    type: place
+    subtype: city
+    name: "Ṭihrán"
+    aliases: ["Ṭihrán", "Tehran"]
+    gloss: "Capital of Persia, birthplace of Bahá’u’lláh — extolled by Him as the “mother of the world.”"
+    era: [1817, 2100]
+
+  - id: baghdad
+    type: place
+    subtype: city
+    name: "Baghdád"
+    aliases: ["Baghdád"]
+    gloss: "City of Bahá’u’lláh’s first exile (1853–1863), and of the garden where He declared His mission."
+    era: [1853, 2100]
+
+  - id: constantinople
+    type: place
+    subtype: city
+    name: "Constantinople"
+    aliases: ["Constantinople", "Istanbul"]
+    gloss: "Capital of the Ottoman Empire, second station of Bahá’u’lláh’s exile (1863)."
+    era: [1863, 2100]
+
+  - id: adrianople
+    type: place
+    subtype: city
+    name: "Adrianople"
+    aliases: ["Adrianople", "Edirne"]
+    gloss: "The “remote prison” of Bahá’u’lláh’s exile (1863–1868), whence His proclamation to the kings went forth."
+    era: [1863, 2100]
+
+  - id: akka
+    type: place
+    subtype: city
+    name: "‘Akká"
+    aliases: ["‘Akká", "Acre"]
+    gloss: "The prison-city of the Ottoman Empire to which Bahá’u’lláh was banished in 1868 — the Most Great Prison."
+    era: [1868, 2100]
+
+  - id: haifa
+    type: place
+    subtype: city
+    name: "Haifa"
+    aliases: ["Haifa"]
+    gloss: "City at the foot of Mount Carmel, across the bay from ‘Akká; world administrative centre of the Bahá’í Faith."
+    era: [1868, 2100]
+
+  - id: isfahan
+    type: place
+    subtype: city
+    name: "Iṣfahán"
+    aliases: ["Iṣfahán"]
+    gloss: "Former capital of Persia where the Báb found brief refuge under its governor, Manúchihr Khán."
+    era: [1846, 2100]
+
+  - id: tabriz
+    type: place
+    subtype: city
+    name: "Tabríz"
+    aliases: ["Tabríz"]
+    gloss: "Capital of Ádhirbáyján — scene of the Báb’s examination, imprisonment and martyrdom."
+    era: [1846, 2100]
+
+  - id: mahku
+    type: place
+    subtype: fortress
+    name: "Máh-Kú"
+    aliases: ["Máh-Kú"]
+    gloss: "Mountain fortress on the Ottoman frontier, first prison of the Báb (1847–48), where much of the Persian Bayán was revealed."
+    era: [1847, 2100]
+
+  - id: chihriq
+    type: place
+    subtype: fortress
+    name: "Chihríq"
+    aliases: ["Chihríq"]
+    gloss: "The “grievous mountain” — second fortress-prison of the Báb (1848–1850)."
+    era: [1848, 2100]
+
+  - id: bushihr
+    type: place
+    subtype: city
+    name: "Búshihr"
+    aliases: ["Búshihr"]
+    gloss: "Persian Gulf port where the Báb spent His years as a merchant."
+    era: [1835, 2100]
+
+  - id: karbila
+    type: place
+    subtype: city
+    name: "Karbilá"
+    aliases: ["Karbilá"]
+    gloss: "Shrine city of ‘Iráq where Siyyid Káẓim taught and the companions awaited the Promised One."
+    era: [1793, 2100]
+
+  - id: qazvin
+    type: place
+    subtype: city
+    name: "Qazvín"
+    aliases: ["Qazvín"]
+    gloss: "Native city of Ṭáhirih."
+    era: [1817, 2100]
+
+  - id: badasht
+    type: place
+    subtype: hamlet
+    name: "Badasht"
+    aliases: ["Badasht"]
+    gloss: "Hamlet where the conference of 1848 proclaimed the Bábí Dispensation’s break with the past."
+    era: [1848, 1852]
+
+  - id: tabarsi
+    type: place
+    subtype: fortress
+    name: "Shaykh Ṭabarsí"
+    aliases: ["Shaykh Ṭabarsí", "Ṭabarsí"]
+    gloss: "Shrine and fort in Mázindarán where Mullá Ḥusayn, Quddús and three hundred companions withstood siege (1848–49)."
+    era: [1848, 1852]
+
+  - id: nayriz
+    type: place
+    subtype: city
+    name: "Nayríz"
+    aliases: ["Nayríz"]
+    gloss: "Town in Fárs, scene of the upheavals led by Vaḥíd (1850) and of a second persecution (1853)."
+    era: [1850, 2100]
+
+  - id: zanjan
+    type: place
+    subtype: city
+    name: "Zanján"
+    aliases: ["Zanján"]
+    gloss: "City of Ḥujjat, which endured the longest and bloodiest of the Bábí sieges (1850–51)."
+    era: [1850, 2100]
+
+  - id: mount-carmel
+    type: place
+    subtype: mountain
+    name: "Mount Carmel"
+    aliases: ["Mount Carmel", "Carmel"]
+    gloss: "The “mountain of God” above Haifa, designated by Bahá’u’lláh as the seat of the Faith’s spiritual and administrative centre."
+    era: [1868, 2100]
+
+  - id: bahji
+    type: place
+    subtype: locality
+    name: "Bahjí"
+    aliases: ["Bahjí"]
+    gloss: "The mansion and gardens outside ‘Akká where Bahá’u’lláh spent His final years."
+    era: [1879, 2100]
+
+  - id: siyah-chal
+    type: place
+    subtype: prison
+    name: "Síyáh-Chál"
+    aliases: ["Síyáh-Chál"]
+    gloss: "The “Black Pit” of Ṭihrán — the dungeon where, in 1852, the first stirrings of Bahá’u’lláh’s Revelation came to Him."
+    era: [1852, 1853]
+
+  # ---------------- Holy sites ----------------
+  - id: house-bab
+    type: place
+    subtype: holy site
+    name: "House of the Báb"
+    aliases: ["House of the Báb"]
+    gloss: "The modest house in Shíráz where the Báb declared His mission on the evening of May 22, 1844 — ordained by Bahá’u’lláh as a place of pilgrimage."
+    era: [1819, 1979]
+
+  - id: shrine-bab
+    type: place
+    subtype: holy site
+    name: "Shrine of the Báb"
+    aliases: ["Shrine of the Báb"]
+    gloss: "On the slope of Mount Carmel, the resting place of the Báb’s remains, in the spot chosen by Bahá’u’lláh and built by ‘Abdu’l-Bahá."
+    era: [1899, 2100]
+
+  - id: shrine-bahaullah
+    type: place
+    subtype: holy site
+    name: "Shrine of Bahá’u’lláh"
+    aliases: ["Shrine of Bahá’u’lláh"]
+    gloss: "At Bahjí, the resting place of Bahá’u’lláh and the Qiblih of the Bahá’í world."
+    era: [1892, 2100]
+
+  # ---------------- Institutions ----------------
+  - id: letters-of-the-living
+    type: institution
+    name: "Letters of the Living"
+    aliases: ["Letters of the Living"]
+    gloss: "The first eighteen disciples who independently recognized the Báb and were sent forth to proclaim His Cause."
+    era: [1844, 1853]
+
+  - id: uhj
+    type: institution
+    name: "The Universal House of Justice"
+    aliases: ["Universal House of Justice"]
+    gloss: "Supreme governing institution of the Bahá’í Faith, ordained by Bahá’u’lláh and first elected in 1963."
+    era: [1963, 2100]
+
+  - id: seat-uhj
+    type: place
+    subtype: building
+    name: "Seat of the Universal House of Justice"
+    aliases: ["Seat of the Universal House of Justice"]
+    gloss: "The marble-columned building on the Arc of Mount Carmel, occupied by the House of Justice since 1983."
+    era: [1983, 2100]

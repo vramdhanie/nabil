@@ -1,0 +1,26 @@
+{
+ "built": "2026-12-02",
+ "works": [
+  {
+   "id": "gpb",
+   "title": "God Passes By",
+   "author": "Shoghi Effendi",
+   "url": "https://www.bahai.org/library/authoritative-texts/shoghi-effendi/god-passes-by/god-passes-by.xhtml"
+  },
+  {
+   "id": "mf",
+   "title": "Memorials of the Faithful",
+   "author": "‘Abdu’l-Bahá",
+   "url": "https://www.bahai.org/library/authoritative-texts/abdul-baha/memorials-faithful/memorials-faithful.xhtml"
+  },
+  {
+   "id": "tn",
+   "title": "A Traveler’s Narrative",
+   "author": "‘Abdu’l-Bahá",
+   "url": "https://www.bahai.org/library/authoritative-texts/abdul-baha/travelers-narrative/travelers-narrative.xhtml"
+  }
+ ],
+ "entities": 46,
+ "mentions": 3236,
+ "events": 26
+}
