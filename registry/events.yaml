@@ -39,7 +39,7 @@ events:
   - sort: "1846-09-01"
     display: "September 1846"
     summary: "The Báb departs Shíráz for Iṣfahán, where the governor Manúchihr Khán shelters Him — He never sees His native city again."
-    people: [bab]
+    people: [bab, manuchihr-khan]
     places: [shiraz, isfahan]
     source: gpb
 
@@ -73,9 +73,9 @@ events:
 
   - sort: "1849-02-02"
     display: "February 1849"
-    summary: "Mullá Ḥusayn falls in a sortie at Fort Ṭabarsí; by May the siege ends in betrayal and Quddús is martyred at Bárfurúsh."
-    people: [mulla-husayn, quddus]
-    places: [tabarsi]
+    summary: "Mullá Ḥusayn falls in a sortie at Fort Ṭabarsí; by May, Mihdí-Qulí Mírzá's oath is broken, the siege ends in betrayal, and Quddús is martyred at Bárfurúsh."
+    people: [mulla-husayn, quddus, mihdi-quli-mirza]
+    places: [tabarsi, barfurush]
     source: gpb
 
   - sort: "1850-05-01"
@@ -87,8 +87,8 @@ events:
 
   - sort: "1850-07-09"
     display: "July 9, 1850"
-    summary: "The Báb, with a young companion, is suspended in the barracks square of Tabríz and executed by firing squad."
-    people: [bab]
+    summary: "By order of the Amír-Niẓám, the Báb — with Anís, the youth who begged to share His fate — is suspended in the barracks square of Tabríz and executed by firing squad."
+    people: [bab, anis, amir-nizam]
     places: [tabriz]
     source: gpb
 
@@ -185,3 +185,130 @@ events:
     summary: "The Universal House of Justice occupies its permanent Seat on the Arc of Mount Carmel."
     places: [seat-uhj, mount-carmel]
     institutions: [uhj]
+
+  # ---------------- Dawn-Breakers events (chunk 3) ----------------
+  - sort: "1793-01-01"
+    display: "c. 1793"
+    summary: "Shaykh Aḥmad-i-Aḥsá’í arises to prepare his generation for the approaching Revelation, gathering disciples in the shrine cities of ‘Iráq."
+    people: [shaykh-ahmad]
+    places: [karbila]
+    source: db
+
+  - sort: "1813-01-01"
+    display: "1813"
+    summary: "Birth of Mullá Ḥusayn in the town of Bushrúyih, in Khurásán."
+    people: [mulla-husayn]
+    places: [bushruyih, khurasan]
+    source: db
+
+  - sort: "1842-08-25"
+    display: "August 1842"
+    summary: "Marriage of the Báb and Khadíjih-Bagum in Shíráz — she alone, before all others, would sense the station of her Husband."
+    people: [bab, khadijih-bagum]
+    places: [shiraz, house-bab]
+    source: db
+
+  - sort: "1843-12-31"
+    display: "December 1843"
+    summary: "The passing of Siyyid Káẓim in Karbilá, who bids his disciples scatter and seek the promised Qá’im."
+    people: [siyyid-kazim, mulla-husayn]
+    places: [karbila]
+    source: db
+
+  - sort: "1845-01-13"
+    display: "January 1845"
+    summary: "Mullá ‘Alíy-i-Basṭámí, first of the Letters of the Living to be sent forth, is condemned by a joint Sunní–Shí‘ih tribunal in Baghdád."
+    people: [mulla-ali-bastami]
+    places: [baghdad]
+    source: db
+
+  - sort: "1845-06-15"
+    display: "Summer 1845"
+    summary: "By order of Ḥusayn Khán, governor of Fárs, Quddús and Mullá Ṣádiq are scourged, branded and expelled from Shíráz — the first persecution on Persian soil."
+    people: [quddus, mulla-sadiq, husayn-khan]
+    places: [shiraz]
+    source: db
+
+  - sort: "1847-03-15"
+    display: "Spring 1847"
+    summary: "On Manúchihr Khán's death the Báb sets out toward the capital, is entertained three nights in Káshán, but at Ḥájí Mírzá Áqásí's instigation is turned away from Ṭihrán toward the fortress of Máh-Kú."
+    people: [bab, manuchihr-khan, haji-mirza-aqasi, muhammad-shah]
+    places: [isfahan, kashan, qum, tihran, mahku]
+    source: db
+
+  - sort: "1848-07-05"
+    display: "July 1848"
+    summary: "On the road to Tabríz the Báb passes through Urúmíyyih, where the crowds press to carry off the water of the bath He has visited."
+    people: [bab]
+    places: [urumiyyih]
+    source: db
+
+  - sort: "1848-07-15"
+    display: "July 1848"
+    summary: "Examined before the heir to the throne and the divines of Tabríz, the Báb openly proclaims Himself the promised Qá’im."
+    people: [bab]
+    places: [tabriz]
+    source: db
+
+  - sort: "1848-07-21"
+    display: "July 1848"
+    summary: "Mullá Ḥusayn unfurls the Black Standard at Mashhad and rides west at the head of two hundred and two companions."
+    people: [mulla-husayn]
+    places: [mashhad, khurasan]
+    source: db
+
+  - sort: "1848-09-04"
+    display: "September 1848"
+    summary: "Death of Muḥammad Sháh; the young Náṣiri’d-Dín ascends the throne with Mírzá Taqí Khán, the Amír-Niẓám, as his grand vizier."
+    people: [muhammad-shah, nasirid-din-shah, amir-nizam]
+    places: [tihran]
+    source: db
+
+  - sort: "1848-12-15"
+    display: "December 1848"
+    summary: "Attempting to join the defenders of Ṭabarsí, Bahá’u’lláh is arrested and bastinadoed in the mosque of Ámul."
+    people: [bahaullah]
+    places: [amul, tabarsi, mazindaran]
+    source: db
+
+  - sort: "1850-01-15"
+    display: "Early 1850"
+    summary: "Vaḥíd proclaims the Báb’s Cause from his own pulpit in Yazd, then makes his way to Nayríz as the storm gathers."
+    people: [vahid]
+    places: [yazd, nayriz]
+    source: db
+
+  - sort: "1850-02-19"
+    display: "February 1850"
+    summary: "The Seven Martyrs of Ṭihrán are beheaded in the public square — among them the Báb’s own uncle, Ḥájí Mírzá Siyyid ‘Alí, who refused every offer of rescue."
+    people: [khal-azam, amir-nizam]
+    places: [tihran]
+    source: db
+
+  - sort: "1850-07-11"
+    display: "July 1850"
+    summary: "At Sulaymán Khán’s instance the remains of the Báb and Anís are rescued by night from the edge of the moat of Tabríz and concealed — the beginning of their sixty-year journey to Mount Carmel."
+    people: [sulayman-khan, bab, anis]
+    places: [tabriz, shrine-bab]
+    source: db
+
+  - sort: "1850-08-01"
+    display: "1850"
+    summary: "At Zanján the village maiden Zaynab, clad in a man’s garb, fights among Ḥujjat’s companions for five months."
+    people: [zaynab, hujjat]
+    places: [zanjan]
+    source: db
+
+  - sort: "1852-08-22"
+    display: "August 1852"
+    summary: "In the terror that follows the attempt on the Sháh, Sulaymán Khán goes singing to his death, lighted candles set in his flesh; the Báb’s amanuensis Siyyid Ḥusayn is among the slain."
+    people: [sulayman-khan, siyyid-husayn-yazdi, nasirid-din-shah]
+    places: [tihran]
+    source: db
+
+  - sort: "1852-10-01"
+    display: "Autumn 1852"
+    summary: "The village of Tákur in Núr, ancestral home of Bahá’u’lláh, is pillaged and burned in the persecutions."
+    people: [bahaullah]
+    places: [takur, nur, mazindaran]
+    source: db
