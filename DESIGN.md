@@ -109,6 +109,27 @@ The era bar sits above the collapsed sheet.
 ## Corpus phases
 
 1. God Passes By, Memorials of the Faithful, A Traveler’s Narrative ✅
-2. The Dawn-Breakers (reference.bahai.org — different markup, own parser),
-   Epistle to the Son of the Wolf, Kitáb-i-Íqán…
-3. Concepts as a fourth entity type; AI-driven search over the same JSON.
+2. The Dawn-Breakers ✅ (reference.bahai.org, printed-page citations)
+   + UHJ message of 28 Nov 2023 for the modern era ✅
+3. AI pass ✅ (`pipeline/ai_pass.py`): entity proposals, mention
+   disambiguation (registry/overrides.yaml), paragraph-level event
+   citations (registry/event-cites.yaml) — all human-reviewed.
+
+## Planned (each awaits Vincent's go-ahead)
+
+- **Book as a first-class entity type**: every book by Bahá'u'lláh, the
+  Báb, ‘Abdu’l-Bahá and Shoghi Effendi as a graph entity — synopsis,
+  link to the text in the library, date and place of revelation/writing
+  where known. The existing revelation events become each book's Story;
+  mentions of book titles in the corpus become edges (title aliases:
+  Kitáb-i-Íqán, Hidden Words…). Likely node shape: an open-book glyph or
+  scroll tone distinct from person/place/institution.
+- **The Bahá'í World volumes 1–20**
+  (bahai.org/library/other-literature/periodicals-supplementary-materials/bahai-world):
+  parse for last-century history — survey the volumes' format first
+  (likely PDF-heavy; may need a different extraction path).
+- Epistle to the Son of the Wolf, Kitáb-i-Íqán and further works into
+  the scanned corpus; more Media Bank collections (Riḍván Garden,
+  Mazra‘ih, House of ‘Abbúd — new place entities first).
+- Concepts as an entity type; AI-driven search over the same JSON;
+  History tab for places.
