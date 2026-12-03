@@ -26,6 +26,7 @@ events:
     summary: "In the upper chamber of His house in Shíráz, the Báb declares His mission to Mullá Ḥusayn — the birth of the Bábí Dispensation."
     people: [bab, mulla-husayn]
     places: [shiraz, house-bab]
+    books: [qayyumul-asma]
     source: gpb
 
   - sort: "1844-07-01"
@@ -48,6 +49,7 @@ events:
     summary: "The Báb is confined in the mountain fortress of Máh-Kú, where He reveals the Persian Bayán."
     people: [bab]
     places: [mahku]
+    books: [persian-bayan]
     source: gpb
 
   - sort: "1848-04-10"
@@ -167,6 +169,7 @@ events:
     summary: "The passing of ‘Abdu’l-Bahá in Haifa; His Will and Testament names Shoghi Effendi Guardian of the Cause."
     people: [abdul-baha, shoghi-effendi]
     places: [haifa]
+    books: [will-testament]
 
   - sort: "1953-10-01"
     display: "October 1953"
@@ -319,6 +322,7 @@ events:
     summary: "In the Baghdád years Bahá’u’lláh reveals the Seven Valleys and the Four Valleys, charting the soul’s journey to its Beloved."
     people: [bahaullah]
     places: [baghdad]
+    books: [seven-valleys]
     source: gpb
 
   - sort: "1858-01-01"
@@ -326,6 +330,7 @@ events:
     summary: "The Hidden Words — the “inner essence” of all revealed religion — is revealed by Bahá’u’lláh on the banks of the Tigris in Baghdád."
     people: [bahaullah]
     places: [baghdad]
+    books: [hidden-words]
     source: gpb
 
   - sort: "1861-01-15"
@@ -333,6 +338,7 @@ events:
     summary: "In two days and two nights, in answer to the questions of the Báb’s uncle, Bahá’u’lláh reveals the Kitáb-i-Íqán — the Book of Certitude."
     people: [bahaullah, khal-azam]
     places: [baghdad]
+    books: [kitab-i-iqan]
     source: gpb
 
   - sort: "1867-09-01"
@@ -354,6 +360,7 @@ events:
     summary: "In the house of ‘Abbúd in ‘Akká, Bahá’u’lláh reveals the Kitáb-i-Aqdas, the Most Holy Book — the Charter of His World Order."
     people: [bahaullah]
     places: [akka]
+    books: [kitab-i-aqdas]
     source: gpb
 
   - sort: "1891-04-01"
@@ -361,6 +368,7 @@ events:
     summary: "On the slopes of Mount Carmel Bahá’u’lláh reveals the Tablet of Carmel, charter of the world centre of His Faith, and points out to ‘Abdu’l-Bahá the site for the Shrine of the Báb."
     people: [bahaullah, abdul-baha]
     places: [mount-carmel, haifa, shrine-bab]
+    books: [tablet-of-carmel]
     source: gpb
 
   - sort: "1891-06-01"
@@ -368,6 +376,7 @@ events:
     summary: "At Bahjí, in His last major work, Bahá’u’lláh reveals the Epistle to the Son of the Wolf, recapitulating the verities of His forty-year Revelation."
     people: [bahaullah]
     places: [bahji]
+    books: [epistle-son-wolf]
     source: gpb
 
   - sort: "1892-06-07"
@@ -375,4 +384,5 @@ events:
     summary: "Nine days after the ascension, the Kitáb-i-‘Ahd — Bahá’u’lláh’s Book of the Covenant — is unsealed at Bahjí, naming ‘Abdu’l-Bahá the Centre of His Covenant."
     people: [bahaullah, abdul-baha]
     places: [bahji]
+    books: [kitab-i-ahd]
     source: gpb

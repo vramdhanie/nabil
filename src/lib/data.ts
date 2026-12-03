@@ -59,6 +59,7 @@ export const TYPE_COLOR: Record<string, string> = {
   person: "var(--person)",
   place: "var(--place)",
   institution: "var(--institution)",
+  book: "var(--book)",
   concept: "var(--accent)",
 };
 
@@ -68,5 +69,6 @@ export function entityColor(card: { type: string; subtype?: string | null }): st
 }
 
 export function typeLabel(card: { type: string; subtype?: string | null }): string {
-  return card.type === "place" ? (card.subtype ?? "place") : card.type;
+  if (card.type === "place") return card.subtype ?? "place";
+  return card.type;
 }

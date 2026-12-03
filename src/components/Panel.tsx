@@ -119,6 +119,25 @@ function PanelContent({
         </div>
         <h2 className="my-0.5 font-serif text-[26px] font-semibold">{entity.name}</h2>
         <p className="text-[13.5px] text-muted">{entity.gloss}</p>
+        {entity.book && (
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+            <button
+              onClick={() => onTravel(entity.book!.author.id)}
+              className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 transition-colors hover:border-person hover:text-person"
+            >
+              by {entity.book.author.name}
+            </button>
+            <span className="text-muted">{entity.book.written}</span>
+            <a
+              href={entity.book.library}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-auto rounded-full border border-book/40 px-2.5 py-0.5 text-book transition-colors hover:bg-book/10"
+            >
+              Read at bahai.org →
+            </a>
+          </div>
+        )}
       </div>
       <div className="flex flex-none border-b border-white/10">
         {tabs.map((t) => (

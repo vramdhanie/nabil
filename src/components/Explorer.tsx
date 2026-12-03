@@ -126,10 +126,11 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
       tip.textContent = `${card.name} — ${card.degree} connection${card.degree === 1 ? "" : "s"}; click to travel`;
       g.append(tip);
       const holySite = card.type === "place" && card.subtype === "holy site";
-      const shape = holySite
+      const isBook = card.type === "book";
+      const shape = holySite || isBook
         ? document.createElementNS(NS, "rect")
         : document.createElementNS(NS, "circle");
-      if (holySite) shape.setAttribute("rx", "3");
+      if (holySite || isBook) shape.setAttribute("rx", "3");
       const label = document.createElementNS(NS, "text") as SVGTextElement;
       label.textContent = card.name;
       label.setAttribute("text-anchor", "middle");
@@ -228,7 +229,8 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
         n.el.setAttribute("transform", `translate(${n.x},${n.y})`);
         const tone = entityColor(n.card);
         const holySite = n.card.type === "place" && n.card.subtype === "holy site";
-        const photo = !!n.card.thumb && !holySite;
+        const isBook = n.card.type === "book";
+        const photo = !!n.card.thumb && !holySite && !isBook;
         n.shape.setAttribute("fill", photo ? `url(#ph-${n.id})` : tone);
         n.shape.setAttribute("fill-opacity", photo || isC ? "1" : ".82");
         if (photo || holySite) {
@@ -240,6 +242,11 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
           n.shape.setAttribute("width", String(s)); n.shape.setAttribute("height", String(s));
           n.shape.setAttribute("x", String(-s / 2)); n.shape.setAttribute("y", String(-s / 2));
           n.shape.setAttribute("transform", "rotate(45)");
+        } else if (isBook) {
+          // Book cover: upright rounded rect, slightly taller than wide.
+          const w = r * 1.5, h = r * 1.85;
+          n.shape.setAttribute("width", String(w)); n.shape.setAttribute("height", String(h));
+          n.shape.setAttribute("x", String(-w / 2)); n.shape.setAttribute("y", String(-h / 2));
         } else {
           n.shape.setAttribute("r", String(r));
         }

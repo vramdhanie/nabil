@@ -22,6 +22,11 @@ const KINDS: Record<string, { type: string; title: string; blurb: string }> = {
     title: "Institutions",
     blurb: "The bodies the Faith raised up, from the first Letters of the Living to the Universal House of Justice.",
   },
+  books: {
+    type: "book",
+    title: "Books",
+    blurb: "The written word at the heart of this history — each book with where and when it was revealed, and a link to its full text.",
+  },
 };
 
 // Places read better grouped than ranked flat.
@@ -87,7 +92,7 @@ function Card({ e, kind }: { e: EntityCard; kind: string }) {
         <span className="block truncate text-xs text-muted">{e.gloss}</span>
         <span className="mt-0.5 block text-[10.5px] tabular-nums text-muted/70">
           {e.mentions.toLocaleString()} mention{e.mentions === 1 ? "" : "s"}
-          {e.type === "place" && e.subtype ? ` · ${e.subtype}` : ""}
+          {e.subtype && e.type !== "person" ? ` · ${e.subtype}` : ""}
         </span>
       </span>
     </Link>
@@ -103,13 +108,19 @@ export default async function BrowsePage({ params }: { params: Promise<{ kind: s
   );
   const items = index.filter((e) => e.type === k.type).sort((a, b) => b.mentions - a.mentions);
 
-  const groups: [string, EntityCard[]][] =
-    k.type === "place"
-      ? PLACE_GROUPS.map(([label, subs]): [string, EntityCard[]] => [
-          label,
-          items.filter((e) => subs.includes(e.subtype ?? "")),
-        ]).filter(([, g]) => g.length > 0)
-      : [["", items]];
+  let groups: [string, EntityCard[]][];
+  if (k.type === "place") {
+    groups = PLACE_GROUPS.map(([label, subs]): [string, EntityCard[]] => [
+      label,
+      items.filter((e) => subs.includes(e.subtype ?? "")),
+    ]).filter(([, g]) => g.length > 0);
+  } else if (k.type === "book") {
+    // For books, subtype carries the author's name; keep chronology of authors.
+    const authors = [...new Set(items.map((e) => e.subtype ?? "Other"))];
+    groups = authors.map((a) => [a, items.filter((e) => (e.subtype ?? "Other") === a)]);
+  } else {
+    groups = [["", items]];
+  }
 
   return (
     <div className="h-full overflow-y-auto">

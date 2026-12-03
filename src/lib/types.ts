@@ -1,4 +1,4 @@
-export type EntityType = "person" | "place" | "institution" | "concept";
+export type EntityType = "person" | "place" | "institution" | "book" | "concept";
 
 export interface EntityCard {
   id: string;
@@ -65,7 +65,17 @@ export interface GalleryItem {
   source: string;
 }
 
+export interface BookMeta {
+  author: { id: string; name: string };
+  written: string;
+  place: { id: string; name: string } | null;
+  /** Link to the full text at its library. */
+  library: string;
+}
+
 export interface EntityFile extends EntityCard {
+  /** Present when type === "book". */
+  book?: BookMeta | null;
   /** [lat, lon] — places only. */
   coords: [number, number] | null;
   gallery: GalleryItem[];

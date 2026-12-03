@@ -86,8 +86,16 @@ def main() -> int:
     for e in registry:
         if e.get("standin") and e["standin"] not in ents:
             fail(f"'{e['id']}' standin '{e['standin']}' not in registry")
+        bk = e.get("book")
+        if bk:
+            if bk["author"] not in ents:
+                fail(f"book '{e['id']}' author '{bk['author']}' not in registry")
+            if bk.get("place") and bk["place"] not in ents:
+                fail(f"book '{e['id']}' place '{bk['place']}' not in registry")
+            if not bk.get("library"):
+                fail(f"book '{e['id']}' missing library link")
     for i, ev in enumerate(events):
-        for key in ("people", "places", "institutions"):
+        for key in ("people", "places", "institutions", "books"):
             for ref in ev.get(key, []):
                 if ref not in ents:
                     fail(f"event #{i} ({ev['display']}) references unknown entity '{ref}'")
@@ -113,10 +121,19 @@ def main() -> int:
     for (a, b), w in edge_w.items():
         neighbors[a][b] = w
         neighbors[b][a] = w
+    # Books always connect to their author and birthplace, even without
+    # text co-occurrence or events.
+    for e in registry:
+        bk = e.get("book")
+        if not bk:
+            continue
+        for other in filter(None, [bk.get("author"), bk.get("place")]):
+            if neighbors[e["id"]][other] == 0:
+                neighbors[e["id"]][other] = neighbors[other][e["id"]] = 1
     # Entities with no text co-occurrence still deserve orbit edges where the
     # registry/events clearly relate them (e.g. Seat <-> UHJ, standins).
     for ev in events:
-        linked = [*ev.get("people", []), *ev.get("places", []), *ev.get("institutions", [])]
+        linked = [*ev.get("people", []), *ev.get("places", []), *ev.get("institutions", []), *ev.get("books", [])]
         for i in range(len(linked)):
             for j in range(i + 1, len(linked)):
                 a, b = linked[i], linked[j]
@@ -155,7 +172,7 @@ def main() -> int:
     for eid, e in ents.items():
         timeline = []
         for ev in ev_sorted:
-            linked = [*ev.get("people", []), *ev.get("places", []), *ev.get("institutions", [])]
+            linked = [*ev.get("people", []), *ev.get("places", []), *ev.get("institutions", []), *ev.get("books", [])]
             if eid not in linked:
                 continue
             cite = cites.get(f"{ev['sort']}|{ev['summary'][:40]}")
@@ -187,9 +204,16 @@ def main() -> int:
             if len(slim) > PAGE_SIZE:
                 more[wid] = slim[PAGE_SIZE:]
 
+        bk = e.get("book")
         out = {
             **card(eid),
             "coords": e.get("coords"),
+            "book": {
+                "author": {"id": bk["author"], "name": ents[bk["author"]]["name"]},
+                "written": bk["written"],
+                "place": {"id": bk["place"], "name": ents[bk["place"]]["name"]} if bk.get("place") else None,
+                "library": bk["library"],
+            } if bk else None,
             "image": resolve_image(eid),
             "gallery": gallery.get(eid, []),
             "timeline": timeline,
@@ -219,7 +243,7 @@ def main() -> int:
     (DATA / "events.json").write_text(json.dumps([
         {"date": ev["display"], "sort": ev["sort"], "summary": ev["summary"],
          "linked": [{"id": x, "name": ents[x]["name"], "type": ents[x]["type"]}
-                    for x in [*ev.get("people", []), *ev.get("places", []), *ev.get("institutions", [])]],
+                    for x in [*ev.get("people", []), *ev.get("places", []), *ev.get("institutions", []), *ev.get("books", [])]],
          "source": works[ev["source"]]["title"] if ev.get("source") else None,
          "sourceRef": ev_cite(ev, "ref"), "sourceUrl": ev_cite(ev, "url")}
         for ev in ev_sorted], ensure_ascii=False))

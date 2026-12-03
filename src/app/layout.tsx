@@ -60,6 +60,7 @@ gtag('config', '${GA_ID}');`}
               { href: "/", label: "Explorer" },
               { href: "/people/", label: "People" },
               { href: "/places/", label: "Places" },
+              { href: "/books/", label: "Books" },
               { href: "/timeline/", label: "Timeline" },
               { href: "/library/", label: "Library" },
               { href: "/about/", label: "About" },

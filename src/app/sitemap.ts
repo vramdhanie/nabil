@@ -12,6 +12,7 @@ const KIND: Record<string, string> = {
   person: "people",
   place: "places",
   institution: "institutions",
+  book: "books",
   concept: "concepts",
 };
 

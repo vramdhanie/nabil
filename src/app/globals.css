@@ -10,6 +10,7 @@
   --place: #4fb8a8;
   --holy: #7ac9b4;
   --institution: #7f9bdb;
+  --book: #d9cfae;
   --accent: #e0b35c;
 }
 
@@ -22,6 +23,7 @@
   --color-place: var(--place);
   --color-holy: var(--holy);
   --color-institution: var(--institution);
+  --color-book: var(--book);
   --color-accent: var(--accent);
   --font-serif: Georgia, "Times New Roman", serif;
 }

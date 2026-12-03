@@ -11,6 +11,7 @@ const KIND_FOR_TYPE: Record<string, string> = {
   person: "people",
   place: "places",
   institution: "institutions",
+  book: "books",
   concept: "concepts",
 };
 
@@ -71,6 +72,17 @@ export default async function EntityPage({ params }: { params: Promise<{ kind: s
         </div>
         <h1 className="mb-2 mt-1 font-serif text-4xl font-semibold">{e.name}</h1>
         <p className="mb-6 text-[15px] text-[#c9c7c1]">{e.gloss}</p>
+        {e.book && (
+          <p className="mb-6 flex flex-wrap items-center gap-3 text-sm">
+            <Link href={`/people/${e.book.author.id}/`} className="text-person hover:underline">
+              by {e.book.author.name}
+            </Link>
+            <span className="text-muted">{e.book.written}</span>
+            <a href={e.book.library} target="_blank" rel="noopener noreferrer" className="text-book hover:underline">
+              Read the full text at bahai.org →
+            </a>
+          </p>
+        )}
         <Link
           href={`/?focus=${e.id}`}
           className="inline-block rounded-lg border border-accent/40 px-4 py-2 text-sm text-accent transition-colors hover:bg-accent/10"
