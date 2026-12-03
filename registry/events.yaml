@@ -569,3 +569,92 @@ events:
     people: [bab, siyyid-husayn-yazdi]
     places: [chihriq, tabriz]
     source: db
+
+  # ---------------- 'Abdu'l-Bahá's journeys to the West (1910–1913) ----------------
+  - sort: "1910-09-01"
+    display: "September 1910"
+    summary: "Freed by the Young Turk Revolution after a lifetime of exile and imprisonment, ‘Abdu’l-Bahá sails quietly from Haifa for Egypt — His first journey beyond the Holy Land."
+    people: [abdul-baha]
+    places: [haifa, egypt]
+    source: gpb
+
+  - sort: "1911-09-10"
+    display: "September 10, 1911"
+    summary: "At the City Temple of London ‘Abdu’l-Bahá delivers the first public address of His life, to a congregation of two thousand."
+    people: [abdul-baha]
+    places: [london]
+    books: [abdul-baha-london]
+    source: gpb
+
+  - sort: "1911-10-03"
+    display: "October–December 1911"
+    summary: "For nine weeks in Paris ‘Abdu’l-Bahá speaks each day to seekers of every nation and creed — the addresses gathered as Paris Talks."
+    people: [abdul-baha]
+    places: [paris]
+    books: [paris-talks]
+    source: gpb
+
+  - sort: "1912-04-11"
+    display: "April 11, 1912"
+    summary: "‘Abdu’l-Bahá arrives in New York harbor aboard the Cedric, beginning 239 days of travel across the American continent."
+    people: [abdul-baha]
+    places: [new-york, united-states]
+    books: [promulgation]
+    source: gpb
+
+  - sort: "1912-04-23"
+    display: "April 1912"
+    summary: "In Washington ‘Abdu’l-Bahá overturns the capital’s conventions, seating black and white guests together at the banquet given in His honor."
+    people: [abdul-baha]
+    places: [washington-dc, united-states]
+    source: gpb
+
+  - sort: "1912-05-01"
+    display: "May 1, 1912"
+    summary: "On the shore of Lake Michigan ‘Abdu’l-Bahá lays the cornerstone of the Mashriqu’l-Adhkár of Wilmette — the Mother Temple of the West."
+    people: [abdul-baha]
+    places: [chicago, united-states]
+    source: gpb
+
+  - sort: "1912-06-19"
+    display: "June 19, 1912"
+    summary: "‘Abdu’l-Bahá confers on New York the title of the City of the Covenant, where He publicly unveils His station as Centre of the Covenant."
+    people: [abdul-baha]
+    places: [new-york]
+    source: gpb
+
+  - sort: "1912-08-30"
+    display: "August–September 1912"
+    summary: "‘Abdu’l-Bahá carries His Father’s message to Canada, addressing the churches and newspapers of Montreal."
+    people: [abdul-baha]
+    places: [montreal]
+    source: gpb
+
+  - sort: "1912-10-08"
+    display: "October 1912"
+    summary: "At the western rim of the continent ‘Abdu’l-Bahá addresses the students of Stanford University and the congregations of San Francisco."
+    people: [abdul-baha]
+    places: [san-francisco, united-states]
+    source: gpb
+
+  - sort: "1912-12-05"
+    display: "December 5, 1912"
+    summary: "His American mission complete, ‘Abdu’l-Bahá bids farewell to the believers of New York and sails for Britain aboard the Celtic."
+    people: [abdul-baha]
+    places: [new-york, united-states]
+    books: [promulgation]
+    source: gpb
+
+  - sort: "1913-01-15"
+    display: "December 1912 – June 1913"
+    summary: "A second European journey — Britain again, Paris for months, Stuttgart, Budapest and Vienna — before ‘Abdu’l-Bahá turns homeward through Egypt."
+    people: [abdul-baha]
+    places: [london, paris, egypt]
+    source: gpb
+
+  - sort: "1913-12-05"
+    display: "December 5, 1913"
+    summary: "‘Abdu’l-Bahá lands at Haifa, His three years of journeys ended — “a new era,” Shoghi Effendi wrote, in the annals of the Faith."
+    people: [abdul-baha]
+    places: [haifa]
+    source: gpb

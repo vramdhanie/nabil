@@ -18,6 +18,20 @@ works:
     title: "28 November 2023 — To the Bahá’ís of the World"
     author: "The Universal House of Justice"
     url: https://www.bahai.org/library/authoritative-texts/the-universal-house-of-justice/messages/20231128_001/20231128_001.xhtml
+  - id: pup
+    title: The Promulgation of Universal Peace
+    author: "‘Abdu’l-Bahá"
+    url: https://www.bahai.org/library/authoritative-texts/abdul-baha/promulgation-universal-peace/promulgation-universal-peace.xhtml
+  - id: pt
+    title: Paris Talks
+    author: "‘Abdu’l-Bahá"
+    url: https://www.bahai.org/library/authoritative-texts/abdul-baha/paris-talks/paris-talks.xhtml
+  - id: abl
+    title: "‘Abdu’l-Bahá in London"
+    author: "‘Abdu’l-Bahá"
+    url: https://reference.bahai.org/en/t/ab/ABL/
+    kind: refbahai
+    files: 74
   - id: db
     title: The Dawn-Breakers
     author: "Nabíl-i-A‘ẓam"

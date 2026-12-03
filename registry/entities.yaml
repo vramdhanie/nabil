@@ -992,3 +992,125 @@ entities:
     aliases: ["Sa‘ídu’l-‘Ulamá’"]
     gloss: "The leading mujtahid of Bárfurúsh, chief instigator of the Mázindarán persecutions and of the martyrdom of Quddús."
     era: [1844, 1850]
+
+  # ---------------- 'Abdu'l-Bahá's travels (places) ----------------
+  - id: egypt
+    type: place
+    subtype: country
+    name: "Egypt"
+    aliases: ["Egypt", "Ramleh", "Alexandria"]
+    gloss: "First station of ‘Abdu’l-Bahá’s journeys beyond the Holy Land (1910), and His resting point between the voyages East and West."
+    era: [1910, 2100]
+    coords: [31.2001, 29.9187]
+
+  - id: london
+    type: place
+    subtype: city
+    name: "London"
+    aliases: ["London"]
+    gloss: "Where ‘Abdu’l-Bahá gave His first public address, at the City Temple, in September 1911."
+    era: [1911, 2100]
+    coords: [51.5074, -0.1278]
+
+  - id: paris
+    type: place
+    subtype: city
+    name: "Paris"
+    aliases: ["Paris"]
+    gloss: "Scene of ‘Abdu’l-Bahá’s talks of the autumn of 1911, gathered into the book Paris Talks."
+    era: [1911, 2100]
+    coords: [48.8566, 2.3522]
+
+  - id: united-states
+    type: place
+    subtype: country
+    name: "The United States"
+    aliases: ["United States", "America"]
+    gloss: "The republic of the West that ‘Abdu’l-Bahá crossed and recrossed for 239 days in 1912, proclaiming His Father’s Faith from coast to coast."
+    era: [1912, 2100]
+    coords: [39.8283, -98.5795]
+
+  - id: new-york
+    type: place
+    subtype: city
+    name: "New York"
+    aliases: ["New York"]
+    gloss: "The City of the Covenant — port of ‘Abdu’l-Bahá’s arrival in America and of His farewell."
+    era: [1912, 2100]
+    coords: [40.7128, -74.006]
+
+  - id: chicago
+    type: place
+    subtype: city
+    name: "Chicago"
+    aliases: ["Chicago", "Wilmette"]
+    gloss: "Where ‘Abdu’l-Bahá laid the cornerstone of the Mother Temple of the West, the Mashriqu’l-Adhkár of Wilmette."
+    era: [1912, 2100]
+    coords: [41.8781, -87.6298]
+
+  - id: washington-dc
+    type: place
+    subtype: city
+    name: "Washington"
+    aliases: ["Washington"]
+    gloss: "The American capital, where ‘Abdu’l-Bahá insisted that black and white sit together at His banquet."
+    era: [1912, 2100]
+    coords: [38.9072, -77.0369]
+
+  - id: montreal
+    type: place
+    subtype: city
+    name: "Montreal"
+    aliases: ["Montreal"]
+    gloss: "The one Canadian city of ‘Abdu’l-Bahá’s journey (1912)."
+    era: [1912, 2100]
+    coords: [45.5017, -73.5673]
+
+  - id: san-francisco
+    type: place
+    subtype: city
+    name: "San Francisco"
+    aliases: ["San Francisco", "Stanford"]
+    gloss: "Western limit of ‘Abdu’l-Bahá’s American journey, where He addressed Stanford University (October 1912)."
+    era: [1912, 2100]
+    coords: [37.7749, -122.4194]
+
+  # ---------------- 'Abdu'l-Bahá's travels (books of talks) ----------------
+  - id: abdul-baha-london
+    type: book
+    subtype: "‘Abdu’l-Bahá"
+    name: "‘Abdu’l-Bahá in London"
+    aliases: ["‘Abdu’l-Bahá in London"]
+    gloss: "Addresses and notes of conversation from ‘Abdu’l-Bahá’s first visit to Britain, September–October 1911."
+    era: [1911, 2100]
+    book:
+      author: abdul-baha
+      written: "London, 1911"
+      place: london
+      library: https://reference.bahai.org/en/t/ab/ABL/
+
+  - id: paris-talks
+    type: book
+    subtype: "‘Abdu’l-Bahá"
+    name: "Paris Talks"
+    aliases: ["Paris Talks"]
+    gloss: "‘Abdu’l-Bahá’s addresses in Paris, October–December 1911 — among the most beloved introductions to the spirit of His Father’s teachings."
+    era: [1911, 2100]
+    book:
+      author: abdul-baha
+      written: "Paris, 1911"
+      place: paris
+      library: https://www.bahai.org/library/authoritative-texts/abdul-baha/paris-talks/
+
+  - id: promulgation
+    type: book
+    subtype: "‘Abdu’l-Bahá"
+    name: "The Promulgation of Universal Peace"
+    aliases: ["Promulgation of Universal Peace"]
+    gloss: "‘Abdu’l-Bahá’s talks across the United States and Canada in 1912 — each dated and placed, from New York to San Francisco."
+    era: [1912, 2100]
+    book:
+      author: abdul-baha
+      written: "North America, 1912"
+      place: united-states
+      library: https://www.bahai.org/library/authoritative-texts/abdul-baha/promulgation-universal-peace/
