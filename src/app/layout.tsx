@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 /** GA4 measurement id — set to enable analytics (empty disables it). */
-const GA_ID = "";
+const GA_ID = "G-PF6CEVBTCE";
 
 export default function RootLayout({
   children,
