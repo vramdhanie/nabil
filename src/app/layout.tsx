@@ -32,9 +32,11 @@ export default function RootLayout({
             Nabíl <span className="text-accent">·</span>{" "}
             <span className="hidden text-muted sm:inline">a Bahá’í knowledge graph</span>
           </Link>
-          <nav className="ml-auto flex items-center gap-1 text-sm">
+          <nav className="ml-auto flex items-center gap-1 overflow-x-auto text-sm">
             {[
               { href: "/", label: "Explorer" },
+              { href: "/people/", label: "People" },
+              { href: "/places/", label: "Places" },
               { href: "/timeline/", label: "Timeline" },
               { href: "/library/", label: "Library" },
               { href: "/about/", label: "About" },
