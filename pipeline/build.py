@@ -150,7 +150,7 @@ def main() -> int:
 
         first_pages, more = {}, {}
         for wid, ms in sorted(by_entity_work[eid].items()):
-            slim = [{"n": m["n"], "anchor": m["anchor"], "snippet": m["snippet"], "hl": m["hl"]} for m in ms]
+            slim = [{"ref": m["ref"], "url": m["url"], "snippet": m["snippet"], "hl": m["hl"]} for m in ms]
             first_pages[wid] = slim[:PAGE_SIZE]
             if len(slim) > PAGE_SIZE:
                 more[wid] = slim[PAGE_SIZE:]

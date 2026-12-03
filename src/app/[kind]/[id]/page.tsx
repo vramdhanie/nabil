@@ -100,9 +100,9 @@ export default async function EntityPage({ params }: { params: Promise<{ kind: s
                     <mark>{it.snippet.slice(it.hl[0], it.hl[1])}</mark>
                     {it.snippet.slice(it.hl[1])}
                     <span className="mt-0.5 block text-[11.5px] text-muted">
-                      para {it.n} ·{" "}
+                      {it.ref} ·{" "}
                       <a
-                        href={`${w.url}#${it.anchor}`}
+                        href={it.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-place hover:underline"

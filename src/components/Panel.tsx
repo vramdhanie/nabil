@@ -6,7 +6,7 @@ import { entityColor, loadJson, typeLabel } from "@/lib/data";
 import type { EntityFile, MentionItem } from "@/lib/types";
 import MapView from "./MapView";
 
-function Snippet({ item, url }: { item: MentionItem; url: string }) {
+function Snippet({ item }: { item: MentionItem }) {
   const [a, b] = item.hl;
   return (
     <blockquote className="my-1.5 rounded-r-lg border-l-2 border-accent/50 bg-white/[0.025] px-3 py-1.5 text-[13.5px] text-[#c9c7c1]">
@@ -14,8 +14,8 @@ function Snippet({ item, url }: { item: MentionItem; url: string }) {
       <mark>{item.snippet.slice(a, b)}</mark>
       {item.snippet.slice(b)}
       <span className="mt-0.5 block text-[11.5px] text-muted">
-        para {item.n} ·{" "}
-        <a href={`${url}#${item.anchor}`} target="_blank" rel="noopener noreferrer" className="text-place no-underline hover:underline">
+        {item.ref} ·{" "}
+        <a href={item.url} target="_blank" rel="noopener noreferrer" className="text-place no-underline hover:underline">
           read at bahai.org →
         </a>
       </span>
@@ -213,10 +213,10 @@ function PanelContent({
                     </span>
                   </div>
                   {w.items.map((it, i) => (
-                    <Snippet key={`${w.id}-${i}`} item={it} url={w.url} />
+                    <Snippet key={`${w.id}-${i}`} item={it} />
                   ))}
                   {more?.[w.id]?.map((it, i) => (
-                    <Snippet key={`m-${w.id}-${i}`} item={it} url={w.url} />
+                    <Snippet key={`m-${w.id}-${i}`} item={it} />
                   ))}
                 </div>
               ))}

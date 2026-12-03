@@ -35,8 +35,10 @@ export interface OrbitEdge {
 }
 
 export interface MentionItem {
-  n: number;
-  anchor: string;
+  /** Human citation: "para 44" (bahai.org works) or "p. 39" (printed-page works). */
+  ref: string;
+  /** Deep link to the passage at its source library. */
+  url: string;
   snippet: string;
   hl: [number, number];
 }

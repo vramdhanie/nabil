@@ -21,6 +21,21 @@ def main() -> int:
     manifest = yaml.safe_load((ROOT / "pipeline" / "works.yaml").read_text())
     CORPUS.mkdir(exist_ok=True)
     for work in manifest["works"]:
+        if work.get("kind") == "refbahai":
+            # Chaptered reference.bahai.org work: {url}{id}-{n}.html
+            outdir = CORPUS / work["id"]
+            outdir.mkdir(exist_ok=True)
+            for n in range(1, work["files"] + 1):
+                dest = outdir / f"{work['id']}-{n}.html"
+                if dest.exists():
+                    continue
+                url = f"{work['url']}{work['id']}-{n}.html"
+                print(f"  {work['id']}: fetching {url}")
+                req = urllib.request.Request(url, headers=UA)
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    dest.write_bytes(resp.read())
+                time.sleep(2)
+            continue
         dest = CORPUS / f"{work['id']}.xhtml"
         legacy = CORPUS / (work["url"].rsplit("/", 1)[-1])
         if not dest.exists() and legacy.exists():

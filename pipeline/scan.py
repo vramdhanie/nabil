@@ -2,7 +2,11 @@
 """Deterministic mention scan: registry aliases against parsed works.
 
 Produces build/mentions.json:
-  [ { "entity", "work", "n", "anchor", "snippet", "hl": [start, end] } ]
+  [ { "entity", "work", "n", "ref", "url", "snippet", "hl": [start, end] } ]
+
+`ref` is the human citation ("para 44" for bahai.org works, "p. 39" for
+printed-page works like The Dawn-Breakers, where the page is resolved at
+the match offset from the block's pagemap); `url` is the deep link.
 
 Matching rules:
 - Diacritic- and case-folded on both sides (Shíráz == Shiraz == shiraz);
@@ -110,11 +114,22 @@ def main() -> int:
                     o_start = fmap[j]
                     o_end = fmap[k - 1] + 1
                     snip, hl = snippet_for(text, o_start, o_end)
+                    if "pagemap" in para:
+                        page = para.get("pageStart")
+                        for off, label in para["pagemap"]:
+                            if off <= o_start:
+                                page = label
+                            else:
+                                break
+                        ref = f"p. {page}" if page else f"para {para['n']}"
+                    else:
+                        ref = para["ref"]
                     mentions.append({
                         "entity": eid,
                         "work": work["id"],
                         "n": para["n"],
-                        "anchor": para["anchor"],
+                        "ref": ref,
+                        "url": para["url"],
                         "snippet": snip,
                         "hl": hl,
                     })
