@@ -391,3 +391,226 @@ entities:
     gloss: "The marble-columned building on the Arc of Mount Carmel, occupied by the House of Justice since 1983."
     era: [1983, 2100]
     coords: [32.8115, 34.9839]
+
+  # ---------------- Dawn-Breakers expansion (chunk 2) ----------------
+  - id: manuchihr-khan
+    type: person
+    name: "Manúchihr Khán"
+    aliases: ["Manúchihr Khán", "Mu‘tamidu’d-Dawlih"]
+    gloss: "The Georgian governor of Iṣfahán, Mu‘tamidu’d-Dawlih, who sheltered the Báb and offered Him his vast fortune."
+    era: [1838, 1847]
+
+  - id: haji-mirza-aqasi
+    type: person
+    name: "Ḥájí Mírzá Áqásí"
+    aliases: ["Ḥájí Mírzá Áqásí"]
+    gloss: "Grand vizier of Muḥammad Sháh — the “Antichrist of the Bábí Revelation” — who thwarted the Báb’s meeting with his sovereign."
+    era: [1835, 1849]
+
+  - id: amir-nizam
+    type: person
+    name: "Mírzá Taqí Khán"
+    aliases: ["Mírzá Taqí Khán", "Amír-Niẓám"]
+    gloss: "The Amír-Niẓám, grand vizier of Náṣiri’d-Dín Sháh, who ordered the execution of the Báb and the slaughter of the Seven Martyrs."
+    era: [1848, 1852]
+
+  - id: khal-azam
+    type: person
+    name: "Ḥájí Mírzá Siyyid ‘Alí"
+    aliases: ["Ḥájí Mírzá Siyyid ‘Alí", "Khál-i-A‘ẓam"]
+    gloss: "The Báb’s maternal uncle and guardian, surnamed Khál-i-A‘ẓam — one of the Seven Martyrs of Ṭihrán."
+    era: [1819, 1850]
+
+  - id: khadijih-bagum
+    type: person
+    name: "Khadíjih-Bagum"
+    aliases: ["Khadíjih-Bagum", "Khadíjih"]
+    gloss: "The wife of the Báb, who alone shared the secret of His station in the first days of His Revelation."
+    era: [1822, 1882]
+
+  - id: mulla-ali-bastami
+    type: person
+    name: "Mullá ‘Alíy-i-Basṭámí"
+    aliases: ["Mullá ‘Alíy-i-Basṭámí"]
+    gloss: "Letter of the Living sent to ‘Iráq, condemned by a joint Sunní–Shí‘ih tribunal — the first to suffer in the path of the new Revelation."
+    era: [1844, 1846]
+
+  - id: mulla-sadiq
+    type: person
+    name: "Mullá Ṣádiq"
+    aliases: ["Mullá Ṣádiq"]
+    gloss: "Mullá Ṣádiq-i-Khurásání, scourged in Shíráz with Quddús for the Báb’s sake; survivor of Ṭabarsí, later titled Ismu’lláhu’l-Aṣdaq."
+    era: [1844, 1889]
+
+  - id: sulayman-khan
+    type: person
+    name: "Sulaymán Khán"
+    aliases: ["Sulaymán Khán"]
+    gloss: "Devoted son of Yaḥyá Khán who recovered the remains of the Báb from the moat of Tabríz; led to martyrdom in 1852 with candles burning in his flesh."
+    era: [1844, 1852]
+
+  - id: sulayman-khan-afshar
+    type: person
+    name: "Sulaymán Khán-i-Afshár"
+    aliases: ["Sulaymán Khán-i-Afshár"]
+    gloss: "Royal officer who took the field against the defenders of Fort Ṭabarsí."
+    era: [1848, 1850]
+
+  - id: anis
+    type: person
+    name: "Anís"
+    aliases: ["Anís"]
+    gloss: "Mírzá Muḥammad-‘Alíy-i-Zunúzí, the youth who begged to die with the Báb and was suspended with Him in the barracks square of Tabríz."
+    era: [1830, 1850]
+
+  - id: husayn-khan
+    type: person
+    name: "Ḥusayn Khán"
+    aliases: ["Ḥusayn Khán"]
+    gloss: "Governor of Fárs, the first in authority to persecute the Báb."
+    era: [1844, 1848]
+
+  - id: mihdi-quli-mirza
+    type: person
+    name: "Mihdí-Qulí Mírzá"
+    aliases: ["Mihdí-Qulí Mírzá"]
+    gloss: "Qájár prince who commanded the Mázindarán campaign against Fort Ṭabarsí and betrayed its defenders under oath."
+    era: [1848, 1849]
+
+  - id: nabil-i-akbar
+    type: person
+    name: "Nabíl-i-Akbar"
+    aliases: ["Nabíl-i-Akbar"]
+    gloss: "Áqá Muḥammad-i-Qá’iní, the most learned of the Apostles of Bahá’u’lláh — not to be confused with Nabíl the chronicler."
+    era: [1829, 1892]
+
+  - id: siyyid-husayn-yazdi
+    type: person
+    name: "Siyyid Ḥusayn-i-Yazdí"
+    aliases: ["Siyyid Ḥusayn-i-Yazdí"]
+    gloss: "Amanuensis of the Báb, who shared His confinement in Máh-Kú and Chihríq and fell in the holocaust of 1852."
+    era: [1844, 1852]
+
+  - id: zaynab
+    type: person
+    name: "Zaynab"
+    aliases: ["Zaynab"]
+    gloss: "The village maiden of Zanján who, in a man’s garb, fought among Ḥujjat’s companions for five months."
+    era: [1850, 1851]
+
+  - id: mashhad
+    type: place
+    subtype: city
+    name: "Mashhad"
+    aliases: ["Mashhad"]
+    gloss: "Shrine city of Khurásán, from which Mullá Ḥusayn raised the Black Standard in 1848."
+    era: [1844, 2100]
+    coords: [36.2605, 59.6168]
+
+  - id: barfurush
+    type: place
+    subtype: city
+    name: "Bárfurúsh"
+    aliases: ["Bárfurúsh"]
+    gloss: "Native town of Quddús in Mázindarán (today’s Bábul), and the scene of his martyrdom."
+    era: [1844, 2100]
+    coords: [36.5513, 52.6789]
+
+  - id: bushruyih
+    type: place
+    subtype: town
+    name: "Bushrúyih"
+    aliases: ["Bushrúyih"]
+    gloss: "Town in Khurásán, birthplace of Mullá Ḥusayn."
+    era: [1813, 2100]
+    coords: [33.8683, 57.4288]
+
+  - id: khurasan
+    type: place
+    subtype: province
+    name: "Khurásán"
+    aliases: ["Khurásán"]
+    gloss: "Vast eastern province of Persia, home of Mullá Ḥusayn and cradle of the Black Standard."
+    era: [1813, 2100]
+    coords: [35.5, 58.5]
+
+  - id: mazindaran
+    type: place
+    subtype: province
+    name: "Mázindarán"
+    aliases: ["Mázindarán"]
+    gloss: "Caspian province — ancestral home of Bahá’u’lláh, and the stage of the Ṭabarsí epic."
+    era: [1817, 2100]
+    coords: [36.47, 52.35]
+
+  - id: yazd
+    type: place
+    subtype: city
+    name: "Yazd"
+    aliases: ["Yazd"]
+    gloss: "Desert city where Vaḥíd proclaimed the Báb’s Cause from his own pulpit."
+    era: [1845, 2100]
+    coords: [31.8974, 54.3569]
+
+  - id: nur
+    type: place
+    subtype: district
+    name: "Núr"
+    aliases: ["Núr"]
+    gloss: "District of Mázindarán — “Light” — the ancestral home of Bahá’u’lláh, where He first spread the Báb’s message."
+    era: [1817, 2100]
+    coords: [36.57, 52.01]
+
+  - id: takur
+    type: place
+    subtype: village
+    name: "Tákur"
+    aliases: ["Tákur"]
+    gloss: "Village of Núr, seat of the family of Bahá’u’lláh, pillaged in the persecutions of 1852."
+    era: [1817, 2100]
+    coords: [36.39, 52.13]
+
+  - id: amul
+    type: place
+    subtype: city
+    name: "Ámul"
+    aliases: ["Ámul", "Amul"]
+    gloss: "Mázindarán town where Bahá’u’lláh was bastinadoed while on His way to Fort Ṭabarsí."
+    era: [1848, 2100]
+    coords: [36.4696, 52.3507]
+
+  - id: kirman
+    type: place
+    subtype: city
+    name: "Kirmán"
+    aliases: ["Kirmán"]
+    gloss: "City of Ḥájí Mírzá Karím Khán, arch-enemy of the new Revelation."
+    era: [1844, 2100]
+    coords: [30.2832, 57.0788]
+
+  - id: qum
+    type: place
+    subtype: city
+    name: "Qum"
+    aliases: ["Qum"]
+    gloss: "Shrine city on the road from Ṭihrán, resting place of several of the Báb’s followers."
+    era: [1844, 2100]
+    coords: [34.6399, 50.8759]
+
+  - id: kashan
+    type: place
+    subtype: city
+    name: "Káshán"
+    aliases: ["Káshán"]
+    gloss: "City of Ḥájí Mírzá Jání, who entertained the Báb for three nights on His way to Ṭihrán."
+    era: [1847, 2100]
+    coords: [33.985, 51.41]
+
+  - id: urumiyyih
+    type: place
+    subtype: city
+    name: "Urúmíyyih"
+    aliases: ["Urúmíyyih"]
+    gloss: "Ádhirbáyján town where crowds thronged the bath the Báb had visited, eager for its blessed water."
+    era: [1848, 2100]
+    coords: [37.5527, 45.076]

@@ -7,6 +7,17 @@ export default function About() {
         <h1 className="mb-6 font-serif text-3xl font-semibold">About Nabíl</h1>
         <div className="space-y-4 text-[15px] leading-relaxed text-[#c9c7c1]">
           <p>
+            The Bahá’í Faith is a world religion founded in nineteenth-century Persia
+            by Bahá’u’lláh, whose central teaching is the oneness of humanity — one
+            God, one unfolding religion, one human family. From its origins in the
+            events this site maps, it has grown into a community of millions in
+            virtually every country. To learn about the Faith itself, visit{" "}
+            <a href="https://www.bahai.org/" className="text-place hover:underline">
+              bahai.org
+            </a>
+            .
+          </p>
+          <p>
             This site is a knowledge graph of the people, places and events of Bahá’í
             history, built from the authoritative texts published at{" "}
             <a href="https://www.bahai.org/library/" className="text-place hover:underline">
