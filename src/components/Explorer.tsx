@@ -54,18 +54,44 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
   const focusOn = useCallback((id: string) => {
     sim.current.center = id;
     loadEntity(id).then((e) => {
-      if (!e) return;
+      if (!e) {
+        // Stale deep link or stored id — fall back to the default entity.
+        if (id !== initial) {
+          sim.current.center = initial;
+          loadEntity(initial).then((fb) => {
+            if (!fb) return;
+            setVisible(VISIBLE_START);
+            setEntity(fb);
+            prefetchOrbit(fb);
+            window.history.replaceState(null, "", `/?focus=${initial}`);
+          });
+        }
+        return;
+      }
       setVisible(VISIBLE_START);
       setEntity(e);
       prefetchOrbit(e);
       window.history.replaceState(null, "", `/?focus=${id}`);
+      // Returning to the explorer lands the user back on this entity.
+      try {
+        localStorage.setItem("nabil-focus", id);
+      } catch {
+        /* storage unavailable — fine */
+      }
     });
-  }, []);
+  }, [initial]);
 
-  // initial load (allow ?focus= deep links)
+  // initial load: explicit ?focus= deep link wins, then the last-visited
+  // entity from localStorage, then the default.
   useEffect(() => {
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem("nabil-focus");
+    } catch {
+      /* storage unavailable */
+    }
     const focus = new URLSearchParams(window.location.search).get("focus");
-    focusOn(focus || initial);
+    focusOn(focus || stored || initial);
   }, [focusOn, initial]);
 
   // ---- rebuild graph DOM when the centered entity changes ----

@@ -56,6 +56,14 @@ works:
     title: "Citadel of Faith"
     author: "Shoghi Effendi"
     url: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/citadel-faith/citadel-faith.xhtml
+  - id: col
+    title: "Century of Light"
+    author: "The Universal House of Justice"
+    url: https://www.bahai.org/library/other-literature/official-statements-commentaries/century-light/century-light.xhtml
+  - id: pwp
+    title: "The Promise of World Peace"
+    author: "The Universal House of Justice"
+    url: https://www.bahai.org/library/authoritative-texts/the-universal-house-of-justice/messages/19851001_001/19851001_001.xhtml
   - id: db
     title: The Dawn-Breakers
     author: "Nabíl-i-A‘ẓam"

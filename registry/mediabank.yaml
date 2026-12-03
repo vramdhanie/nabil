@@ -16,7 +16,7 @@ collections:
   - { theme: buildings-places, slug: shrine-bahaullah, entity: shrine-bahaullah, limit: 8 }
   - { theme: buildings-places, slug: mansion-bahji-gardens, entity: bahji, limit: 6 }
   - { theme: buildings-places, slug: city-akka, entity: akka, limit: 6 }
-  - { theme: buildings-places, slug: prison, entity: akka, limit: 4 }
+  - { theme: buildings-places, slug: prison, entity: prison-akka, limit: 5 }
   - { theme: buildings-places, slug: monument-gardens, entity: bahiyyih-khanum, limit: 4 }
   - { theme: buildings-places, slug: administrative-buildings, entity: seat-uhj, limit: 6 }
   - { theme: history, slug: bahaullah, entity: bahaullah, limit: 6 }
@@ -26,3 +26,9 @@ collections:
   - { theme: administration-agencies, slug: universal-house-justice, entity: uhj, limit: 6 }
   - { theme: buildings-places, slug: resting-place-guardian, entity: resting-place-guardian, limit: 4 }
   - { theme: history, slug: hands-cause-god, entity: hands-of-the-cause, limit: 6 }
+  - { theme: buildings-places, slug: house-abbud, entity: house-abbud, limit: 5 }
+  - { theme: buildings-places, slug: house-abdullah-pasha, entity: house-abdullah-pasha, limit: 5 }
+  - { theme: buildings-places, slug: mansion-mazraih, entity: mazraih, limit: 5 }
+  - { theme: buildings-places, slug: ridvan-garden, entity: ridvan-garden-akka, limit: 6 }
+  - { theme: buildings-places, slug: monument-gardens, entity: monument-gardens, limit: 6 }
+  - { theme: buildings-places, slug: house-master, entity: house-master, limit: 5 }

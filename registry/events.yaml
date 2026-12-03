@@ -133,14 +133,14 @@ events:
     display: "August 31, 1868"
     summary: "Bahá’u’lláh, His family and companions enter the prison-city of ‘Akká — the Most Great Prison."
     people: [bahaullah, abdul-baha, bahiyyih-khanum, mirza-mihdi, mirza-musa]
-    places: [akka]
+    places: [akka, prison-akka]
     source: gpb
 
   - sort: "1870-06-23"
     display: "June 1870"
     summary: "Mírzá Mihdí, the Purest Branch, falls through a skylight of the ‘Akká barracks while rapt in prayer, and dies offering his life that the gates of the prison be opened."
     people: [mirza-mihdi, bahaullah]
-    places: [akka]
+    places: [akka, prison-akka]
     source: gpb
 
   - sort: "1869-07-01"
@@ -168,7 +168,7 @@ events:
     display: "November 28, 1921"
     summary: "The passing of ‘Abdu’l-Bahá in Haifa; His Will and Testament names Shoghi Effendi Guardian of the Cause."
     people: [abdul-baha, shoghi-effendi]
-    places: [haifa]
+    places: [haifa, house-master]
     institutions: [guardianship]
     books: [will-testament]
 
@@ -360,7 +360,7 @@ events:
     display: "c. 1873"
     summary: "In the house of ‘Abbúd in ‘Akká, Bahá’u’lláh reveals the Kitáb-i-Aqdas, the Most Holy Book — the Charter of His World Order."
     people: [bahaullah]
-    places: [akka]
+    places: [akka, house-abbud]
     books: [kitab-i-aqdas]
     source: gpb
 
@@ -728,4 +728,68 @@ events:
     people: [shoghi-effendi, ruhiyyih-khanum]
     places: [london, resting-place-guardian]
     institutions: [hands-of-the-cause, guardianship]
+    source: uhj23
+
+  # ---------------- Bahá'u'lláh's years in the 'Akká area (1868–1892) ----------------
+  - sort: "1870-10-15"
+    display: "Late 1870"
+    summary: "The barracks being claimed for troops, the exiles are moved from the Most Great Prison into houses within ‘Akká’s walls — Bahá’u’lláh’s confinement continuing, for years, in the house of ‘Abbúd."
+    people: [bahaullah]
+    places: [prison-akka, house-abbud, akka]
+    source: gpb
+
+  - sort: "1873-03-08"
+    display: "1873"
+    summary: "In the house of ‘Abbúd, ‘Abdu’l-Bahá marries Munírih Khánum — a union that would sustain His whole ministry."
+    people: [abdul-baha, munirih-khanum]
+    places: [house-abbud, akka]
+    source: gpb
+
+  - sort: "1875-06-01"
+    display: "c. 1875"
+    summary: "The believers prepare for Bahá’u’lláh the island garden on the Na‘mayn — the Riḍván Garden, His “New Jerusalem” — the first green refuge of His eased confinement."
+    people: [bahaullah]
+    places: [ridvan-garden-akka, akka]
+    source: gpb
+
+  - sort: "1877-06-01"
+    display: "June 1877"
+    summary: "After nine years within the prison-city, Bahá’u’lláh passes its gates at last and takes residence at the Mansion of Mazra‘ih, amid the greenery He had so long been denied."
+    people: [bahaullah, abdul-baha]
+    places: [mazraih, akka]
+    source: gpb
+
+  - sort: "1879-09-01"
+    display: "September 1879"
+    summary: "Bahá’u’lláh moves to the Mansion of Bahjí, where He passes the final and most productive years of His Revelation."
+    people: [bahaullah]
+    places: [bahji, mazraih]
+    source: gpb
+
+  - sort: "1890-04-15"
+    display: "April 1890"
+    summary: "Edward Granville Browne of Cambridge is received by Bahá’u’lláh at Bahjí, and writes the only pen-portrait of Him left by a Western observer: “The face of him on whom I gazed I can never forget…”"
+    people: [bahaullah, browne]
+    places: [bahji]
+    source: tn
+
+  - sort: "1897-03-01"
+    display: "March 1897"
+    summary: "Shoghi Effendi is born in the house of ‘Abdu’lláh Páshá in ‘Akká, eldest grandchild of ‘Abdu’l-Bahá."
+    people: [shoghi-effendi, abdul-baha]
+    places: [house-abdullah-pasha, akka]
+    source: uhj23
+
+  - sort: "1899-02-01"
+    display: "1899"
+    summary: "The casket bearing the remains of the Báb, fifty years concealed in Persia, reaches the Holy Land and rests hidden in the house of ‘Abdu’lláh Páshá until the Shrine on Carmel is ready."
+    people: [abdul-baha, bab]
+    places: [house-abdullah-pasha, akka, shrine-bab]
+    source: gpb
+
+  - sort: "1932-07-15"
+    display: "July 15, 1932"
+    summary: "The Greatest Holy Leaf, Bahíyyih Khánum, passes away in Haifa and is laid to rest on the slope of Carmel — her grave the first of the Monument Gardens, around which the Arc would later rise."
+    people: [bahiyyih-khanum, shoghi-effendi]
+    places: [haifa, monument-gardens]
     source: uhj23

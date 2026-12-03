@@ -918,7 +918,7 @@ entities:
     book:
       author: abdul-baha
       written: "‘Akká, 1904–1906"
-      place: akka
+      place: house-abdullah-pasha
       library: https://www.bahai.org/library/authoritative-texts/abdul-baha/some-answered-questions/
 
   - id: memorials-faithful
@@ -1232,3 +1232,74 @@ entities:
       written: "Haifa, 1947–1957"
       place: haifa
       library: https://www.bahai.org/library/authoritative-texts/shoghi-effendi/citadel-faith/
+
+  # ---------------- Holy places of the 'Akká–Haifa area ----------------
+  - id: prison-akka
+    type: place
+    subtype: holy site
+    name: "The Most Great Prison"
+    aliases: ["Most Great Prison"]
+    gloss: "The citadel barracks of ‘Akká where Bahá’u’lláh, His family and companions were confined for more than two years after their arrival in 1868."
+    era: [1868, 2100]
+    coords: [32.9237, 35.0702]
+
+  - id: house-abbud
+    type: place
+    subtype: holy site
+    name: "House of ‘Abbúd"
+    aliases: ["House of ‘Abbúd"]
+    gloss: "The house within ‘Akká’s sea-wall where Bahá’u’lláh lived under confinement for years — and where the Kitáb-i-Aqdas was revealed."
+    era: [1871, 2100]
+    coords: [32.9204, 35.0697]
+
+  - id: house-abdullah-pasha
+    type: place
+    subtype: holy site
+    name: "House of ‘Abdu’lláh Páshá"
+    aliases: ["House of ‘Abdu’lláh Páshá"]
+    gloss: "‘Abdu’l-Bahá’s residence in ‘Akká — birthplace of Shoghi Effendi, scene of the table talks of Some Answered Questions, and first resting place of the Báb’s remains on their arrival."
+    era: [1896, 2100]
+    coords: [32.9231, 35.0707]
+
+  - id: mazraih
+    type: place
+    subtype: holy site
+    name: "Mansion of Mazra‘ih"
+    aliases: ["Mazra‘ih"]
+    gloss: "The countryside mansion north of ‘Akká where Bahá’u’lláh, after nine years within the city walls, first dwelt amid greenery again."
+    era: [1877, 2100]
+    coords: [32.9743, 35.0988]
+
+  - id: ridvan-garden-akka
+    type: place
+    subtype: holy site
+    name: "Riḍván Garden of ‘Akká"
+    aliases: []
+    gloss: "The island garden on the Na‘mayn stream that Bahá’u’lláh called His “New Jerusalem” — His cherished retreat in the years of eased confinement."
+    era: [1875, 2100]
+    coords: [32.9178, 35.0778]
+
+  - id: monument-gardens
+    type: place
+    subtype: holy site
+    name: "The Monument Gardens"
+    aliases: ["Monument Gardens"]
+    gloss: "On the Arc of Mount Carmel, the resting places of the Greatest Holy Leaf, of Navváb and of the Purest Branch, and of Munírih Khánum."
+    era: [1932, 2100]
+    coords: [32.8123, 34.9859]
+
+  - id: house-master
+    type: place
+    subtype: holy site
+    name: "House of the Master"
+    aliases: ["House of the Master"]
+    gloss: "‘Abdu’l-Bahá’s house in Haifa, where He passed away in 1921, and the first home of the Guardianship."
+    era: [1908, 2100]
+    coords: [32.8177, 34.9868]
+
+  - id: browne
+    type: person
+    name: "Edward Granville Browne"
+    aliases: ["Edward Granville Browne", "Browne"]
+    gloss: "The Cambridge orientalist received by Bahá’u’lláh at Bahjí in 1890 — author of the only pen-portrait of Him by a Westerner."
+    era: [1887, 1926]
