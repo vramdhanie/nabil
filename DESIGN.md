@@ -131,5 +131,20 @@ The era bar sits above the collapsed sheet.
 - Epistle to the Son of the Wolf, Kitáb-i-Íqán and further works into
   the scanned corpus; more Media Bank collections (Riḍván Garden,
   Mazra‘ih, House of ‘Abbúd — new place entities first).
+- **Browse pages**: an index of people and an index of places (the app
+  has only search + detail pages today) — filterable by type/subtype,
+  sorted by mention count, with thumbnails.
+- **‘Abdu’l-Bahá's travels (1910–1913)**: mine dated-and-placed events
+  from The Promulgation of Universal Peace (every 1912 talk carries
+  city+date; bahai.org xhtml, parser-ready), Paris Talks (1911), and
+  ‘Abdu’l-Bahá in London (reference.bahai.org `/en/t/ab/ABL/`, the
+  refbahai parser already handles that site), anchored by the God
+  Passes By journey chapters. Mahmúd's Diary is the day-by-day gold
+  standard but sits outside the official library — curation reference
+  only. Brings London/Paris/America place entities with it.
+- **Ruhi books (Vincent's PDFs)**: use as curation references for
+  events, glosses and History-tab prose — NOT quoted or republished on
+  the site (Ruhi Institute copyright), and the PDFs stay gitignored
+  out of the repo, compliance-project style.
 - Concepts as an entity type; AI-driven search over the same JSON;
   History tab for places.
