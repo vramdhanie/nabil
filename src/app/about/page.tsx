@@ -1,4 +1,16 @@
-export const metadata = { title: "About" };
+const DESC =
+  "Why this knowledge graph of Bahá’í history is named for Nabíl, the Faith’s chronicler — and how it treats its sources, images and texts.";
+export const metadata = {
+  title: "About",
+  description: DESC,
+  openGraph: {
+    title: "About · Nabíl",
+    description: DESC,
+    url: "https://nabil.vincentramdhanie.com/about/",
+    images: [{ url: "/og.jpg" }],
+  },
+  twitter: { card: "summary_large_image", title: "About · Nabíl", description: DESC, images: ["/og.jpg"] },
+};
 
 export default function About() {
   return (

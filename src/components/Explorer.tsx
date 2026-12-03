@@ -276,6 +276,14 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
     ? index.filter((e) => fold(e.name).includes(fold(query.trim()))).slice(0, 7)
     : [];
 
+  // ---- era hint: how many shown entities exist in the chosen year ----
+  const eraSummary = (() => {
+    if (!entity || era >= ERA_MAX) return null;
+    const shown = [entity, ...entity.orbit.nodes.slice(0, visible)];
+    const present = shown.filter((c) => c.era[0] <= era && era <= c.era[1] + 2).length;
+    return { present, total: shown.length };
+  })();
+
   // ---- era ticks ----
   const ticks: { y: number; label?: string }[] = [];
   for (let y = 1820; y < ERA_MAX; y += 10) ticks.push({ y });
@@ -323,39 +331,48 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
         {entity && entity.orbit.nodes.length > visible && (
           <button
             onClick={() => setVisible((v) => v + VISIBLE_STEP)}
-            className="absolute bottom-32 left-1/2 -translate-x-1/2 rounded-full border border-dashed border-accent/50 bg-[#0d1017]/80 px-4 py-1.5 text-xs text-accent backdrop-blur transition-colors hover:bg-accent/10 md:bottom-20"
+            className="absolute bottom-40 left-1/2 -translate-x-1/2 rounded-full border border-dashed border-accent/50 bg-[#0d1017]/80 px-4 py-1.5 text-xs text-accent backdrop-blur transition-colors hover:bg-accent/10 md:bottom-28"
           >
             + {Math.min(VISIBLE_STEP, entity.orbit.nodes.length - visible)} more · showing{" "}
             {visible} of {entity.orbit.nodes.length} connections
           </button>
         )}
 
-        <div className="absolute inset-x-4 bottom-16 flex items-center gap-4 rounded-xl border border-white/10 bg-[#0d1017]/75 px-4 py-2.5 backdrop-blur md:inset-x-6 md:bottom-4">
-          <span className="w-8 text-xs text-muted">Era</span>
-          <div className="min-w-0 flex-1">
-            <input
-              type="range"
-              min={ERA_MIN}
-              max={ERA_MAX}
-              value={era}
-              onChange={(e) => setEra(Number(e.target.value))}
-              aria-label="Era"
-              className="w-full accent-accent"
-            />
-            <div className="relative mt-0.5 h-4">
-              {ticks.map((t) => (
-                <span key={t.y} className="absolute top-0 flex -translate-x-1/2 flex-col items-center" style={{ left: tickLeft(t.y) }}>
-                  <i className={`block w-px ${t.label ? "h-[7px] bg-accent/60" : "h-[5px] bg-white/25"}`} />
-                  {t.label && (
-                    <b className="mt-px font-serif text-[9.5px] font-normal text-accent">{t.label}</b>
-                  )}
-                </span>
-              ))}
+        <div className="absolute inset-x-4 bottom-16 rounded-xl border border-white/10 bg-[#0d1017]/75 px-4 py-2.5 backdrop-blur md:inset-x-6 md:bottom-4">
+          <div className="flex items-center gap-4">
+            <span className="w-8 text-xs text-muted">Era</span>
+            <div className="min-w-0 flex-1">
+              <input
+                type="range"
+                min={ERA_MIN}
+                max={ERA_MAX}
+                value={era}
+                onChange={(e) => setEra(Number(e.target.value))}
+                aria-label="Era — drag to a year to see who and what was present then"
+                className="w-full accent-accent"
+              />
+              <div className="relative mt-0.5 h-4">
+                {ticks.map((t) => (
+                  <span key={t.y} className="absolute top-0 flex -translate-x-1/2 flex-col items-center" style={{ left: tickLeft(t.y) }}>
+                    <i className={`block w-px ${t.label ? "h-[7px] bg-accent/60" : "h-[5px] bg-white/25"}`} />
+                    {t.label && (
+                      <b className="mt-px font-serif text-[9.5px] font-normal text-accent">{t.label}</b>
+                    )}
+                  </span>
+                ))}
+              </div>
             </div>
+            <span className="w-14 text-right font-serif text-[13px] font-semibold text-accent">
+              {era >= ERA_MAX ? "Today" : era}
+            </span>
           </div>
-          <span className="w-14 text-right font-serif text-[13px] font-semibold text-accent">
-            {era >= ERA_MAX ? "Today" : era}
-          </span>
+          <p className="mt-1 text-center text-[10.5px] leading-tight text-muted">
+            {era >= ERA_MAX
+              ? "Drag into the past — the graph keeps only the people and places of that moment."
+              : eraSummary
+                ? `The world of ${era}: ${eraSummary.present} of ${eraSummary.total} shown were present — the rest fade.`
+                : `The world of ${era} — people and places outside this moment fade.`}
+          </p>
         </div>
       </div>
 

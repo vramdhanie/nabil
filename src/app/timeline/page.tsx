@@ -13,7 +13,19 @@ interface Ev {
   sourceUrl?: string | null;
 }
 
-export const metadata = { title: "Timeline" };
+const DESC =
+  "The arc of Bahá’í history from Shaykh Aḥmad to today, as curated events linked to the people and places each one touched.";
+export const metadata = {
+  title: "Timeline",
+  description: DESC,
+  openGraph: {
+    title: "Timeline · Nabíl",
+    description: DESC,
+    url: "https://nabil.vincentramdhanie.com/timeline/",
+    images: [{ url: "/og.jpg" }],
+  },
+  twitter: { card: "summary_large_image", title: "Timeline · Nabíl", description: DESC, images: ["/og.jpg"] },
+};
 
 export default function Timeline() {
   const events: Ev[] = JSON.parse(

@@ -3,7 +3,19 @@ import path from "node:path";
 
 import type { MetaFile } from "@/lib/types";
 
-export const metadata = { title: "Library" };
+const DESC =
+  "The works this graph reads — every mention cited and deep-linked to the authoritative texts at bahai.org.";
+export const metadata = {
+  title: "Library",
+  description: DESC,
+  openGraph: {
+    title: "Library · Nabíl",
+    description: DESC,
+    url: "https://nabil.vincentramdhanie.com/library/",
+    images: [{ url: "/og.jpg" }],
+  },
+  twitter: { card: "summary_large_image", title: "Library · Nabíl", description: DESC, images: ["/og.jpg"] },
+};
 
 export default function Library() {
   const meta: MetaFile = JSON.parse(

@@ -50,7 +50,18 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ kind: string }> }) {
   const { kind } = await params;
   const k = KINDS[kind];
-  return k ? { title: k.title, description: k.blurb } : {};
+  if (!k) return {};
+  return {
+    title: k.title,
+    description: k.blurb,
+    openGraph: {
+      title: `${k.title} · Nabíl`,
+      description: k.blurb,
+      url: `https://nabil.vincentramdhanie.com/${kind}/`,
+      images: [{ url: "/og.jpg" }],
+    },
+    twitter: { card: "summary_large_image", title: `${k.title} · Nabíl`, description: k.blurb, images: ["/og.jpg"] },
+  };
 }
 
 function Card({ e, kind }: { e: EntityCard; kind: string }) {

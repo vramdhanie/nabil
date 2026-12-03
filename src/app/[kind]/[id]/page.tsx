@@ -24,10 +24,21 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ kind: string; id: string }> }) {
-  const { id } = await params;
+  const { kind, id } = await params;
   try {
     const e = readJson<EntityFile>(`public/data/entities/${id}.json`);
-    return { title: e.name, description: e.gloss };
+    const image = e.image?.file ?? "/og.jpg";
+    return {
+      title: e.name,
+      description: e.gloss,
+      openGraph: {
+        title: `${e.name} · Nabíl`,
+        description: e.gloss,
+        url: `https://nabil.vincentramdhanie.com/${kind}/${id}/`,
+        images: [{ url: image }],
+      },
+      twitter: { card: "summary_large_image", title: `${e.name} · Nabíl`, description: e.gloss, images: [image] },
+    };
   } catch {
     return {};
   }
