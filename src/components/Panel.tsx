@@ -82,8 +82,10 @@ function PanelContent({
   entity: EntityFile;
   onTravel: (id: string) => void;
 }) {
+  // Optional-chained: a cached pre-gallery entity JSON must not crash the app.
+  const gallery = entity.gallery ?? [];
   const tabs: Tab[] = ["story"];
-  if (entity.gallery.length > 0) tabs.push("photos");
+  if (gallery.length > 0) tabs.push("photos");
   if (entity.coords) tabs.push("map");
   tabs.push("mentions");
   const [tab, setTab] = useState<Tab>(entity.timeline.length === 0 ? "mentions" : "story");
@@ -169,7 +171,7 @@ function PanelContent({
 
           {tab === "photos" && (
             <div className="grid grid-cols-2 gap-2.5 pb-4">
-              {entity.gallery.map((g) => (
+              {gallery.map((g) => (
                 <a
                   key={g.file}
                   href={g.source}
