@@ -248,10 +248,13 @@ def cmd_cite_events(client: Anthropic):
     print(f"  {len(results)} citations -> build/ai/event-cites.yaml")
 
 
-def cmd_propose_events(client: Anthropic):
+def cmd_propose_events(client: Anthropic, works_filter=None, min_mentions=25, max_events=1):
     """For entities rich in mentions but poor in Story events, mine their
     snippets for datable events. Proposals -> build/ai/event-proposals.yaml
-    for human review and merge into registry/events.yaml."""
+    for human review and merge into registry/events.yaml.
+
+    With works_filter (list of work ids), mention counts and snippets are
+    restricted to those works — e.g. a 20th-century sweep over col/cf/uhj23."""
     registry = load_registry()
     ents = {e["id"]: e for e in registry}
     events = yaml.safe_load((ROOT / "registry" / "events.yaml").read_text())["events"]
@@ -261,6 +264,8 @@ def cmd_propose_events(client: Anthropic):
                   *ev.get("institutions", []), *ev.get("books", [])):
             ev_count[x] += 1
     mentions = json.loads((BUILD / "mentions.json").read_text())
+    if works_filter:
+        mentions = [m for m in mentions if m["work"] in works_filter]
     m_count = Counter(m["entity"] for m in mentions)
     by_ent = defaultdict(list)
     for m in mentions:
@@ -268,9 +273,11 @@ def cmd_propose_events(client: Anthropic):
 
     targets = [
         eid for eid in ents
-        if m_count[eid] >= 25 and ev_count[eid] <= 1 and ents[eid]["type"] != "book"
+        if m_count[eid] >= min_mentions and ev_count[eid] <= max_events
+        and ents[eid]["type"] != "book"
     ]
-    print(f"  {len(targets)} entities with ≥25 mentions but ≤1 events: {', '.join(targets)}")
+    scope = f" within works {works_filter}" if works_filter else ""
+    print(f"  {len(targets)} entities with ≥{min_mentions} mentions{scope} but ≤{max_events} events: {', '.join(targets)}")
 
     id_list = ", ".join(ents)
     system = (
@@ -333,7 +340,10 @@ def main() -> int:
     if cmd == "propose":
         cmd_propose(client)
     elif cmd == "propose-events":
-        cmd_propose_events(client)
+        works = sys.argv[2].split(",") if len(sys.argv) > 2 and sys.argv[2] != "-" else None
+        mn = int(sys.argv[3]) if len(sys.argv) > 3 else 25
+        mx = int(sys.argv[4]) if len(sys.argv) > 4 else 1
+        cmd_propose_events(client, works, mn, mx)
     elif cmd == "disambiguate":
         cmd_disambiguate(client, sys.argv[2], sys.argv[3].split(","))
     elif cmd == "cite-events":

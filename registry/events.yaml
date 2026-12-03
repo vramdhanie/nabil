@@ -133,7 +133,7 @@ events:
     display: "August 31, 1868"
     summary: "Bahá’u’lláh, His family and companions enter the prison-city of ‘Akká — the Most Great Prison."
     people: [bahaullah, abdul-baha, bahiyyih-khanum, mirza-mihdi, mirza-musa]
-    places: [akka, prison-akka]
+    places: [akka, prison-akka, holy-land]
     source: gpb
 
   - sort: "1870-06-23"
@@ -161,7 +161,7 @@ events:
     display: "March 21, 1909"
     summary: "‘Abdu’l-Bahá inters the remains of the Báb — concealed for sixty years — in the vault of the Shrine on Mount Carmel, in the spot chosen by Bahá’u’lláh."
     people: [abdul-baha, bab]
-    places: [shrine-bab, mount-carmel, haifa]
+    places: [shrine-bab, mount-carmel, haifa, holy-land]
     source: gpb
 
   - sort: "1921-11-28"
@@ -666,7 +666,7 @@ events:
     summary: "The Will and Testament of ‘Abdu’l-Bahá is read at Haifa: Shoghi Effendi, twenty-four years old, takes up the Guardianship, and his first letters begin raising the Administrative Order."
     people: [shoghi-effendi]
     places: [haifa]
-    institutions: [guardianship]
+    institutions: [guardianship, uhj]
     books: [will-testament, bahai-administration]
     source: uhj23
 
@@ -793,3 +793,132 @@ events:
     people: [bahiyyih-khanum, shoghi-effendi]
     places: [haifa, monument-gardens]
     source: uhj23
+
+  # ------- 20th-century / 'Akká sweep (propose-events, reviewed) -------
+  - sort: "1846-11-01"
+    display: "1846"
+    summary: "Birth in Ṭihrán of Bahíyyih Khánum, daughter of Bahá’u’lláh and Navváb — the child who would become the Greatest Holy Leaf."
+    people: [bahiyyih-khanum, bahaullah]
+    places: [tihran]
+
+  - sort: "1868-07-26"
+    display: "Summer 1868"
+    summary: "From Constantinople the Sublime Porte issues the final decree of banishment: Bahá’u’lláh and His companions are condemned to perpetual imprisonment in ‘Akká."
+    people: [bahaullah]
+    places: [constantinople, adrianople, akka]
+    source: gpb
+
+  - sort: "1870-09-02"
+    display: "September 1870"
+    summary: "Sedan falls and Paris is besieged — the ruin Bahá’u’lláh had foretold to Napoleon III in His Tablet overtakes the proudest throne of Europe."
+    places: [paris]
+    source: pdc
+
+  - sort: "1873-01-05"
+    display: "c. 1873"
+    summary: "In the Kitáb-i-Aqdas Bahá’u’lláh ordains the Universal House of Justice, the supreme institution of the Order His laws establish."
+    people: [bahaullah]
+    places: [akka, house-abbud]
+    institutions: [uhj]
+    books: [kitab-i-aqdas]
+    source: gpb
+
+  - sort: "1879-03-17"
+    display: "March 1879"
+    summary: "The King of Martyrs and the Beloved of Martyrs — two brothers of Iṣfahán renowned for their generosity — are put to death at the instigation of the city’s divines, mourned by Bahá’u’lláh."
+    people: [bahaullah]
+    places: [isfahan]
+    source: gpb
+
+  - sort: "1908-07-24"
+    display: "July 1908"
+    summary: "The Young Turk Revolution overturns the Ottoman despotism and opens the prison doors: ‘Abdu’l-Bahá, confined since childhood, is free."
+    people: [abdul-baha]
+    places: [constantinople, akka]
+    source: gpb
+
+  - sort: "1921-12-05"
+    display: "December 1921"
+    summary: "In the darkest hour after ‘Abdu’l-Bahá’s passing, the Greatest Holy Leaf steadies the Holy Household and the grieving young Guardian, and for a time guides the Bahá’í world."
+    people: [bahiyyih-khanum, shoghi-effendi]
+    places: [haifa]
+    source: col
+
+  - sort: "1922-11-17"
+    display: "November 1922"
+    summary: "The last Ottoman sultan flees Constantinople aboard a British warship — the extinction of the dynasty that had held Bahá’u’lláh prisoner, as His Tablets had foretold."
+    places: [constantinople]
+    source: pdc
+
+  - sort: "1925-05-10"
+    display: "May 1925"
+    summary: "A Muslim ecclesiastical court in Egypt, meaning to annul Bahá’í marriages, rules the Faith a new and independent religion — the first such recognition in Islám."
+    places: [egypt]
+    source: gpb
+
+  - sort: "1933-10-23"
+    display: "October 1933"
+    summary: "Keith Ransom-Kehler, Shoghi Effendi’s envoy to the Sháh’s court, dies at Iṣfahán — named by him the first American martyr of the Faith."
+    people: [shoghi-effendi]
+    places: [isfahan, persia]
+    source: gpb
+
+  - sort: "1945-04-25"
+    display: "April 1945"
+    summary: "The nations gather at San Francisco to found the United Nations — a step, in the Bahá’í reading, toward the ordered world Bahá’u’lláh summoned the rulers to build."
+    places: [san-francisco, united-states]
+    source: col
+
+  - sort: "1952-03-26"
+    display: "March 1952"
+    summary: "Shoghi Effendi appoints Amatu’l-Bahá Rúḥíyyih Khánum a Hand of the Cause of God, days after the passing of her father, the architect Sutherland Maxwell."
+    people: [ruhiyyih-khanum, shoghi-effendi]
+    places: [haifa]
+    institutions: [hands-of-the-cause]
+    source: cf
+
+  - sort: "1952-10-08"
+    display: "October 1952"
+    summary: "Shoghi Effendi calls on the Hands of the Cause to raise Auxiliary Boards on every continent, extending the institution’s work of protection and propagation."
+    people: [shoghi-effendi]
+    institutions: [hands-of-the-cause]
+    source: cf
+
+  - sort: "1957-10-01"
+    display: "October 1957"
+    summary: "In his last message Shoghi Effendi raises the Hands of the Cause to twenty-seven, naming them the Chief Stewards of Bahá’u’lláh’s embryonic World Commonwealth."
+    people: [shoghi-effendi]
+    institutions: [hands-of-the-cause, guardianship]
+    source: cf
+
+  - sort: "1957-11-25"
+    display: "November 1957"
+    summary: "Gathered in grief at Bahjí, the Hands of the Cause elect nine of their number as Custodians in the Holy Land, to guard the Faith and drive the Crusade to its appointed end."
+    people: [ruhiyyih-khanum]
+    places: [bahji]
+    institutions: [hands-of-the-cause]
+    source: col
+
+  - sort: "1968-06-21"
+    display: "1968"
+    summary: "The Universal House of Justice establishes the Continental Boards of Counsellors, extending into the future the functions of protection and propagation borne by the Hands."
+    institutions: [uhj, hands-of-the-cause]
+    source: col
+
+  - sort: "1969-01-01"
+    display: "1969"
+    summary: "Rúḥíyyih Khánum publishes The Priceless Pearl — her intimate, authoritative account of the life and ministry of the Guardian."
+    people: [ruhiyyih-khanum, shoghi-effendi]
+    places: [haifa]
+
+  - sort: "2000-01-19"
+    display: "January 19, 2000"
+    summary: "Amatu’l-Bahá Rúḥíyyih Khánum passes away in Haifa — the last living link to the household of ‘Abdu’l-Bahá."
+    people: [ruhiyyih-khanum]
+    places: [haifa]
+
+  - sort: "2000-05-22"
+    display: "May 2000"
+    summary: "A thousand civil-society organizations gather at the United Nations in New York for the Millennium Forum, its proceedings chaired by a Bahá’í representative — the widening public voice of the Faith."
+    places: [new-york, united-states]
+    source: col

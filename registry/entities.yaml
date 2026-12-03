@@ -1017,8 +1017,8 @@ entities:
     subtype: city
     name: "Paris"
     aliases: ["Paris"]
-    gloss: "Scene of ‘Abdu’l-Bahá’s talks of the autumn of 1911, gathered into the book Paris Talks."
-    era: [1911, 2100]
+    gloss: "Scene of ‘Abdu’l-Bahá’s talks of the autumn of 1911, gathered into the book Paris Talks — and of the downfall Bahá’u’lláh had foretold to its emperor."
+    era: [1869, 2100]
     coords: [48.8566, 2.3522]
 
   - id: united-states
