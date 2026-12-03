@@ -18,6 +18,8 @@ const THUMB = 16; // matches the native range thumb width
 interface SimNode {
   id: string;
   card: EntityCard;
+  /** Rank in the orbit (0 = strongest connection). */
+  idx: number;
   x: number; y: number; vx: number; vy: number; r: number;
   el: SVGGElement; shape: SVGElement; label: SVGTextElement; halo: SVGCircleElement;
   /** Dashed ring hinting the node has its own orbit beyond this view. */
@@ -43,6 +45,11 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
   useEffect(() => {
     eraRef.current = era;
   }, [era]);
+  const visibleRef = useRef(visible);
+  useEffect(() => {
+    visibleRef.current = visible;
+  }, [visible]);
+  const hoverRef = useRef<string | null>(null);
 
   const focusOn = useCallback((id: string) => {
     sim.current.center = id;
@@ -91,7 +98,12 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
     let i = 0;
     for (const [id, card] of wanted) {
       i++;
-      if (S.nodes.has(id)) { S.nodes.get(id)!.card = card; continue; }
+      if (S.nodes.has(id)) {
+        const n = S.nodes.get(id)!;
+        n.card = card;
+        n.idx = i - 2; // first entry is the center
+        continue;
+      }
       if (card.thumb && !svg.querySelector(`#ph-${CSS.escape(id)}`)) {
         const pat = document.createElementNS(NS, "pattern");
         pat.setAttribute("id", `ph-${id}`);
@@ -127,10 +139,14 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
       label.style.strokeWidth = "3px";
       g.append(ring, halo, shape, label);
       g.addEventListener("click", () => focusOn(id));
+      g.addEventListener("mouseenter", () => { hoverRef.current = id; });
+      g.addEventListener("mouseleave", () => {
+        if (hoverRef.current === id) hoverRef.current = null;
+      });
       gn.append(g);
       const angle = (i / wanted.size) * Math.PI * 2;
       S.nodes.set(id, {
-        id, card,
+        id, card, idx: i - 2,
         x: W / 2 + Math.cos(angle) * 230, y: H / 2 + Math.sin(angle) * 180,
         vx: 0, vy: 0,
         r: 10 + Math.sqrt(card.mentions + 2) * 0.9,
@@ -238,6 +254,14 @@ export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
         n.ring.setAttribute("stroke-opacity", ".3");
         n.label.setAttribute("y", String(r + 15));
         n.label.style.font = isC ? "600 14px Georgia, serif" : "12.5px Georgia, serif";
+        // In an expanded orbit, quiet the labels of the expansion tier and
+        // of small nodes — they return on hover.
+        const expanded = visibleRef.current > VISIBLE_START;
+        const quiet =
+          expanded && !isC && hoverRef.current !== n.id &&
+          (n.idx >= VISIBLE_START || n.r < 12);
+        n.label.style.opacity = quiet ? "0" : "1";
+        n.label.style.transition = "opacity .25s";
         n.el.style.opacity = alive(n.card) ? "1" : "0.15";
         n.el.style.transition = "opacity .4s";
       }
