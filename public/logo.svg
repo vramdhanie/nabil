@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+  <polygon points="32.00,5.00 39.01,13.74 50.00,11.55 49.75,22.75 59.57,28.14 52.19,36.56 56.25,47.00 45.18,48.70 41.58,59.31 32.00,53.50 22.42,59.31 18.82,48.70 7.75,47.00 11.81,36.56 4.43,28.14 14.25,22.75 14.00,11.55 24.99,13.74" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="32" cy="33" r="5" fill="currentColor"/>
+</svg>
