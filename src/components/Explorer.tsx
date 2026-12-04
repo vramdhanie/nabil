@@ -29,7 +29,7 @@ interface SimNode {
 const VISIBLE_START = 14;
 const VISIBLE_STEP = 10;
 
-export default function Explorer({ initial = "shiraz" }: { initial?: string }) {
+export default function Explorer({ initial = "bahaullah" }: { initial?: string }) {
   const index = useIndex();
   const [entity, setEntity] = useState<EntityFile | null>(null);
   const [era, setEra] = useState<number>(ERA_MAX);
