@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/people/`, priority: 0.8 },
     { url: `${BASE}/places/`, priority: 0.8 },
     { url: `${BASE}/institutions/`, priority: 0.6 },
+    { url: `${BASE}/atlas/`, priority: 0.8 },
     { url: `${BASE}/timeline/`, priority: 0.8 },
     { url: `${BASE}/library/`, priority: 0.6 },
     { url: `${BASE}/about/`, priority: 0.6 },

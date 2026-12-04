@@ -61,6 +61,7 @@ gtag('config', '${GA_ID}');`}
               { href: "/people/", label: "People" },
               { href: "/places/", label: "Places" },
               { href: "/books/", label: "Books" },
+              { href: "/atlas/", label: "Atlas" },
               { href: "/timeline/", label: "Timeline" },
               { href: "/library/", label: "Library" },
               { href: "/about/", label: "About" },

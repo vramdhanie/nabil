@@ -241,6 +241,21 @@ def main() -> int:
         if more:
             (DATA / "entities" / f"{eid}-more.json").write_text(json.dumps(more, ensure_ascii=False))
 
+    # ---- atlas: every place with coordinates, with its top events ----
+    atlas = []
+    for eid, e in ents.items():
+        if e["type"] != "place" or not e.get("coords"):
+            continue
+        evs = [ev for ev in ev_sorted
+               if eid in (*ev.get("places", []),)]
+        atlas.append({
+            **card(eid),
+            "coords": e["coords"],
+            "events": [{"date": ev["display"], "summary": ev["summary"]} for ev in evs[:3]],
+            "eventCount": len(evs),
+        })
+    (DATA / "atlas.json").write_text(json.dumps(atlas, ensure_ascii=False))
+
     # ---- index / events / meta ----
     index = sorted((card(eid) for eid in ents), key=lambda c: -c["mentions"])
     (DATA / "index.json").write_text(json.dumps(index, ensure_ascii=False))
