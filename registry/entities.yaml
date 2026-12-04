@@ -1303,3 +1303,38 @@ entities:
     aliases: ["Edward Granville Browne", "Browne"]
     gloss: "The Cambridge orientalist received by Bahá’u’lláh at Bahjí in 1890 — author of the only pen-portrait of Him by a Westerner."
     era: [1887, 1926]
+
+  # ---------------- Buildings of the Arc and the pilgrim houses ----------------
+  - id: intl-archives
+    type: place
+    subtype: building
+    name: "International Archives Building"
+    aliases: ["International Archives"]
+    gloss: "The Parthenon-like treasury raised by Shoghi Effendi on the Arc of Carmel (1957) to house the relics and writings of the Faith — the first of the Arc's great edifices."
+    era: [1954, 2100]
+    coords: [32.8136, 34.985]
+
+  - id: itc
+    type: institution
+    name: "The International Teaching Centre"
+    aliases: ["International Teaching Centre"]
+    gloss: "Established by the Universal House of Justice in 1973 to extend into the future the teaching functions of the Hands of the Cause; its seat stands on the Arc."
+    era: [1973, 2100]
+
+  - id: pilgrim-house-haifa
+    type: place
+    subtype: building
+    name: "Haifa Pilgrim House"
+    aliases: []
+    gloss: "The stone pilgrim house near the Shrine of the Báb, built in ‘Abdu’l-Bahá's lifetime for the pilgrims of the East."
+    era: [1909, 2100]
+    coords: [32.8146, 34.9853]
+
+  - id: western-pilgrim-house
+    type: place
+    subtype: building
+    name: "Western Pilgrim House"
+    aliases: ["Western Pilgrim House"]
+    gloss: "At 10 Haparsim Street, the house that received the Western pilgrims — and later served as the first seat of the International Bahá'í Council and the Universal House of Justice."
+    era: [1925, 2100]
+    coords: [32.8166, 34.9861]

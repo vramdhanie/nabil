@@ -32,3 +32,7 @@ collections:
   - { theme: buildings-places, slug: ridvan-garden, entity: ridvan-garden-akka, limit: 6 }
   - { theme: buildings-places, slug: monument-gardens, entity: monument-gardens, limit: 6 }
   - { theme: buildings-places, slug: house-master, entity: house-master, limit: 5 }
+  - { theme: buildings-places, slug: administrative-buildings, entity: intl-archives, limit: 5, match: "Archives" }
+  - { theme: buildings-places, slug: administrative-buildings, entity: itc, limit: 4, match: "Teaching Centre" }
+  - { theme: buildings-places, slug: haifa-pilgrim-house, entity: pilgrim-house-haifa, limit: 5 }
+  - { theme: buildings-places, slug: western-pilgrim-house, entity: western-pilgrim-house, limit: 5 }

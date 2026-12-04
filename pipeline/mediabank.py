@@ -71,6 +71,7 @@ def main() -> int:
             print(f"  !! collection {m['slug']} not found in theme {m['theme']}")
             continue
         name = clean_caption(col["collection"]["collectionName"])
+        match = m.get("match")
         taken = 0
         for asset in col["assets"]:
             if taken >= m["limit"]:
@@ -78,6 +79,8 @@ def main() -> int:
             src = asset_src(asset)
             slug = asset.get("slug")
             if not src or not slug:
+                continue
+            if match and not re.search(match, clean_caption(asset.get("storyDescription")), re.I):
                 continue
             dest = IMG_DIR / m["entity"] / f"{slug}.jpg"
             dest.parent.mkdir(parents=True, exist_ok=True)

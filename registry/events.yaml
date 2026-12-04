@@ -710,7 +710,7 @@ events:
     display: "1951"
     summary: "Shoghi Effendi constitutes the International Bahá’í Council, forerunner of the Universal House of Justice, and in December names the first contingent of the Hands of the Cause."
     people: [shoghi-effendi, ruhiyyih-khanum]
-    places: [haifa]
+    places: [haifa, western-pilgrim-house]
     institutions: [international-bahai-council, hands-of-the-cause, guardianship]
     source: cf
 
@@ -1268,3 +1268,33 @@ events:
     summary: "Ḥasan M. Balyuzi — Hand of the Cause and the historian whose biographies inform this very timeline — passes away in London and is laid to rest near the Guardian he served."
     places: [resting-place-guardian]
     source: balyuzi-eminent
+
+  - sort: "1957-06-01"
+    display: "1957"
+    summary: "The International Archives Building is completed on the Arc of Carmel — Shoghi Effendi's last great construction, the pattern for the edifices that would one day surround it."
+    people: [shoghi-effendi]
+    places: [intl-archives, mount-carmel, haifa]
+    institutions: [guardianship]
+    source: cf
+
+  - sort: "1973-06-05"
+    display: "1973"
+    summary: "The Universal House of Justice establishes the International Teaching Centre, carrying forward in institutional form the work of the Hands of the Cause."
+    institutions: [itc, uhj, hands-of-the-cause]
+    places: [haifa]
+    source: col
+
+  - sort: "2001-05-22"
+    display: "May 2001"
+    summary: "The Terraces of the Shrine of the Báb and the buildings of the Arc stand complete on Mount Carmel — the mountain of God arrayed as Bahá'u'lláh's Tablet of Carmel had envisioned."
+    places: [shrine-bab, mount-carmel, haifa, seat-uhj, intl-archives]
+    institutions: [uhj, itc]
+    books: [tablet-of-carmel]
+    source: uhj23
+
+  - sort: "1909-06-01"
+    display: "c. 1909"
+    summary: "As the Shrine rises on Carmel, a stone pilgrim house is built close by — the gift of a believer of ‘Ishqábád — to shelter the pilgrims of the East."
+    people: [abdul-baha]
+    places: [pilgrim-house-haifa, shrine-bab, haifa]
+    source: gpb

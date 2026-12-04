@@ -125,3 +125,19 @@ images:
     file: /images/new-york.jpg
     caption: "Lower Manhattan, New York"
     credit: "Wikimedia Commons"
+  intl-archives:
+    file: /images/mb/intl-archives/9773689.jpg
+    caption: "International Archives Building and surrounding gardens, 1963"
+    credit: "© Bahá’í International Community"
+  itc:
+    file: /images/mb/itc/9396130.jpg
+    caption: "Entrance of the International Teaching Centre"
+    credit: "© Bahá’í International Community"
+  pilgrim-house-haifa:
+    file: /images/mb/pilgrim-house-haifa/9765731.jpg
+    caption: "Pathway to the Haifa Pilgrim House"
+    credit: "© Bahá’í International Community"
+  western-pilgrim-house:
+    file: /images/mb/western-pilgrim-house/7817022.jpg
+    caption: "Window on the Western Pilgrim House"
+    credit: "© Bahá’í International Community"
