@@ -614,7 +614,7 @@ events:
     display: "May 1, 1912"
     summary: "On the shore of Lake Michigan ‘Abdu’l-Bahá lays the cornerstone of the Mashriqu’l-Adhkár of Wilmette — the Mother Temple of the West."
     people: [abdul-baha]
-    places: [chicago, united-states]
+    places: [chicago, united-states, temple-wilmette]
     source: gpb
 
   - sort: "1912-06-19"
@@ -718,7 +718,7 @@ events:
     display: "1953"
     summary: "The Mother Temple of the West is dedicated at Wilmette, and at Riḍván Shoghi Effendi launches the Ten Year World Crusade — carrying the Faith to the remaining territories of the earth."
     people: [shoghi-effendi]
-    places: [chicago, united-states]
+    places: [chicago, united-states, temple-wilmette]
     institutions: [guardianship]
     source: cf
 
@@ -1162,6 +1162,7 @@ events:
     display: "December 1902"
     summary: "At ‘Ishqábád in Russian Turkistán the cornerstone is laid for the first Mashriqu’l-Adhkár — House of Worship — of the Bahá’í world."
     people: [abdul-baha]
+    places: [temple-ishqabad]
     source: balyuzi-ab
     sourceRef: "p. 110"
   - sort: "1906-08-01"
@@ -1298,3 +1299,73 @@ events:
     people: [abdul-baha]
     places: [pilgrim-house-haifa, shrine-bab, haifa]
     source: gpb
+
+  # ---------------- Dedications of the Houses of Worship ----------------
+  - sort: "1908-06-01"
+    display: "c. 1908"
+    summary: "The Mashriqu’l-Adhkár of ‘Ishqábád stands complete — the only House of Worship raised in ‘Abdu’l-Bahá’s lifetime, destined to be seized, shaken and finally razed under Soviet rule."
+    people: [abdul-baha]
+    places: [temple-ishqabad]
+    source: gpb
+  - sort: "1961-01-14"
+    display: "January 1961"
+    summary: "The Mother Temple of Africa is dedicated on Kikaya Hill, Kampala — the first House of Worship of the Ten Year Crusade's harvest."
+    people: [ruhiyyih-khanum]
+    places: [temple-kampala]
+    institutions: [hands-of-the-cause]
+    source: col
+  - sort: "1961-09-16"
+    display: "September 1961"
+    summary: "The Mother Temple of the Antipodes is dedicated at Ingleside, above the Pacific at Sydney."
+    places: [temple-sydney]
+    source: col
+  - sort: "1964-07-04"
+    display: "July 1964"
+    summary: "The Mother Temple of Europe is dedicated at Langenhain in the hills above Frankfurt."
+    people: [ruhiyyih-khanum]
+    places: [temple-frankfurt]
+    source: col
+  - sort: "1972-04-29"
+    display: "April 1972"
+    summary: "The Mother Temple of Latin America is dedicated on its height above Panama City."
+    places: [temple-panama]
+    source: col
+  - sort: "1984-09-01"
+    display: "September 1984"
+    summary: "The Mother Temple of the Pacific Islands is dedicated near Apia, the Head of State of Samoa — himself a Bahá’í — among its devoted patrons."
+    people: [ruhiyyih-khanum]
+    places: [temple-samoa]
+    source: col
+  - sort: "1986-12-24"
+    display: "December 1986"
+    summary: "The Lotus Temple opens its petals at New Delhi — the Mother Temple of the Indian subcontinent, soon among the most visited buildings on earth."
+    people: [ruhiyyih-khanum]
+    places: [temple-delhi]
+    source: col
+  - sort: "2016-10-13"
+    display: "October 2016"
+    summary: "Beneath the Andes at Santiago the Temple of Light is dedicated — the last of the continental Houses of Worship, completing a century-long enterprise."
+    places: [temple-santiago]
+    institutions: [uhj]
+    source: uhj23
+  - sort: "2017-09-01"
+    display: "September 2017"
+    summary: "At Battambang in Cambodia the first LOCAL House of Worship of the Bahá’í world is dedicated — the Mashriqu’l-Adhkár entering the life of the village and the neighborhood."
+    places: [temple-battambang]
+    institutions: [uhj]
+    source: uhj23
+  - sort: "2018-07-22"
+    display: "July 2018"
+    summary: "The local House of Worship of Norte del Cauca is dedicated in Colombia's Cauca valley."
+    places: [temple-norte-del-cauca]
+    source: uhj23
+  - sort: "2021-05-22"
+    display: "2021"
+    summary: "The local House of Worship of Matunda Soy is dedicated in Kenya."
+    places: [temple-matunda]
+    source: uhj23
+  - sort: "2021-11-13"
+    display: "2021"
+    summary: "The local House of Worship of Tanna is dedicated in Vanuatu — raised by the islanders' own hands."
+    places: [temple-tanna]
+    source: uhj23

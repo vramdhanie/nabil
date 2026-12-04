@@ -38,3 +38,15 @@ collections:
   - { theme: buildings-places, slug: western-pilgrim-house, entity: western-pilgrim-house, limit: 5 }
   - { theme: buildings-places, slug: administrative-buildings, entity: seat-itc, limit: 4, match: "Teaching Centre" }
   - { theme: buildings-places, slug: administrative-buildings, entity: cst, limit: 4, match: "Study of the Texts|Centre for the Study" }
+  - { theme: buildings-places, slug: north-america, entity: temple-wilmette, limit: 4, match: "Wilmette" }
+  - { theme: buildings-places, slug: central-asia, entity: temple-ishqabad, limit: 4, match: "Ishq|Ashgabat" }
+  - { theme: buildings-places, slug: africa, entity: temple-kampala, limit: 4, match: "Kampala|Uganda" }
+  - { theme: buildings-places, slug: africa, entity: temple-matunda, limit: 3, match: "Matunda|Kenya" }
+  - { theme: buildings-places, slug: australasia, entity: temple-sydney, limit: 4, match: "Sydney|Australia" }
+  - { theme: buildings-places, slug: europe, entity: temple-frankfurt, limit: 4, match: "Langenhain|Frankfurt|Germany" }
+  - { theme: buildings-places, slug: central-america, entity: temple-panama, limit: 4, match: "Panama" }
+  - { theme: buildings-places, slug: pacific, entity: temple-samoa, limit: 3, match: "Samoa|Apia" }
+  - { theme: buildings-places, slug: pacific, entity: temple-tanna, limit: 3, match: "Tanna|Vanuatu" }
+  - { theme: buildings-places, slug: indian-subcontinent, entity: temple-delhi, limit: 4, match: "Delhi|Lotus" }
+  - { theme: buildings-places, slug: south-america, entity: temple-santiago, limit: 4, match: "Santiago|Chile" }
+  - { theme: buildings-places, slug: south-america, entity: temple-norte-del-cauca, limit: 3, match: "Cauca|Colombia" }

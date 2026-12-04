@@ -32,6 +32,7 @@ const KINDS: Record<string, { type: string; title: string; blurb: string }> = {
 // Places read better grouped than ranked flat.
 const PLACE_GROUPS: [string, string[]][] = [
   ["Holy sites", ["holy site"]],
+  ["Houses of Worship", ["temple"]],
   ["Cities, towns & villages", ["city", "town", "village", "hamlet", "locality"]],
   ["Provinces, regions & countries", ["province", "district", "region", "country", "mountain"]],
   ["Fortresses & prisons", ["fortress", "prison"]],

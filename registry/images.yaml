@@ -149,3 +149,71 @@ images:
     file: /images/mb/cst/9761624.jpg
     caption: "Seat of the Universal House of Justice (left) and Centre for the Study of the Sa"
     credit: "© Bahá’í International Community"
+  uhj:
+    file: /images/mb/uhj/2601303.jpg
+    caption: "Seat of the Universal House of Justice"
+    credit: "© Bahá’í International Community"
+  chicago:
+    file: /images/chicago.jpg
+    caption: "The Mashriqu’l-Adhkár of Wilmette — the Mother Temple of the West"
+    credit: "Wikimedia Commons"
+  montreal:
+    file: /images/montreal.jpg
+    caption: "Notre-Dame Basilica, Montreal"
+    credit: "Wikimedia Commons"
+  washington-dc:
+    file: /images/washington-dc.jpg
+    caption: "The Capitol, Washington"
+    credit: "Wikimedia Commons"
+  san-francisco:
+    file: /images/san-francisco.jpg
+    caption: "The Golden Gate, San Francisco"
+    credit: "Wikimedia Commons"
+  karbila:
+    file: /images/karbila.jpg
+    caption: "The shrines of the Imám Ḥusayn and ‘Abbás, Karbilá"
+    credit: "Wikimedia Commons"
+  temple-wilmette:
+    file: /images/mb/temple-wilmette/6996999.jpg
+    caption: "Continental Bahá’í House of Worship of North America (Wilmette, United States)"
+    credit: "© Bahá’í International Community"
+  temple-kampala:
+    file: /images/mb/temple-kampala/4009550.jpg
+    caption: "Continental Bahá’í House of Worship of Africa (Kampala, Uganda), 1989"
+    credit: "© Bahá’í International Community"
+  temple-sydney:
+    file: /images/mb/temple-sydney/9627708.jpg
+    caption: "Interior of the Continental Bahá’í House of Worship of Australasia (Sydney, Aust"
+    credit: "© Bahá’í International Community"
+  temple-frankfurt:
+    file: /images/mb/temple-frankfurt/7589897.jpg
+    caption: "Continental Bahá’í House of Worship of Europe (Hofheim-Langenhain, Germany)"
+    credit: "© Bahá’í International Community"
+  temple-panama:
+    file: /images/mb/temple-panama/9365620.jpg
+    caption: "Stonework detail on the Continental Bahá’í House of Worship of Central America ("
+    credit: "© Bahá’í International Community"
+  temple-samoa:
+    file: /images/mb/temple-samoa/4987649.jpg
+    caption: "Interior of the Continental Bahá’í House of Worship of the Pacific (Apia, Samoa)"
+    credit: "© Bahá’í International Community"
+  temple-delhi:
+    file: /images/mb/temple-delhi/8828288.jpg
+    caption: "Continental Bahá’í House of Worship of the Indian Subcontinent (New Delhi, India"
+    credit: "© Bahá’í International Community"
+  temple-santiago:
+    file: /images/mb/temple-santiago/8738684.jpg
+    caption: "Sunset at the Continental Bahá’í House of Worship of South America (Santiago, Ch"
+    credit: "© Bahá’í International Community"
+  temple-ishqabad:
+    file: /images/temple-ishqabad.jpg
+    caption: "The Mashriqu’l-Adhkár of ‘Ishqábád, the first House of Worship"
+    credit: "Wikimedia Commons"
+  temple-battambang:
+    file: /images/temple-battambang.jpg
+    caption: "The local House of Worship at Battambang, Cambodia"
+    credit: "Wikimedia Commons"
+  temple-tanna:
+    file: /images/temple-tanna.jpg
+    caption: "The local House of Worship of Tanna, Vanuatu"
+    credit: "Wikimedia Commons"

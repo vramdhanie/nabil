@@ -1356,3 +1356,109 @@ entities:
     gloss: "The Arc building dedicated to the scholarly study and translation of the sacred writings, completed in 1999."
     era: [1999, 2100]
     coords: [32.8132, 34.9847]
+
+  # ---------------- The Mashriqu'l-Adhkárs (Houses of Worship) ----------------
+  - id: temple-ishqabad
+    type: place
+    subtype: temple
+    name: "Mashriqu’l-Adhkár of ‘Ishqábád"
+    aliases: ["‘Ishqábád"]
+    gloss: "The first House of Worship of the Bahá’í world, raised in Russian Turkistán in ‘Abdu’l-Bahá’s lifetime — expropriated by the Soviets, shattered by earthquake, and finally razed in 1963."
+    era: [1902, 1963]
+    coords: [37.9601, 58.3261]
+  - id: temple-wilmette
+    type: place
+    subtype: temple
+    name: "Mashriqu’l-Adhkár of Wilmette"
+    aliases: []
+    gloss: "The Mother Temple of the West on the shore of Lake Michigan — its cornerstone laid by ‘Abdu’l-Bahá in 1912, dedicated at the climax of Shoghi Effendi’s ministry in 1953."
+    era: [1912, 2100]
+    coords: [42.0744, -87.6845]
+  - id: temple-kampala
+    type: place
+    subtype: temple
+    name: "Mashriqu’l-Adhkár of Kampala"
+    aliases: []
+    gloss: "The Mother Temple of Africa on Kikaya Hill, Uganda, dedicated in 1961."
+    era: [1961, 2100]
+    coords: [0.365, 32.593]
+  - id: temple-sydney
+    type: place
+    subtype: temple
+    name: "Mashriqu’l-Adhkár of Sydney"
+    aliases: []
+    gloss: "The Mother Temple of the Antipodes at Ingleside above the Pacific, dedicated in 1961."
+    era: [1961, 2100]
+    coords: [-33.6966, 151.2576]
+  - id: temple-frankfurt
+    type: place
+    subtype: temple
+    name: "Mashriqu’l-Adhkár of Frankfurt"
+    aliases: []
+    gloss: "The Mother Temple of Europe at Langenhain in the Taunus hills, dedicated in 1964."
+    era: [1964, 2100]
+    coords: [50.1646, 8.3989]
+  - id: temple-panama
+    type: place
+    subtype: temple
+    name: "Mashriqu’l-Adhkár of Panama"
+    aliases: []
+    gloss: "The Mother Temple of Latin America on a height above Panama City, dedicated in 1972."
+    era: [1972, 2100]
+    coords: [9.0959, -79.4269]
+  - id: temple-samoa
+    type: place
+    subtype: temple
+    name: "Mashriqu’l-Adhkár of Samoa"
+    aliases: []
+    gloss: "The Mother Temple of the Pacific Islands near Apia, dedicated in 1984 in the presence of the Head of State of Samoa."
+    era: [1984, 2100]
+    coords: [-13.8117, -171.7898]
+  - id: temple-delhi
+    type: place
+    subtype: temple
+    name: "Mashriqu’l-Adhkár of New Delhi"
+    aliases: ["Lotus Temple"]
+    gloss: "The Lotus Temple, Mother Temple of the Indian subcontinent (1986) — among the most visited buildings on earth."
+    era: [1986, 2100]
+    coords: [28.5535, 77.2588]
+  - id: temple-santiago
+    type: place
+    subtype: temple
+    name: "Mashriqu’l-Adhkár of Santiago"
+    aliases: []
+    gloss: "The Temple of Light beneath the Andes — last of the continental Houses of Worship, dedicated in 2016."
+    era: [2016, 2100]
+    coords: [-33.485, -70.497]
+  - id: temple-battambang
+    type: place
+    subtype: temple
+    name: "Mashriqu’l-Adhkár of Battambang"
+    aliases: []
+    gloss: "In Cambodia, the first LOCAL House of Worship of the Bahá’í world, dedicated in 2017."
+    era: [2017, 2100]
+    coords: [13.12, 103.21]
+  - id: temple-norte-del-cauca
+    type: place
+    subtype: temple
+    name: "Mashriqu’l-Adhkár of Norte del Cauca"
+    aliases: []
+    gloss: "The local House of Worship of the Colombian Cauca valley, dedicated in 2018."
+    era: [2018, 2100]
+    coords: [3.18, -76.46]
+  - id: temple-matunda
+    type: place
+    subtype: temple
+    name: "Mashriqu’l-Adhkár of Matunda Soy"
+    aliases: []
+    gloss: "The local House of Worship of Matunda Soy, Kenya, dedicated in 2021."
+    era: [2021, 2100]
+    coords: [0.78, 35.18]
+  - id: temple-tanna
+    type: place
+    subtype: temple
+    name: "Mashriqu’l-Adhkár of Tanna"
+    aliases: []
+    gloss: "The local House of Worship of Tanna island, Vanuatu, dedicated in 2021."
+    era: [2021, 2100]
+    coords: [-19.53, 169.27]
