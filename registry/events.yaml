@@ -932,14 +932,14 @@ events:
     source: balyuzi-eminent
     sourceRef: "p. 113"
   - sort: "1834-10-23"
-    display: "1834 – Muḥammad Sháh gains the throne"
+    display: "1834"
     summary: "After the deaths of the Crown Prince 'Abbás Mírzá and then Fatḥ-'Alí Sháh, the late prince's eldest son is brought safely from Tabríz to Ṭihrán. Britain and Russia back him, and he has the skilled help of the minister Qá'im-Maqám. He defeats a rival claimant and takes the throne as Muḥammad Sháh, the monarch reigning when the Báb declared His mission."
     people: [muhammad-shah]
     places: [tihran, persia]
     source: balyuzi-bab
     sourceRef: "p. 10"
   - sort: "1835-01-01"
-    display: "c. 1835 – The Báb moves to Bushihr to ma"
+    display: "c. 1835"
     summary: "At about fifteen to sixteen, after a short time in business with His maternal uncle in Shíráz, the young Siyyid ʻAlí-Muḥammad went to the Persian Gulf port of Bushihr. There He soon took on full running of the family's commercial house. His exact dealing and fairness became well known across the region. He remained about six years, and surviving account pages in His hand help to fix the date of His arrival."
     people: [bab]
     places: [bushihr, shiraz]
@@ -953,7 +953,7 @@ events:
     source: balyuzi-kog
     sourceRef: "p. 15"
   - sort: "1835-10-01"
-    display: "Marriage of Bahá'u'lláh and Ásiyih Khánu"
+    display: "October 1835"
     summary: "At eighteen Bahá’u’lláh marries Ásíyih Khánum — Navváb, the “Most Exalted Leaf” — whose gentleness would grace every stage of His exiles."
     people: [bahaullah]
     places: [tihran]
@@ -967,21 +967,21 @@ events:
     source: balyuzi-kog
     sourceRef: "p. 17"
   - sort: "1841-04-01"
-    display: "1841 – The Báb leaves Bushihr and goes o"
+    display: "1841"
     summary: "After His uncles failed to take over the Bushihr business, the Báb settled its accounts, sealed the office and set out for the shrine cities of Iraq. He stayed for nearly seven months, from spring to autumn 1841. During this time He sometimes attended the discourses of Siyyid Káẓim in Karbilá, who treated Him with marked reverence. He was not a disciple. Later, at His mother's wish, His uncle persuaded Him to return to Fárs."
     people: [bab, siyyid-kazim]
     places: [bushihr, karbila, najaf, iraq, fars]
     source: balyuzi-bab
     sourceRef: "p. 41"
   - sort: "1851-01-01"
-    display: "Fall of the Zanján fort and the death of"
+    display: "January 1851"
     summary: "The fort of Zanján falls through a broken oath sworn on the Qur’án; Ḥujjat, already dying of his wound, is buried secretly, and the surviving companions are slaughtered."
     people: [hujjat, zaynab]
     places: [zanjan]
     source: balyuzi-bab
     sourceRef: "p. 187"
   - sort: "1852-01-10"
-    display: "Dismissal and murder of the Amír Kabír a"
+    display: "January 1852"
     summary: "Náṣiri’d-Dín Sháh turns on the Amír-Niẓám who had secured his throne: dismissed and exiled, the executioner of the Báb is himself put to death in the bath of Fín at Káshán."
     people: [amir-nizam, nasirid-din-shah]
     places: [kashan]
@@ -1002,28 +1002,28 @@ events:
     source: balyuzi-ab
     sourceRef: "p. 62"
   - sort: "1872-01-01"
-    display: "Three Azalis are killed by seven Bahá'ís"
+    display: "1872"
     summary: "Seven reckless companions slay Siyyid Muḥammad-i-Iṣfahání and two fellow Azalís in ‘Akká — a deed Bahá’u’lláh condemns in anguish, and which for a time redoubles the rigors of the exiles’ confinement."
     people: [bahaullah, siyyid-muhammad-isfahani]
     places: [akka, prison-akka]
     source: balyuzi-kog
     sourceRef: "p. 317"
   - sort: "1872-01-01"
-    display: "1872 – Munirih (Fatimih) Khanum leaves I"
+    display: "1872"
     summary: "After a Tablet from Bahá'u'lláh to the King of the Martyrs and the arrival of His courier Shaykh Salman, the widowed Fatimih, daughter of the Isfahan believer Mírzá Muḥammad-'Alí-i-Nahrí, leaves Isfahan quietly with her brother. They travel to Shíráz, where the Báb's Afnán relatives take them in. From there they are to continue by way of Bushihr and the pilgrimage to Mecca to join Bahá'u'lláh. This journey leads to her marriage to 'Abdu'l-Bahá the following year."
     people: [munirih-khanum, bahaullah, abdul-baha]
     places: [isfahan, mecca, akka]
     source: balyuzi-kog
     sourceRef: "p. 344"
   - sort: "1876-05-30"
-    display: "Sultan 'Abdu'l-'Azíz is deposed"
+    display: "May 1876"
     summary: "The Ottoman sultan who ignored Bahá'u'lláh's repeated warnings is removed from the throne by his own ministers and dies within days. Bahá'í history reads this as the fulfilment of Bahá'u'lláh's warnings to the sovereign who had exiled Him."
     people: [bahaullah]
     places: [constantinople]
     source: balyuzi-kog
     sourceRef: "p. 212"
   - sort: "1878-01-01"
-    display: "1878 – Jamál Effendi begins Bahá'u'lláh'"
+    display: "1878"
     summary: "At Bahá’u’lláh’s direction Jamál Effendi sails for India — the first sustained mission to carry the Faith beyond its Islamic cradle."
     people: [bahaullah]
     source: balyuzi-eminent
@@ -1050,14 +1050,14 @@ events:
     source: balyuzi-eminent
     sourceRef: "p. 258, 264"
   - sort: "1886-01-01"
-    display: "Passing of Ásíyih Khánum, wife of Bahá'u"
+    display: "1886"
     summary: "Bahá'u'lláh's wife and the mother of 'Abdu'l-Bahá dies in 'Akká after a grave illness. Notables, Muslim and Christian clergy, and schoolchildren join her funeral procession. 'Abdu'l-Bahá is overwhelmed with grief, yet the governor still presses His family to vacate their home."
     people: [bahaullah, abdul-baha]
     places: [akka, house-abbud]
     source: balyuzi-kog
     sourceRef: "p. 369"
   - sort: "1887-01-01"
-    display: "Death of Mírzá Músá (Áqáy-i-Kalím), Bahá"
+    display: "1887"
     summary: "The year after Ásíyih Khánum's passing, the community loses Mírzá Músá, Bahá'u'lláh's loyal brother. He had always stood ready to serve the Faith in any capacity, and he is remembered as one of its pillars."
     people: [mirza-musa, bahaullah]
     places: [akka]
@@ -1070,14 +1070,14 @@ events:
     source: balyuzi-eminent
     sourceRef: "p. 173"
   - sort: "1889-01-01"
-    display: "Passing of Mullá Ṣádiq (Ismu'lláhu'l-Aṣd"
+    display: "1889"
     summary: "Ismu’lláhu’l-Aṣdaq — Mullá Ṣádiq, scourged at Shíráz in 1845 — dies at Hamadán, full of years, among the first whom Bahá’u’lláh had named Hands of the Cause."
     people: [mulla-sadiq, bahaullah]
     places: [persia]
     source: balyuzi-eminent
     sourceRef: "p. 22"
   - sort: "1889-09-01"
-    display: "Murder of Haji Muhammad-Rida in 'Ishqaba"
+    display: "September 1889"
     summary: "Ḥájí Muḥammad-Riḍá is murdered at ‘Ishqábád in Russian Turkistán — and for the first time a government tries and condemns the persecutors of the Faith, a justice Bahá’u’lláh notes with gratitude."
     people: [bahaullah]
     source: balyuzi-ab
@@ -1090,48 +1090,48 @@ events:
     source: balyuzi-ab
     sourceRef: "p. 64"
   - sort: "1894-01-01"
-    display: "Sarah Farmer opens Green Acre as a confe"
+    display: "1894"
     summary: "After the Chicago Columbian Exposition, Sarah J. Farmer opens her Maine estate of Green Acre as a meeting place for people of liberal and forward-looking views. She became a Bahá'í two years later and, after visiting 'Akká, offered the estate's facilities to 'Abdu'l-Bahá. Green Acre thus became an early centre for the Faith in North America."
     people: [abdul-baha]
     places: [united-states, akka, chicago]
     source: balyuzi-ab
     sourceRef: "p. 240"
   - sort: "1896-05-01"
-    display: "Assassination of Náṣiri'd-Dín Sháh"
+    display: "May 1896"
     summary: "Náṣiri’d-Dín Sháh, on the eve of his jubilee, is assassinated at the shrine of Sháh-‘Abdu’l-‘Aẓím — the end of the half-century reign that had martyred the Báb and exiled Bahá’u’lláh."
     people: [nasirid-din-shah]
     places: [persia, qum]
     source: balyuzi-kog
     sourceRef: "p. 394"
   - sort: "1896-05-01"
-    display: "Martyrdom of Varqa and his son Rúḥu'lláh"
+    display: "May 1896"
     summary: "In the Ṭihrán dungeon the poet Varqá and his twelve-year-old son Rúḥu’lláh are butchered by the court chamberlain in the panic after the Sháh’s assassination."
     places: [tihran]
     source: balyuzi-eminent
     sourceRef: "p. 95"
   - sort: "1897-01-01"
-    display: "1897 – Hands of the Cause meet and found"
+    display: "1897"
     summary: "Several Hands of the Cause gathered in 1897, and the meeting led to the creation of a Central Spiritual Assembly in Tihran. It was an early step toward organized, consultative administration of the Iranian Bahá'í community. The gathering included Ibn-i-Abhar, who afterwards settled in Tihran and helped establish the community's modern schools."
     people: [hands-of-the-cause]
     places: [tihran, persia]
     source: balyuzi-eminent
     sourceRef: "p. 268"
   - sort: "1898-12-10"
-    display: "First Western pilgrims reach 'Akká"
+    display: "December 1898"
     summary: "A party of American and European believers, assembled at the initiative of Phoebe Hearst, arrives in the prison-city of 'Akká. The first group of Western Bahá'ís to meet the Master face to face, they bring Eastern and Western believers together in the presence of the Centre of the Covenant. The party included the Getsingers, Dr Khayru'llah, May Bolles and Miriam Thornburgh-Cropper, and later Robert Turner, the first Black American believer."
     people: [abdul-baha]
     places: [akka, holy-land]
     source: balyuzi-ab
     sourceRef: "p. 68"
   - sort: "1899-06-01"
-    display: "First Bahá'í centre in Europe founded in"
+    display: "1899"
     summary: "After her pilgrimage, May Bolles follows the Master's instruction to stay in Paris and teach the Faith there. Within a few months she establishes the first Bahá'í centre on the European continent. The date is approximate, set to 1899 from the text's 'within a few months'."
     people: [abdul-baha]
     places: [paris]
     source: balyuzi-ab
     sourceRef: "p. 73"
   - sort: "1900-01-01"
-    display: "c. 1900 – Construction of the Báb's maus"
+    display: "c. 1900"
     summary: "After the site was purchased and the foundation stone laid, a marble sarcophagus donated by believers in Rangoon reached Haifa. Around the turn of the century 'Abdu'l-Bahá then began raising the building meant to house the Báb's remains. The work drew new hostility from Covenant-breakers, who tried to persuade the Ottoman authorities that a fortress for rebellion was going up on Carmel."
     people: [abdul-baha, bab]
     places: [mount-carmel, haifa, shrine-bab]
@@ -1145,40 +1145,40 @@ events:
     source: balyuzi-kog
     sourceRef: "p. 472"
   - sort: "1901-01-01"
-    display: "The scholar Mírzá Abu’l-Faḍl is sent by "
+    display: "1901"
     summary: "After the Khayru'llah crisis, ‘Abdu’l-Bahá directed the Faith's most learned scholar to North America, where he stayed for about a year, until 1902. Ali-Kuli Khan interpreted for him and also translated many Bahá'í texts into English. His visit helped consolidate the American believers' understanding of the Faith."
     people: [abdul-baha]
     places: [united-states]
     source: balyuzi-ab
     sourceRef: "p. 87"
   - sort: "1901-08-20"
-    display: "1901 – Sultan's decree confines 'Abdu'l-"
+    display: "August 1901"
     summary: "After marking the Báb's Declaration anniversary at the Shrine of Bahá'u'lláh, 'Abdu'l-Bahá returned to 'Akká at nightfall. The governor told Him that the Sultan had ordered Him and His brothers confined to the city and barred from the countryside. The order followed accusations carried to Ottoman officials in Damascus by Covenant-breaking family members, and it brought a period of heavier restriction."
     people: [abdul-baha]
     places: [akka, bahji]
     source: balyuzi-ab
     sourceRef: "p. 94"
   - sort: "1902-12-01"
-    display: "Foundation stone of the first Bahá'í Hou"
+    display: "December 1902"
     summary: "At ‘Ishqábád in Russian Turkistán the cornerstone is laid for the first Mashriqu’l-Adhkár — House of Worship — of the Bahá’í world."
     people: [abdul-baha]
     source: balyuzi-ab
     sourceRef: "p. 110"
   - sort: "1906-08-01"
-    display: "Persian monarch promises a constitution "
+    display: "August 1906"
     summary: "Reformers sheltering at the British Legation in Tihran, with the Legation's backing, persuaded the ailing Muzaffari'd-Din Shah to promise a constitution and an elected national assembly. This opened Persia's constitutional era. In response the Ottoman Sultan tightened controls on travelers from Persia, and this affected Bahá'í pilgrims bound for the Holy Land."
     places: [persia, tihran, holy-land]
     source: balyuzi-ab
     sourceRef: "p. 117"
   - sort: "1907-01-15"
-    display: "Second Ottoman Commission of Enquiry arr"
+    display: "Winter 1907"
     summary: "A second Ottoman Commission of Enquiry descends on ‘Akká to probe false charges against ‘Abdu’l-Bahá; exile to the Libyan desert is openly rumored — until the Young Turk Revolution sweeps the danger away."
     people: [abdul-baha]
     places: [akka, constantinople]
     source: balyuzi-ab
     sourceRef: "p. 118"
   - sort: "1912-04-29"
-    display: "1912 — Death of Mírzá Yaḥyá in Cyprus"
+    display: "April 1912"
     summary: "Mírzá Yaḥyá dies in obscurity at Famagusta in Cyprus, unreconciled — the long shadow of the Covenant’s first breach passing from the scene."
     people: [mirza-yahya]
     source: balyuzi-kog
@@ -1191,13 +1191,13 @@ events:
     source: balyuzi-ab
     sourceRef: "p. 346"
   - sort: "1913-01-07"
-    display: "January 1913 – 'Abdu'l-Bahá's visit to E"
+    display: "January 1913"
     summary: "‘Abdu’l-Bahá spends a week in Edinburgh as guest of Dr. and Mrs. Whyte, addressing, among others, the Theosophical Society and the city’s esperantists."
     people: [abdul-baha]
     source: balyuzi-ab
     sourceRef: "p. 363"
   - sort: "1915-01-01"
-    display: "Jamal Pasha's military rule over Syria a"
+    display: "1915"
     summary: "Early in 1915 the Ottoman commander Jamal Pasha arrived to lead the campaign against Egypt. He imposed martial rule on Syria and the Holy Land. Mirza Muhammad-'Ali and other Covenant-breakers slandered 'Abdu'l-Bahá to him. 'Abdu'l-Bahá was summoned to the military camp near 'Akka and answered the Pasha's accusations calmly. The Pasha later threatened to crucify Him on returning victorious, but his army was routed and he fled before he could act."
     people: [abdul-baha]
     places: [akka, haifa, holy-land, egypt]
@@ -1212,7 +1212,7 @@ events:
     source: balyuzi-ab
     sourceRef: "p. 420"
   - sort: "1919-04-26"
-    display: "Tablets of the Divine Plan presented at "
+    display: "April 1919"
     summary: "ʻAbdu'l-Bahá had cabled that the annual meeting of Bahá'í Temple Unity should be called the Convention of the Covenant. At the gathering, held April 26-30 at the Hotel McAlpin, the full set of Tablets of the Divine Plan was unveiled and read to the American believers. During the war the Tablets had been kept safe in the vaults beneath the Shrine on Mount Carmel, and Ahmad Sohrab had carried them to America. The Tablets name about 120 territories and islands for the Faith's message and became ʻAbdu'l-Bahá's charter for teaching the Cause worldwide."
     people: [abdul-baha]
     places: [new-york, united-states, mount-carmel]
@@ -1220,20 +1220,20 @@ events:
     source: balyuzi-ab
     sourceRef: "p. 434"
   - sort: "1919-12-17"
-    display: "'Abdu'l-Bahá writes His Tablet to the Ha"
+    display: "December 1919"
     summary: "‘Abdu’l-Bahá addresses His Tablet to the Hague to the Central Organisation for a Durable Peace — His fullest statement to the peace movement of the West."
     people: [abdul-baha]
     source: balyuzi-ab
     sourceRef: "p. 438"
   - sort: "1920-04-01"
-    display: "Hyde and Clara Dunn reach Australia, ans"
+    display: "April 1920"
     summary: "Hyde Dunn and his wife Clara travel from California and settle in Australia. They are among the first to answer the call of the Tablets of the Divine Plan, and 'Abdu'l-Bahá is deeply gladdened. Their work leads to a National Spiritual Assembly for Australia and New Zealand in 1934. Both were later honoured by Shoghi Effendi, and each was eventually raised to the rank of Hand of the Cause."
     people: [abdul-baha, shoghi-effendi]
     places: [united-states]
     source: balyuzi-ab
     sourceRef: "p. 445"
   - sort: "1920-04-27"
-    display: "'Abdu'l-Bahá is invested with a British "
+    display: "April 1920"
     summary: "For feeding Haifa’s poor through the wartime famine from the granaries He had prepared, ‘Abdu’l-Bahá receives a knighthood of the British Empire — an honor accepted, and never used."
     people: [abdul-baha]
     places: [haifa]
@@ -1246,25 +1246,25 @@ events:
     source: balyuzi-ab
     sourceRef: "p. 445"
   - sort: "1939-12-01"
-    display: "Remains of Mírzá Mihdí and his mother ar"
+    display: "December 1939"
     summary: "In December 1939 the remains of the Purest Branch, Mírzá Mihdí, were brought from his first grave beside the shrine of the Prophet Ṣáliḥ outside 'Akká. They were moved together with those of his mother and reburied on Mount Carmel, near the grave of his sister, the Greatest Holy Leaf."
     people: [mirza-mihdi, bahiyyih-khanum, shoghi-effendi]
     places: [akka, mount-carmel, haifa]
     source: balyuzi-kog
     sourceRef: "p. 313"
   - sort: "1940-01-01"
-    display: "May Maxwell dies in Buenos Aires while p"
+    display: "March 1940"
     summary: "May Maxwell, mother of Rúḥíyyih Khánum and mother of the Faith in Paris and Montreal, dies at Buenos Aires on a pioneering journey — a martyr’s crown, Shoghi Effendi writes, her reward."
     people: [shoghi-effendi, ruhiyyih-khanum]
     source: balyuzi-ab
     sourceRef: "p. 84"
   - sort: "1963-04-28"
-    display: "Bahá'í World Congress held in London"
+    display: "April 1963"
     summary: "Bahá’ís of every continent gather in London for the first Bahá’í World Congress, crowning the Ten Year Crusade and the centenary of Bahá’u’lláh’s declaration in the Riḍván garden."
     places: [london]
     source: balyuzi-eminent
   - sort: "1980-02-12"
-    display: "Passing of Hand of the Cause Hasan M. Ba"
+    display: "February 1980"
     summary: "Ḥasan M. Balyuzi — Hand of the Cause and the historian whose biographies inform this very timeline — passes away in London and is laid to rest near the Guardian he served."
     places: [resting-place-guardian]
     source: balyuzi-eminent
