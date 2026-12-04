@@ -43,3 +43,6 @@ next-env.d.ts
 # pipeline intermediates (public/data is committed)
 /build/
 pipeline/.venv/
+
+# curation-reference cache (in-copyright works: facts mined, never served)
+/cache/

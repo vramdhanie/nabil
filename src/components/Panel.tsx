@@ -176,7 +176,7 @@ function PanelContent({
                           {ev.source}, {ev.sourceRef} →
                         </a>
                       ) : (
-                        ev.source
+                        <>{ev.source}{ev.sourceRef ? `, ${ev.sourceRef}` : ""}</>
                       )}
                     </div>
                   )}

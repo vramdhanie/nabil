@@ -1,0 +1,29 @@
+# Curation references: in-copyright works we may READ for facts (dates,
+# places, participants) but never ingest into the public corpus, never
+# quote on the site, and never commit (cache/ is gitignored). Events mined
+# from them cite "author, title, p. N" with no link and no quotation.
+references:
+  - id: balyuzi-kog
+    title: "Bahá’u’lláh: The King of Glory"
+    author: "H. M. Balyuzi"
+    url: "https://bahairesearch.com/english/Baha'i/Baha'i_Studies/H.M._Balyuzi/Baha'u'llah_The_King_of_Glory.aspx"
+  - id: balyuzi-bab
+    title: "The Báb: The Herald of the Day of Days"
+    author: "H. M. Balyuzi"
+    url: "https://bahairesearch.com/english/Baha'i/Baha'i_Studies/H.M._Balyuzi/The_Bab_The_Herald_of_the_Day_of_Days.aspx"
+  - id: balyuzi-ab
+    title: "‘Abdu’l-Bahá: The Centre of the Covenant"
+    author: "H. M. Balyuzi"
+    url: "https://bahairesearch.com/english/Baha'i/Baha'i_Studies/H.M._Balyuzi/'Abdu'l-Baha_-_The_Centre_of_the_Covenant_of_Baha'u'llah_.aspx"
+  - id: balyuzi-eminent
+    title: "Eminent Bahá’ís in the Time of Bahá’u’lláh"
+    author: "H. M. Balyuzi"
+    url: "https://bahairesearch.com/english/Baha'i/Baha'i_Studies/H.M._Balyuzi/Eminent_Baha'is_in_the_Time_of_Baha'u'llah.aspx"
+  - id: balyuzi-khadijih
+    title: "Khadíjih Bagum: Wife of the Báb"
+    author: "H. M. Balyuzi"
+    url: "https://bahairesearch.com/english/Baha'i/Baha'i_Studies/H.M._Balyuzi/Khadijih_Bagum_-_Wife_of_the_Bab.aspx"
+  - id: balyuzi-browne
+    title: "Edward Granville Browne and the Bahá’í Faith"
+    author: "H. M. Balyuzi"
+    url: "https://bahairesearch.com/english/Baha'i/Baha'i_Studies/H.M._Balyuzi/Edward_Granville_Browne_and_The_Baha'i_Faith.aspx"

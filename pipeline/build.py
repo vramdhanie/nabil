@@ -47,6 +47,14 @@ def main() -> int:
     gallery_file = BUILD / "gallery.json"
     gallery = json.loads(gallery_file.read_text()) if gallery_file.exists() else {}
     works = {w["id"]: w for w in yaml.safe_load((ROOT / "pipeline" / "works.yaml").read_text())["works"]}
+    refs_file = ROOT / "registry" / "references.yaml"
+    references = {r["id"]: r for r in (yaml.safe_load(refs_file.read_text())["references"] if refs_file.exists() else [])}
+
+    def source_title(sid):
+        if sid in works:
+            return works[sid]["title"]
+        r = references[sid]
+        return f"{r['author']}, {r['title']}"
 
     ents = {e["id"]: e for e in registry}
 
@@ -99,8 +107,8 @@ def main() -> int:
             for ref in ev.get(key, []):
                 if ref not in ents:
                     fail(f"event #{i} ({ev['display']}) references unknown entity '{ref}'")
-        if ev.get("source") and ev["source"] not in works:
-            fail(f"event #{i} references unknown work '{ev['source']}'")
+        if ev.get("source") and ev["source"] not in works and ev["source"] not in references:
+            fail(f"event #{i} references unknown source '{ev['source']}'")
 
     # ---- aggregate mentions ----
     count = Counter(m["entity"] for m in mentions)
@@ -184,9 +192,9 @@ def main() -> int:
                     {"id": x, "name": ents[x]["name"], "type": ents[x]["type"]}
                     for x in linked if x != eid
                 ],
-                "source": works[ev["source"]]["title"] if ev.get("source") else None,
-                "sourceRef": cite["ref"] if cite else None,
-                "sourceUrl": cite["url"] if cite else None,
+                "source": source_title(ev["source"]) if ev.get("source") else None,
+                "sourceRef": ev.get("sourceRef") or (cite["ref"] if cite else None),
+                "sourceUrl": cite["url"] if cite and not ev.get("sourceRef") else None,
             })
 
         orbit_ids = [n for n, _ in neighbors[eid].most_common(ORBIT_SIZE)]
@@ -244,8 +252,9 @@ def main() -> int:
         {"date": ev["display"], "sort": ev["sort"], "summary": ev["summary"],
          "linked": [{"id": x, "name": ents[x]["name"], "type": ents[x]["type"]}
                     for x in [*ev.get("people", []), *ev.get("places", []), *ev.get("institutions", []), *ev.get("books", [])]],
-         "source": works[ev["source"]]["title"] if ev.get("source") else None,
-         "sourceRef": ev_cite(ev, "ref"), "sourceUrl": ev_cite(ev, "url")}
+         "source": source_title(ev["source"]) if ev.get("source") else None,
+         "sourceRef": ev.get("sourceRef") or ev_cite(ev, "ref"),
+         "sourceUrl": None if ev.get("sourceRef") else ev_cite(ev, "url")}
         for ev in ev_sorted], ensure_ascii=False))
     (DATA / "meta.json").write_text(json.dumps({
         "built": date.today().isoformat(),

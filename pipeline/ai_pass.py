@@ -334,6 +334,62 @@ def cmd_propose_events(client: Anthropic, works_filter=None, min_mentions=25, ma
     print(f"  {len(out_all)} proposals -> build/ai/event-proposals.yaml")
 
 
+def cmd_mine_reference(client: Anthropic, ref_id: str):
+    """Mine a curation reference (cache/references/{id}.json — in-copyright,
+    facts only) for pivotal datable events absent from the registry.
+    Proposals carry the printed page; summaries must be OUR OWN WORDS,
+    never the reference's phrasing. -> build/ai/ref-proposals-{id}.yaml"""
+    registry = load_registry()
+    ents = {e["id"]: e for e in registry}
+    events = yaml.safe_load((ROOT / "registry" / "events.yaml").read_text())["events"]
+    existing = "\n".join(f"- {ev['sort']} {ev['summary'][:70]}" for ev in events)
+    ref = json.loads((ROOT / "cache" / "references" / f"{ref_id}.json").read_text())
+    id_list = ", ".join(ents)
+    system = (
+        "You mine a copyrighted historical reference for FACTS to curate a "
+        "Bahá'í-history timeline. From each chunk propose AT MOST 3 events, and "
+        "only ones that are (a) pivotal, (b) confidently datable at least to a "
+        "year, and (c) NOT already covered by the existing timeline below. "
+        "Write each summary in YOUR OWN WORDS — never reproduce the reference's "
+        "phrasing; no quotations. Reference ONLY these entity ids in "
+        "people/places: " + id_list + "\n\nEXISTING TIMELINE:\n" + existing + "\n\n"
+        "Return YAML only: key `events`, items {sort: YYYY-MM-DD, display, "
+        "summary, people: [ids], places: [ids], page: printed page where "
+        "recounted, confidence: high|medium|low}. Nothing confident? events: []"
+    )
+    out_all = []
+    chunk, size, start_page = [], 0, None
+    chunks = []
+    for p in ref["paras"]:
+        if start_page is None:
+            start_page = p.get("page")
+        chunk.append(p)
+        size += len(p["text"])
+        if size > 9000:
+            chunks.append((start_page, chunk))
+            chunk, size, start_page = [], 0, None
+    if chunk:
+        chunks.append((start_page, chunk))
+    print(f"  {ref['title']}: {len(chunks)} chunks")
+    for ci, (pg, ps) in enumerate(chunks):
+        user = "\n".join(
+            f"[p. {p.get('page') or '?'}] {p['text']}" for p in ps)
+        out = ask(client, system, user, max_tokens=1500)
+        try:
+            evs = (yaml.safe_load(out) or {}).get("events", [])
+        except yaml.YAMLError:
+            print(f"  !! chunk {ci}: unparseable")
+            continue
+        for ev in evs:
+            out_all.append(ev)
+        if evs:
+            print(f"  chunk {ci:3d} (p.{pg}): {len(evs)} -> " + "; ".join(str(e.get('display','?')) for e in evs))
+    AI.mkdir(parents=True, exist_ok=True)
+    (AI / f"ref-proposals-{ref_id}.yaml").write_text(
+        yaml.safe_dump({"events": out_all}, allow_unicode=True, sort_keys=False))
+    print(f"  {len(out_all)} proposals -> build/ai/ref-proposals-{ref_id}.yaml")
+
+
 def main() -> int:
     client = Anthropic(api_key=env_key())
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
@@ -346,6 +402,8 @@ def main() -> int:
         cmd_propose_events(client, works, mn, mx)
     elif cmd == "disambiguate":
         cmd_disambiguate(client, sys.argv[2], sys.argv[3].split(","))
+    elif cmd == "mine-reference":
+        cmd_mine_reference(client, sys.argv[2])
     elif cmd == "cite-events":
         cmd_cite_events(client)
     else:

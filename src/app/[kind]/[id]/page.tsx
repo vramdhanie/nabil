@@ -104,7 +104,7 @@ export default async function EntityPage({ params }: { params: Promise<{ kind: s
                         {ev.source}, {ev.sourceRef} →
                       </a>
                     ) : (
-                      ev.source
+                      <>{ev.source}{ev.sourceRef ? `, ${ev.sourceRef}` : ""}</>
                     )}
                   </div>
                 )}
