@@ -1287,7 +1287,7 @@ events:
   - sort: "2001-05-22"
     display: "May 2001"
     summary: "The Terraces of the Shrine of the Báb and the buildings of the Arc stand complete on Mount Carmel — the mountain of God arrayed as Bahá'u'lláh's Tablet of Carmel had envisioned."
-    places: [shrine-bab, mount-carmel, haifa, seat-uhj, intl-archives]
+    places: [shrine-bab, mount-carmel, haifa, seat-uhj, intl-archives, seat-itc, cst]
     institutions: [uhj, itc]
     books: [tablet-of-carmel]
     source: uhj23

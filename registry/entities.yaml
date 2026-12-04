@@ -1338,3 +1338,21 @@ entities:
     gloss: "At 10 Haparsim Street, the house that received the Western pilgrims — and later served as the first seat of the International Bahá'í Council and the Universal House of Justice."
     era: [1925, 2100]
     coords: [32.8166, 34.9861]
+
+  - id: seat-itc
+    type: place
+    subtype: building
+    name: "Seat of the International Teaching Centre"
+    aliases: []
+    gloss: "The Corinthian-columned edifice on the Arc of Carmel, completed in 2000, housing the International Teaching Centre."
+    era: [2000, 2100]
+    coords: [32.8128, 34.9844]
+
+  - id: cst
+    type: place
+    subtype: building
+    name: "Centre for the Study of the Texts"
+    aliases: ["Centre for the Study of the Texts"]
+    gloss: "The Arc building dedicated to the scholarly study and translation of the sacred writings, completed in 1999."
+    era: [1999, 2100]
+    coords: [32.8132, 34.9847]

@@ -36,3 +36,5 @@ collections:
   - { theme: buildings-places, slug: administrative-buildings, entity: itc, limit: 4, match: "Teaching Centre" }
   - { theme: buildings-places, slug: haifa-pilgrim-house, entity: pilgrim-house-haifa, limit: 5 }
   - { theme: buildings-places, slug: western-pilgrim-house, entity: western-pilgrim-house, limit: 5 }
+  - { theme: buildings-places, slug: administrative-buildings, entity: seat-itc, limit: 4, match: "Teaching Centre" }
+  - { theme: buildings-places, slug: administrative-buildings, entity: cst, limit: 4, match: "Study of the Texts|Centre for the Study" }
